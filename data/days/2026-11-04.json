@@ -1,0 +1,104 @@
+{
+ "lead": "今日は、Claude Codeを長期間使い込んだ実践者が「CLAUDE.mdの運用」や「プロンプトパターンの蓄積」について具体的な教訓を共有する記事が目立ち、設計思想・哲学では、Claudeの人格設計を率いるAmanda AskellがClaudeの「憲法」について語ったポッドキャストを取り上げる。",
+ "articles": [
+  {
+   "title": "Claude Code in Production: 12 Tips After 10,000+ API Calls",
+   "url": "https://dev.to/dohkoai/claude-code-in-production-12-tips-after-10000-api-calls-ae5",
+   "category": "実務Tips",
+   "summary": "Claude CodeをAPI経由で1万回以上呼び出した経験に基づき、コンテキスト管理・コスト管理・MCP連携・本番運用という4つの観点でTipsを整理した記事。文脈は最初にまとめて渡すことで誤った方針を早期に見つけられること、AIが生成したコードには必ずレビューの関門を設けることなどを挙げている。",
+   "point": "個々のTipsが単発の小ネタではなく「大量に使い続けた結果たどり着いた運用ルール」としてまとまっており、個人の試行からチーム運用へ移す際に参考にしやすい。",
+   "id": "2026-11-04-0"
+  },
+  {
+   "title": "Claude Code 簡単まとめ：入門から実践運用まで",
+   "url": "https://qiita.com/saaaaaaaaaa/items/96647092ad6387912f5f",
+   "category": "実務Tips",
+   "summary": "Claude Codeの使い方を初級（概要・導入・基本操作）、中級（CLAUDE.mdやカスタムコマンド、Git連携）、上級（MCP連携・Hooks・Permission・CI/CD統合）の3段階に分けて整理したQiita記事。",
+   "point": "機能を網羅的に並べるのではなくレベル別に段階づけているため、SIer業務でまず何から試すべきかの優先順位をつけやすい構成になっている。",
+   "id": "2026-11-04-1"
+  },
+  {
+   "title": "7 Claude Prompting Patterns That Actually Changed How I Work",
+   "url": "https://dev.to/webbywisp/7-claude-prompting-patterns-that-actually-changed-how-i-work-10pb",
+   "category": "実務Tips",
+   "summary": "役割と前提情報を先に渡す「ロール＋コンテキストの先出し」や、長い出力に対する中間チェックポイントの設置、プログラムで扱いやすい構造化出力の指定など、著者が日常的に使っているプロンプトパターンを紹介する記事。",
+   "point": "これらのパターンを都度書くのではなく、エージェント用の設定ファイルにあらかじめ組み込んでおくことで、毎回思い出さなくても一貫して適用されるようにするという発想が、CLAUDE.md運用の工夫として応用できる。",
+   "id": "2026-11-04-2"
+  },
+  {
+   "title": "5 Things I Learned From Auditing All My Claude Code Config Files",
+   "url": "https://dev.to/shimo4228/5-things-i-learned-from-auditing-all-my-claude-code-config-files-4mjj",
+   "category": "他者の気づき",
+   "summary": "保存していたはずのメモをClaude Codeが忘れていたことをきっかけに、6つのプロジェクトのCLAUDE.mdやルールファイル、自動メモリを2日間かけて点検した記事。多くのプロジェクトにCLAUDE.mdそのものが存在していなかったことが最大の問題で、ルールファイルの長さよりもセッションをどこから起動するかの方が記憶の有無に影響していたという。",
+   "point": "「ワークスペースのルートからセッションを起動すると記憶が失われやすく、プロジェクトディレクトリから起動すべき」という具体的な指摘は、CLAUDE.mdの内容そのものよりも運用の手順に問題があるケースを示している。",
+   "id": "2026-11-04-3"
+  },
+  {
+   "title": "6 Months of Heavy Claude Code Use: 4 Prompt Patterns That Survived My Notebook Cleanup",
+   "url": "https://dev.to/habit/6-months-of-heavy-claude-code-use-4-prompt-patterns-that-survived-my-notebook-cleanup-1755",
+   "category": "他者の気づき",
+   "summary": "Claude Codeを6か月間使い込んだ著者が、「このファイルのバグを探して」のような曖昧な指示ではなく、出力の形式を固定した具体的な指示の方が有効だったと振り返る記事。確信を持って誤った出力を返したプロンプトを記録に残す「アンチパターン集」を作る運用も紹介している。",
+   "point": "一度しか使わない質問にはプロンプトを凝らず会話的に聞く、繰り返し使う指示は型を固定する、と使い分けの基準を明示している点は、プロンプトに時間をかけるべき場面とかけるべきでない場面の判断材料になる。",
+   "id": "2026-11-04-4"
+  },
+  {
+   "title": "Scaling Laws: Claude's Constitution, with Amanda Askell",
+   "url": "https://www.lawfaremedia.org/article/scaling-laws--claude's-constitution--with-amanda-askell",
+   "category": "設計思想・哲学",
+   "summary": "Claudeの人格設計チームを率いるAmanda Askellが、2万語超に及ぶ「Claudeの憲法」という文書について語ったポッドキャスト（Lawfare「Scaling Laws」、2026年2月配信）。この文書はClaudeの価値観・人格・倫理的な枠組みを記したもので、厳格なルールの列挙ではなく徳倫理学（virtue ethics）と状況に応じた判断に基づいているという。",
+   "point": "ルールを細かく列挙するのではなく「状況ごとに判断する力」をAIに持たせるという設計思想は、業務でのAI活用ルールを「禁止事項の列挙」ではなく「判断基準の共有」として作る際の視点として参考になる。",
+   "id": "2026-11-04-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeがセッション開始時に自動で読み込む、プロジェクトのルールや前提情報をまとめたファイルのこと。"
+  },
+  {
+   "term": "MCP（Model Context Protocol）",
+   "desc": "AIモデルと外部のツールやデータソースを接続するための共通規格のこと。Claude Codeはこれを使って外部システムと連携できる。"
+  },
+  {
+   "term": "コンテキスト（文脈）",
+   "desc": "AIが回答を生成する際に参照する、会話の履歴や渡された情報全体のこと。多すぎると処理が重くなったり精度が落ちたりする。"
+  },
+  {
+   "term": "Hooks（フック）",
+   "desc": "特定の操作の前後に自動でスクリプトやコマンドを実行させる仕組みのこと。コミット前に機密情報が含まれていないかチェックする、といった使い方がある。"
+  },
+  {
+   "term": "Permission（権限設定）",
+   "desc": "AIエージェントがどのコマンドやファイル操作を実行できるかを制限する設定のこと。"
+  },
+  {
+   "term": "CI/CD統合",
+   "desc": "コードの変更を自動でテスト・反映する仕組み（継続的インテグレーション／継続的デリバリー）にAIエージェントを組み込むこと。"
+  },
+  {
+   "term": "サブエージェント",
+   "desc": "大きなタスクを一つのAIにまとめて任せるのではなく、役割を絞った複数のAIに分担させる仕組みのこと。"
+  },
+  {
+   "term": "構造化出力",
+   "desc": "AIの出力をJSONなど決まった形式に揃えること。プログラムで後から処理しやすくなる。"
+  },
+  {
+   "term": "アンチパターン",
+   "desc": "やってはいけない、あるいは期待通りに機能しない手法や設計のこと。"
+  },
+  {
+   "term": "Claudeの憲法（Constitution）",
+   "desc": "Anthropicが公開した、Claudeの価値観・人格・倫理的な判断基準を記した文書のこと。"
+  },
+  {
+   "term": "徳倫理学（virtue ethics）",
+   "desc": "「何をしてはいけないか」という規則ではなく、「どのような人格・徳を持つべきか」を基準に善悪を考える倫理学の立場のこと。"
+  },
+  {
+   "term": "人格アラインメント（personality alignment）",
+   "desc": "AIがどのような口調・態度・価値観で応答するかを設計し、意図した通りに振る舞わせる取り組みのこと。"
+  }
+ ],
+ "date": "2026-11-04"
+}

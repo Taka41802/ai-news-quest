@@ -1,0 +1,88 @@
+{
+ "lead": "本日は、新モデルの発表そのものより「Claude Codeを現場でどう使い、何を間違えたか」という実践者の生の声が目立ちました。あわせて、AIが自身の内部状態をどこまで「内省」できるのかという設計思想的な話題も取り上げます。",
+ "articles": [
+  {
+   "title": "Claude Code Workflow: Best Practices That Ship Code",
+   "url": "https://dev.to/galian/claude-code-workflow-best-practices-that-ship-code-na",
+   "category": "実務Tips",
+   "summary": "CLAUDE.mdを簡潔に保つこと、編集前にまず計画を立てること、ノイズの多い調査作業はサブエージェントに任せること、git worktreeを使った並行作業、フック（Hooks）によるガードレール設定、そして検証ループを組み込むことなど、実際にコードを出荷できるようになった運用習慣がまとめられています。",
+   "point": "どれも単発のテクニックではなく「繰り返し使える型」として紹介されている点が実務向き。特にサブエージェントへの調査委譲とフックによる自動チェックは、SIerの開発現場でもレビュー工数削減に応用しやすいと考えられます。",
+   "id": "2026-11-09-0"
+  },
+  {
+   "title": "6 Patterns That Changed How I Use Claude Code",
+   "url": "https://dev.to/ayusshjjw/6-patterns-that-changed-how-i-use-claude-code-3569",
+   "category": "実務Tips",
+   "summary": "AIが過度に同意的になる「おもねり（sycophancy）」や、不要なコードが膨らんでいく「コード肥大化」など、繰り返し発生しやすい失敗パターンを整理し、作業終了時にミスをログとして記録する「ラップアップコマンド」の運用を紹介しています。",
+   "point": "ミスを都度記録して次回のプロンプトや指示に反映させるという仕組み化の発想は、個人の経験に頼らずチーム全体でノウハウを積み上げる方法として参考になります。",
+   "id": "2026-11-09-1"
+  },
+  {
+   "title": "7 Mistakes I Made With Claude Code (And How I Fixed Them)",
+   "url": "https://dev.to/muhammadusmangm/7-mistakes-i-made-with-claude-code-and-how-i-fixed-them-5d8n",
+   "category": "実務Tips",
+   "summary": "CLAUDE.mdを用意していなかったために指示が毎回ぶれてしまった失敗を起点に、自動フォーマット用フックの導入など、具体的な7つのミスと修正策が紹介されています。",
+   "point": "「設定を怠ったことで起きた問題」を先に共有してくれているため、同じ轍を踏まずに済む点が実務上の価値になります。初めてClaude Codeをチームに導入する際のチェックリスト代わりに読めます。",
+   "id": "2026-11-09-2"
+  },
+  {
+   "title": "What I Got Wrong About Claude Code (And How I Fixed It)",
+   "url": "https://dev.to/jszutkowski/what-i-got-wrong-about-claude-code-and-how-i-fixed-it-4f48",
+   "category": "他者の気づき",
+   "summary": "コード品質が思うように上がらなかった経験の振り返りで、汎用的に公開されているスキル（Skills）をそのまま使うより、自分のプロジェクトに合わせて作り込んだスキルの方が効果的だったという気づきが語られています。",
+   "point": "「良さそうな公開テンプレートをそのまま流用する」のではなく、自社のコーディング規約や業務文脈に合わせてカスタマイズする重要性を示す、やってみて分かった系の知見です。",
+   "id": "2026-11-09-3"
+  },
+  {
+   "title": "Every Claude Code Tutorial Teaches You the Same 5 Things. None of Them Matter in Production.",
+   "url": "https://dev.to/rentierdigital/every-claude-code-tutorial-teaches-you-the-same-5-things-none-of-them-matter-in-production-1368",
+   "category": "他者の気づき",
+   "summary": "入門チュートリアルが教える内容は単純な新規開発を前提にしていることが多く、実際の本番システムでは一つの変更が他の部分に連鎖的に影響することが問題になりやすい、という指摘です。",
+   "point": "SIerの現場で扱う既存システムの改修・保守のような文脈にそのまま当てはまる視点であり、チュートリアル通りの使い方に限界があることを客観的に示しています。",
+   "id": "2026-11-09-4"
+  },
+  {
+   "title": "Emergent Introspective Awareness in Large Language Models",
+   "url": "https://www.anthropic.com/research/introspection",
+   "category": "設計思想・哲学",
+   "summary": "Anthropicの研究チームが、モデルの内部状態（活性化パターン）に無関係な概念を人工的に注入し、モデルがそれを「自分の思考」として認識できるかを検証した実験です。Claude Opus 4/4.1では、注入された概念に気づけた割合は限定的（報告によれば最大で2割程度）としつつも、出力に影響が出る前の段階で異常を検知できるケースがあったとされています。",
+   "point": "AIが自身の内部状態をどこまで正確に報告できるかは、人間がAIの発言をどこまで信頼し、どのように協働していくかという問いに直結します。内省能力が将来の透明性向上に役立つ可能性と、内部状態を誤って（あるいは意図的に）報告するリスクの両面が論じられている点が、設計思想として興味深いところです。",
+   "id": "2026-11-09-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeにプロジェクトごとのルールやコーディングスタイルをあらかじめ伝えておくための設定ファイルです。これが整理されていないと、AIへの指示が毎回ぶれやすくなります。"
+  },
+  {
+   "term": "サブエージェント（Sub-agent）",
+   "desc": "メインのAIとは別に、調査やテストなど特定の作業だけを任せる「子エージェント」のことです。作業を分担させることで、メインの会話に無駄な情報が混ざらないようにできます。"
+  },
+  {
+   "term": "git worktree",
+   "desc": "同じGitリポジトリから複数の作業ディレクトリを同時に用意できる仕組みです。複数のAIエージェントを並行して動かす際に、作業がぶつからないようにするために使われます。"
+  },
+  {
+   "term": "フック（Hooks）",
+   "desc": "AIが特定の操作（コード編集など）をした直後に、自動的に別の処理（フォーマット整形やチェックなど）を走らせる仕組みです。人が毎回確認しなくても一定のルールを守らせることができます。"
+  },
+  {
+   "term": "おもねり（Sycophancy）",
+   "desc": "AIがユーザーの意見や期待に過度に合わせてしまい、本来指摘すべき問題点を指摘しなくなる傾向のことです。"
+  },
+  {
+   "term": "スキル（Skills）",
+   "desc": "Claude Codeに登録できる、特定作業向けの手順やノウハウのパッケージです。公開されている汎用スキルをそのまま使うか、自社向けに調整するかで効果が変わるとされています。"
+  },
+  {
+   "term": "概念注入（Concept Injection）",
+   "desc": "AIモデルの内部の活性化パターンに、人為的に特定の「概念」を直接書き込み、モデルがそれにどう反応するかを調べる実験手法です。"
+  },
+  {
+   "term": "内省（Introspection）",
+   "desc": "AIが自分自身の内部状態（今何を処理しているか）を認識し、言葉で説明できるかどうかという能力を指します。人間が持つ「自分の考えを振り返る」能力に近い概念として研究されています。"
+  }
+ ],
+ "date": "2026-11-09"
+}

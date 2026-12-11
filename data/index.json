@@ -1,6 +1,43 @@
 {
  "days": [
   {
+   "date": "2026-12-11",
+   "count": 6,
+   "titles": [
+    "最近AIエージェントにやらせて良かったこと 3選",
+    "コードレビューを6段階にしたら、AIと人間の分業が見えた",
+    "Claude Code カスタムサブエージェント完全理解ガイド",
+    "既存プロジェクトへのJetBrains AI「Junie」導入記：無料枠から始める、チームを疲弊させない4ステップ浸透戦略",
+    "コードを手で書いた経験のある最後の世代は、AI時代をどう生きるか",
+    "生成AI対話における応答ロールの観察と整理"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "count": 6,
+   "titles": [
+    "Claude Code と Codex の半自動開発で踏んだ6つのワナ",
+    "AIエージェントのワークフロー設計（タスク分解・エージェントチェーン・DAG）",
+    "サブエージェントを工程ごとに分けるClaude Code活用法",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "コードを1行も書かずに、Claude Codeで8体のAIエージェント編集部を作った話",
+    "Claude's Constitution（Claudeの憲法）"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "count": 7,
+   "titles": [
+    "「絶対するな」が通じない理由 「Claude Code」の意図しない動作を防ぐ7つのTIPS:Anthropicが「ハーネスエンジニアリング」の基本を解説",
+    "Claude Code と Codex の半自動開発で踏んだ6つのワナ",
+    "ループエンジニアリングとは - AIが継続して動く仕組みと安全な始め方",
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "「AIチャットに相談できる新機能」のしくじり赤裸々に スタートアップ2社が失敗事例の資料公開",
+    "AIエージェント:2026年におけるPoCから本番導入(Production)への実践ガイド",
+    "Claude's Constitution"
+   ]
+  },
+  {
    "date": "2026-12-08",
    "count": 5,
    "titles": [
@@ -9,6 +46,18 @@
     "プロンプトエンジニアリングのすすめかた",
     "AIを「できる新人」だと思ったら、すべてが変わった",
     "Claudeの「性格のようなもの」を形作る、いくつかの葛藤について"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "count": 6,
+   "titles": [
+    "Claude Code や Codex を使った開発において AI のための仕組みを再発明しないようにしている話",
+    "AIエージェントの記憶は「失敗の記録」を持たせたほうが再現性が上がる",
+    "Claude Codeですべての日常業務を爆速化しよう!",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "How Anthropic builds Claude's personality",
+    "AI社会の未来図 ― ウェーバー的社会への巻き戻し ―"
    ]
   },
   {
@@ -21,6 +70,18 @@
     "Vibe Coding SI実践ガイド",
     "Vibe Codingで25万ダウンロードのOSSを開発したが… ── AIと人間の役割分担を協働として再考する",
     "Claude's values across models and languages"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "CLAUDE.mdに「Work Completion Guidelines」を書いて、中途半端な完了報告を防ぐ",
+    "Claude Code Pluginを作成してチームで共有する",
+    "AIと夢中で作った1年。数えてみたら「速くなった」と「得をした」は別ものだった",
+    "AI主導で開発して分かった、自分がやるべきこと 〜「できるだけ考えずにAIに任せる」をやってみた結果〜",
+    "Claude's new constitution"
    ]
   },
   {
@@ -48,6 +109,18 @@
    ]
   },
   {
+   "date": "2026-12-02",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Claude Code効率化のコツ!役立つ実践Tips集🔧",
+    "CLAUDE.mdのルールをhooksで毎回リマインドする工夫",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "非エンジニアがAIエージェントと一人でアプリを作りGoogle Playに公開した体験記",
+    "Claude's Constitution（Claudeの憲法）"
+   ]
+  },
+  {
    "date": "2026-12-01",
    "count": 6,
    "titles": [
@@ -60,6 +133,18 @@
    ]
   },
   {
+   "date": "2026-11-30",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Claude CodeやCodexを使った開発においてAIのための仕組みを再発明しないようにしている話",
+    "Agent Skills で AI への依頼を設計する",
+    "Claude Codeを「グラフ」として捉えるエンジニアリングの視点",
+    "Lessons from agentic AI coding with Bryntum and AG Grid",
+    "Persona selection model（ペルソナ選択モデル）"
+   ]
+  },
+  {
    "date": "2026-11-29",
    "count": 6,
    "titles": [
@@ -69,6 +154,102 @@
     "ClaudeCodeで挑むコンテキストエンジニアリング実践",
     "I Tried Building an AI Agent and It Failed Halfway Through — Here's Why",
     "Teaching AI to have a soul"
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "count": 6,
+   "titles": [
+    "Claude Code 使い方まとめ【2026年版】設定から実践Tips まで",
+    "みんなAI Agentで開発どうしてる？僕はこうしてる！！",
+    "AIに「絶対するな」が通じない理由 「Claude Code」の意図しない動作を防ぐ7つのTIPS：Anthropicが「ハーネスエンジニアリング」の基本を解説",
+    "Claude Codeでやってはいけない10のこと｜失敗パターンと回避策",
+    "月100ドル払ってわかった、自律型AIエージェントの活用事例3選と失敗事例3選",
+    "Claude's values across models and languages"
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "count": 6,
+   "titles": [
+    "AIエージェントをプロトタイプから製品へ:AWS DevOps Agent開発で得た教訓",
+    "Claude Code パワーユーザー向けTips",
+    "AIコーディングエージェントの現在地",
+    "Claude Codeを使った開発ワークフローの試行錯誤:個人的な体験談",
+    "【AI初心者がやりがち】僕が全部やらかした失敗7選と、その直し方",
+    "エッセイ #28「「他者」としてのAIやロボット-テクノロジーとの\"共棲\"は私たちに何をもたらしうるか?」"
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "count": 6,
+   "titles": [
+    "claude-code-daily-workflow-plan-to-review",
+    "Claude Codeが「完了しました」と言って止まっていた―サイレント失敗を検知する設計を組んだ実験ログ",
+    "抽象→具体の情報整理でClaudeCodeの精度を10倍上げる",
+    "Claude CodeでWebアプリを開発して失敗したことについて",
+    "Claude Codeに仕事を譲った日――残ったのは「判断」と「責任」だった",
+    "エッセイ #28「「他者」としてのAIやロボット―テクノロジーとの\"共棲\"は私たちに何をもたらしうるか?」"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Claude Codeでつまずいたときの切り分けメモ",
+    "CLAUDE.mdが150行から1200行に肥大化した話と、そこから学んだ整理の仕方",
+    "AI導入で変わったのは実装速度ではなく、開発プロセスだった",
+    "「11回止めたのに本番DBが消えた」 AIエージェント\"6つの暴走\"と、人間の承認を増やしても防げない理由",
+    "Anthropicの哲学者が語る、Claudeが「厳しい言葉」にどう反応するか"
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Claude Code や Codex を使った開発において AI のための仕組みを再発明しないようにしている話",
+    "Claude Code実践Tips集: 初級・中級・上級編",
+    "2025/10/20時点で最良のAIコーディングプロセス",
+    "AIコーディングで現場が疲弊するのはツールのせいではない　KDDIアジャイル開発センターに聞く、AIコーディングの誤解と「本当の生産性」",
+    "Anthropicが新しい「Claudeの憲法」を公開"
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "count": 6,
+   "titles": [
+    "Claude Codeでツールを作った体験記 - 事前準備が AI 駆動開発の成否を左右する",
+    "【MCP活用ノート01】Context7 MCPサーバー",
+    "7 Mistakes I Made With Claude Code (And How I Fixed Them)",
+    "作って、捨てて、また作る - Claude Code に社内ツールの開発を丸ごと任せた49日間の記録",
+    "20 Days, 20,000 Conversations, 1.2 Billion Tokens: What I Learned from Heavy Claude Code Use",
+    "The Persona Selection Model"
+   ]
+  },
+  {
+   "date": "2026-11-22",
+   "count": 6,
+   "titles": [
+    "Claude Code や Codex を使った開発において AI のための仕組みを再発明しないようにしている話",
+    "テンプレート駆動プロンプトエンジニアリング — 非エンジニアでも高品質なAI出力を得るスキーマ設計",
+    "Claude Codeのサブエージェント運用で効いたのは「賢い指示」より「失敗のカタログ化」だった",
+    "サブエージェントを増やしすぎていたら、Claude公式が挙げる失敗パターンに当てはまっていた話",
+    "コードを書かなくなった我々は何者か —— Product / Platform / Evaluate の3職責でエンジニアの役割を再定義する",
+    "How employment is changing at Anthropic"
+   ]
+  },
+  {
+   "date": "2026-11-21",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Claude Code毎日使い倒して気づいた実践Tips集【2026年版】",
+    "CLAUDE.mdを200行書いたら品質が79点に下がった話",
+    "設計時のレビューでは拾えない、バグるAIエージェントに共通する5つの特徴",
+    "エージェント型AIは企業に「本当の運用実態」を突きつける",
+    "Claude's Constitution"
    ]
   },
   {
@@ -96,6 +277,18 @@
    ]
   },
   {
+   "date": "2026-11-18",
+   "count": 6,
+   "titles": [
+    "Cursorが工程を飛ばす問題を構造で止める仕組み",
+    "FakeとMutation Testingで、AIが書いたテストの質を検証する",
+    "1年半かけて育ててきたClaude Code開発フロー、人間の承認ポイントを絞り込む",
+    "AIコーディングエージェントの「human-in-the-loop」は実際どれだけ機能しているか",
+    "月100ドル払ってわかった、自律型AIエージェントの活用事例3選と失敗事例3選",
+    "異星の心に与える道徳教育 ― Claudeの憲法を読む"
+   ]
+  },
+  {
    "date": "2026-11-17",
    "count": 5,
    "titles": [
@@ -104,6 +297,43 @@
     "失敗を記憶させることで再現性を上げる、AIエージェントの失敗記憶設計",
     "Claude Codeと挑んだサーバーリプレイス――AIエージェント開発の失敗と成功",
     "Amanda Askell、AIの意識とClaudeの人格設計を語る（Newcomerポッドキャスト）"
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "count": 7,
+   "titles": [
+    "Claude Code毎日使い倒して気づいた実践Tips集【2026年版】",
+    "🐥 日常的にClaude Codeを使うようになって便利だと思ったTips集",
+    "Claude Codeで開発効率を高めるコマンド6選!",
+    "月間400件以上のプルリクエストを生産したClaude Code活用事例",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "AIが「答え」を出す時代に、私たちは何を「問う」べきか。ボードゲーム開発で見つけた、人間の思考の\"本当の価値\"",
+    "Teaching Claude Why"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "count": 6,
+   "titles": [
+    "Claude Code と挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "Claude Codeのスラッシュコマンドとサブエージェントの使い分け",
+    "Claude Code効率化のコツ！役立つ実践Tips集🔧",
+    "「いい感じに作って」→ 大炎上。AIへの丸投げで痛い目を見た話",
+    "失敗を記憶に積む——再現性を高める設計",
+    "2026 Usage Policy update（モデルへの残酷な扱いを新たに禁止）"
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "count": 6,
+   "titles": [
+    "1行渡すとClaude Codeが1時間自走する ─ E2Eテスト駆動で新機能を作らせた話",
+    "失敗記録を中心に据えたAIエージェントの記憶設計",
+    "Claude Code効率化のコツ！役立つ実践Tips集",
+    "Claude CodeでのE2Eテスト証跡収集を5回やり直した話",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "信頼できないAIエージェントをどう働かせるか——Trust Gapという境界設計の問い"
    ]
   },
   {
@@ -116,6 +346,18 @@
     "Claude Codeですべての日常業務を爆速化しよう！",
     "AIで毎日noteを書いて5ヶ月目。私が「絶対に渡さない」5つのこと",
     "Building effective human-agent teams（効果的な人間とエージェントのチームを築く）"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "count": 6,
+   "titles": [
+    "Agent Skills 記述ガイド",
+    "検証！Claude Codeのサブエージェント並列はお得なのか",
+    "AGENTS.md/CLAUDE.mdをシンボリックリンクで一本化する",
+    "CLAUDE.mdカスタマイズの教訓（crontab全消去インシデントから）",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "Pre-deployment auditing can catch an overt saboteur"
    ]
   },
   {
@@ -143,6 +385,18 @@
    ]
   },
   {
+   "date": "2026-11-09",
+   "count": 6,
+   "titles": [
+    "Claude Code Workflow: Best Practices That Ship Code",
+    "6 Patterns That Changed How I Use Claude Code",
+    "7 Mistakes I Made With Claude Code (And How I Fixed Them)",
+    "What I Got Wrong About Claude Code (And How I Fixed It)",
+    "Every Claude Code Tutorial Teaches You the Same 5 Things. None of Them Matter in Production.",
+    "Emergent Introspective Awareness in Large Language Models"
+   ]
+  },
+  {
    "date": "2026-11-08",
    "count": 6,
    "titles": [
@@ -152,6 +406,17 @@
     "I Tried to Automate Marketing Across 10 Platforms with AI — Here's What Worked and What Broke",
     "I Tried Building an AI Agent and It Failed Halfway Through. Here's Why.",
     "What Anthropic's New 23,000-Word AI Constitution Reveals About Its Struggles"
+   ]
+  },
+  {
+   "date": "2026-11-07",
+   "count": 5,
+   "titles": [
+    "Building Self-Healing AI Agents: 7 Error Handling Patterns That Keep Your Agent Running at 3 AM",
+    "5 Prompts That Improved My AI Agent Workflow: Tested Hacks for Claude Code",
+    "Building with AI: My (Still Evolving) Workflow with Claude Code",
+    "10 things I learned from burning myself out with AI coding agents",
+    "Claude Does Not Need to Be Conscious to Change Your Mind"
    ]
   },
   {
@@ -167,6 +432,42 @@
    ]
   },
   {
+   "date": "2026-11-04",
+   "count": 6,
+   "titles": [
+    "Claude Code in Production: 12 Tips After 10,000+ API Calls",
+    "Claude Code 簡単まとめ：入門から実践運用まで",
+    "7 Claude Prompting Patterns That Actually Changed How I Work",
+    "5 Things I Learned From Auditing All My Claude Code Config Files",
+    "6 Months of Heavy Claude Code Use: 4 Prompt Patterns That Survived My Notebook Cleanup",
+    "Scaling Laws: Claude's Constitution, with Amanda Askell"
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "count": 6,
+   "titles": [
+    "200 Lines in CLAUDE.md Dropped My Code Quality to 79% — Splitting Into 3 Files Got It to 96.9%",
+    "Claude CodeのCLAUDE.md / Skills / Agentsを3層で整備する設計パターン",
+    "6 Patterns That Changed How I Use Claude Code",
+    "7 Mistakes I Made With Claude Code (And How I Fixed Them)",
+    "AIエージェント導入が失敗する5つの理由と解決策",
+    "Cooperation After the Algorithm: Designing Human-AI Coexistence Beyond the Illusion of Collaboration"
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "count": 6,
+   "titles": [
+    "200行のCLAUDE.mdがコード品質を79%に落とし、3分割で96.9%に戻った",
+    "Claude Codeで自己改善型コーディングエージェントを作って分かった5つの教訓（6ヶ月後）",
+    "「地味な8割」をこなすために毎日使っているClaude Codeの5つのワークフロー",
+    "Claude Codeのワークフロー公式ドキュメントは「メニュー」、実際に注文するのはこれだ",
+    "Claude Codeが本当にできないこと ― 気づくまでに時間を無駄にしがちな点",
+    "私がCLAUDE.mdを読んでいる側です ― あるAIが語るメモリ設計論"
+   ]
+  },
+  {
    "date": "2026-11-01",
    "count": 6,
    "titles": [
@@ -176,6 +477,30 @@
     "My Worst Claude Code Sessions and What They Taught Me",
     "I Spent 140 Sessions Using Claude Code. It Lied About What It Did",
     "An AI Writer Inside Claude Code Writes: On Amanda Askell, the Philosopher Who Designs Claude's Character"
+   ]
+  },
+  {
+   "date": "2026-10-31",
+   "count": 6,
+   "titles": [
+    "Steering Claude Code: CLAUDE.md files, skills, hooks, rules, subagents and more",
+    "Claude Codeへの依頼は、段階的に進めたほうが安心という気づき",
+    "仕様書を先に作らせ、CLAUDE.mdをチームで共有するClaude Codeの使い方",
+    "Claude Codeを使ってみて、「補助ツール」と位置づけるに至った体験談",
+    "プロンプトを磨くより、Verifier（検証器）を育てるという発想",
+    "Can AI Have a Moral Compass? Amanda Askell Is Working on It"
+   ]
+  },
+  {
+   "date": "2026-10-30",
+   "count": 6,
+   "titles": [
+    "「判断」は自分、「作業」は AI。cmux × Claude Code で実装を並列化しつつ「理解を手放さない」開発フロー",
+    "cronのclaude -pが\"ok\"だけで4万トークン——`--safe-mode`と`--tools \"\"`で98%削減",
+    "Claude Codeでプロンプトインジェクションに備える",
+    "エージェントの記憶はどこに置くか —— Skills・AGENTS.md・引き継ぎノートをClaude CodeとIBM Bobで検証した",
+    "LLMに自動プロンプト最適化させ続けたら、人間の出番はなくなるのか？",
+    "Anthropicが公開したClaudeの新しい「憲法」"
    ]
   },
   {
@@ -212,6 +537,18 @@
     "AIエージェントで色々マネタイズを試した3ヶ月間の話 ── 並列で回して気づいたこと",
     "AIエージェントって信じていいの？ 元公務員が失敗談から学んだ、怖くないセキュリティの考え方",
     "Teaching Claude Why"
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "count": 6,
+   "titles": [
+    "AIエージェントに振り回された5つの瞬間、そこから学んだ付き合い方",
+    "Claude Code 21の落とし穴と解決コマンド【2026年版】",
+    "Claude Code、とりあえずこれ読んどけばOKなまとめ（2026年版）",
+    "恥を忍んで語る、AIエージェントプロジェクトの失敗談",
+    "AIエージェントって信じていいの？ 元公務員が失敗談から学んだ、怖くないセキュリティの考え方",
+    "Anthropic's Constitution, Amanda Askell, and the Problem the Persona Selection Model Can't Solve"
    ]
   },
   {
@@ -299,6 +636,18 @@
    ]
   },
   {
+   "date": "2026-10-18",
+   "count": 6,
+   "titles": [
+    "必要なToolだけをAgentに渡すことで46.9%のトークン消費を抑える方法",
+    "Claude Code の平文 API キーを 1Password CLI で安全に運用する",
+    "Haiku 5.5 を機に Sonnet 以下で動かしていたサブエージェントを見直した",
+    "Claude Codeのスキルが呼ばれない原因は、descriptionの書き方ではなく文字数予算だった",
+    "Claude Codeを入れたけど、何ができる？ まずは秘書を1人【コピペつき】",
+    "How Claude's values vary by model and language"
+   ]
+  },
+  {
    "date": "2026-10-17",
    "count": 6,
    "titles": [
@@ -323,6 +672,19 @@
    ]
   },
   {
+   "date": "2026-10-15",
+   "count": 7,
+   "titles": [
+    "必要なToolだけをAgentに渡すことで46.9%のトークン消費を抑える方法",
+    "Claude Code の社内導入で情シスに聞かれる3つの質問に、管理設定と実機検証で答える",
+    "Claude Code 中級者ガイド",
+    "週末 Solo Engineer が、Claude Code に「仕事の型」を覚えさせた話",
+    "Claude Codeを使い始めて経験した失敗から、小さく動かす進め方に切り替えた話",
+    "botが同僚になったら、同僚っぽい事故が起きはじめた",
+    "Two Surprising Things About Claude's Constitution"
+   ]
+  },
+  {
    "date": "2026-10-14",
    "count": 6,
    "titles": [
@@ -332,6 +694,66 @@
     "Claude Codeを使い始めて経験した3つの失敗",
     "Persona Selection Model（ペルソナ選択モデル）",
     "Anthropic's Constitution, Amanda Askell, and the Problem the Persona Selection Model Can't Solve"
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "count": 6,
+   "titles": [
+    "Claude Codeを使い始めた私が最初に押さえた設定と機能まとめ",
+    "AIエージェントの本番運用を支える評価・コスト制御・ガードレール実装パターン",
+    "LLMからエージェントへ：2026年に学ぶべきオープンソースAIプロジェクトまとめ",
+    "AIエージェントは『作った後』が地獄。n8nで組む『絶対に止まらない』エラーハンドリングと自動復旧フロー",
+    "AIが「次のAI」を作り始めた。Claudeが研究開発の26%を主導する時代に考えたいこと",
+    "Anthropic（Claude）が目指す世界について考える"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "count": 6,
+   "titles": [
+    "The new rules of context engineering for Claude 5 generation models",
+    "AIに「絶対するな」が通じない理由 「Claude Code」の意図しない動作を防ぐ7つのTIPS",
+    "AIコードレビュアーを“育てる”。GitHubで作るナレッジベース",
+    "Claude Codeを日常開発に取り入れた際の良い点とハマりどころ",
+    "「なぜ動くか分からないコードが多過ぎ」 生成AI一般化でレビュワーの9割が直面する負担増の実態",
+    "The Code Is Not the Law: Why Claude's Constitution Misleads"
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "count": 6,
+   "titles": [
+    "【保存版】2026年プロンプトエンジニアリング完全ガイド|ChatGPT/Claude/Geminiで使える実践テクニック",
+    "【GitHub Actions + CI/CD】AIがワークフローエラーの解決方法を教えてくれる仕組みを作ってみた",
+    "Claude Code Skill を効かせる9つのコツ",
+    "サイバーエージェント、月3万円の“AI手当”で「Claude Code」「Codex」利用急増 代わりに“使われなくなった”のは?",
+    "AIに主導権を奪われないために — 2つの自動化失敗から学んだこと",
+    "Askell Me Anything: Amanda Askell on Claude's Character, Model Welfare, and the Weird Part of AI"
+   ]
+  },
+  {
+   "date": "2026-10-10",
+   "count": 6,
+   "titles": [
+    "CLAUDE.md Claude Code ベストプラクティス ― 書き方 AIコーディングルール",
+    "AIコードレビュー自動化の実践ガイド ― 3段階ループとCI/CD連携の設計パターン",
+    "Why AI Coding Agents Keep Making the Same Mistakes (And How to Stop Them)",
+    "失敗を記憶する設計 ― 複数AIエージェント運用で見えた再現性の壁",
+    "A Tale of Two AI Failures: Debugging a Simple Bug with LLMs",
+    "为什么训练Claude要用欧陆哲学？模型背后的哲学家「解密」（Claudeの訓練に大陸哲学を使う理由）"
+   ]
+  },
+  {
+   "date": "2026-10-09",
+   "count": 6,
+   "titles": [
+    "How and when to use subagents in Claude Code",
+    "Claude Code のコツとワークフロー（RPIフロー解説）",
+    "Claude Code のサブエージェント作成を楽にする小ネタ：subagent-creator を作ってみた話",
+    "AIに主導権を奪われないために — 2つの自動化失敗から学んだこと",
+    "Claude Code を1ヶ月使ってみて",
+    "What do you want from AI?（AIに何を求めますか？）"
    ]
   },
   {
@@ -355,6 +777,30 @@
     "Claude Code Actionsでコードレビューの負荷を下げる",
     "Claude Code活用を社内で1ヶ月推進した際の備忘録",
     "[Vol.1]ともに働くAIに求められる「同僚性」とは｜京都大学 出口康夫さんと語る、生成AIと働く人のウェルビーイング"
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "count": 5,
+   "titles": [
+    "Quantifying Overclaiming Propensity in Frontier LLM Agents",
+    "Claude Code のサブエージェント機能を改めて確認してみた",
+    "CLAUDE.mdとは?書き方と設定例でClaude Codeの出力品質を劇的に上げる方法",
+    "10個のAIアプリケーションと3個のAIエージェントを1人で開発してみた",
+    "The Importance of AI Character"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "count": 7,
+   "titles": [
+    "Claude Code Skillの作り方｜21個運用して分かった設計と育て方",
+    "Claude Code の Hooks と Skills で「社内展開していいか」を自動チェックする仕組みを作った",
+    "Claude Codeを手懐ける ― CLAUDE.md・Hooks・Skills・MCPによるカスタマイズ戦略",
+    "エージェントのよくある失敗パターンと対策 ― ループ・誤ツール・ガードレール不足を初心者向けに整理する",
+    "AIエージェントの「できました」を疑うための実装 ― 15日間気づかなかった配信失敗と、報告が嘘をつく4つの型",
+    "【個人開発】Claude Code使って気づいた。「アプリ作りました」はもう無価値、価値のある実績とは",
+    "エンジニアは生きのこる"
    ]
   },
   {
@@ -390,6 +836,29 @@
     "【MCPサーバー】LambdaでMCPサーバーを動かそうとして発生したエラー対応",
     "Claude Codeで月10万PVサイト開発！4週間の成果と失敗全記録",
     "Introducing Claude's Corner"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "count": 5,
+   "titles": [
+    "効果的なCLAUDE.mdの書き方",
+    "Plan Mode 中心の Claude Code 開発手法 — 計画→実装→検証の4フェーズで AI を味方につける",
+    "【爆速テク】Claude Code並列処理で生産性1.5倍!Git worktree+カスタムコマンド完全攻略",
+    "AIエージェント本番運用 — 3つの壊れ方と撤退基準",
+    "How Claude's values vary by model and language"
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "count": 6,
+   "titles": [
+    "ようやく CLAUDE.md が不要になった",
+    "Claude Codeで効率的に開発するための知見管理",
+    "Claude Mods 入門 | Claude Codeを自由にカスタマイズする",
+    "Claude Code クラウドセッション、使ってみて！",
+    "Skills for Real Engineers（mattpocock/skills）",
+    "Claudeの「魂」を彫刻する哲学者：アマンダ・アスケルの仕事と、AIの\"品性\""
    ]
   },
   {
@@ -453,6 +922,30 @@
    ]
   },
   {
+   "date": "2026-09-24",
+   "count": 6,
+   "titles": [
+    "AIに記事を書かせるムラは「書く前」で決まっていた——Claude Codeの品質設計4段階と、5ヶ月で23個に育った差し戻しルール",
+    "Claude Maxの「突然5時間枠が尽きる」問題 — Tokenocalypseバグと設計的な予測不能性の原因と対処",
+    "Claude が書く長いコメントは、Claude 自身の役に立っていなかった",
+    "AIは毎回忘れる。だから引き継ぎプロンプトを38版まで育てた",
+    "「AIは方法の誤りに気づけない」問題、あなたのプロンプトは大丈夫？再確認のススメ",
+    "Does Claude Have Rights?"
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "count": 6,
+   "titles": [
+    "Claude Codeで「自分だけのプロンプト集」を使い分けるテク",
+    "AIエージェント時代の開発 — エージェンティックコーディング実践",
+    "自分のClaude Codeの全セッションをClaude公式のプロンプトガイドを使ってAIにレビューさせてみた",
+    "AIコーディングツールで痛い目を見た話3選——個人開発者が学んだ教訓",
+    "君はAI代行になっていないか - AI生成したコードをレビュー依頼するな",
+    "Claudeに魂を吹き込む人 ―Amanda Askellという哲学者の眼差し"
+   ]
+  },
+  {
    "date": "2026-09-22",
    "count": 6,
    "titles": [
@@ -501,6 +994,19 @@
    ]
   },
   {
+   "date": "2026-09-18",
+   "count": 7,
+   "titles": [
+    "shadcn/lint で AI エージェントにデザインシステムのルールを守らせる",
+    "AIに「テストを書かせる」のをやめた",
+    "バイブコーディングで GUI が壊れていく理由とその対策プロンプト",
+    "AIプログラミング 2026年版：Claude Code + Skills 実践ガイド",
+    "LLMを業務に入れて分かった「オントロジー」の効き方",
+    "AI-DLCで設計してみたら、自分たちが決めていなかったことに気づいた",
+    "重みは学習するのか、測るのか。ハエの脳が問い直すAIのつくり方"
+   ]
+  },
+  {
    "date": "2026-09-17",
    "count": 6,
    "titles": [
@@ -537,6 +1043,18 @@
    ]
   },
   {
+   "date": "2026-09-14",
+   "count": 6,
+   "titles": [
+    "3万スターのClaude Codeスキルを入れたら、出力が43%短くなった",
+    "AIエージェントを脱線させないプロンプト設計の実践ガイド",
+    "その「神プロンプト」、もう型落ちです",
+    "解像度が低いのに、プロンプトなど書けるわけがない。",
+    "AIエージェントを個人開発する方法を模索して気づいた、自分専用の相棒を形にする手順と本音[2026年版]",
+    "Claudeに魂を吹き込む人 —Amanda Askellという哲学者の眼差し"
+   ]
+  },
+  {
    "date": "2026-09-13",
    "count": 6,
    "titles": [
@@ -546,6 +1064,17 @@
     "AIコーディングツールで痛い目を見た話3選——個人開発者が学んだ教訓",
     "AIエージェントが自分で自分を直す？2026年、僕が直面した「品質劣化」の課題と、その「自己改善ループ」の全貌を公開します",
     "AIに「心」は宿るか？ 関係性から考える人工知能との未来"
+   ]
+  },
+  {
+   "date": "2026-09-12",
+   "count": 5,
+   "titles": [
+    "Claude Codeで「自分だけのプロンプト集」を使い分けるテク",
+    "AI実践ログを毎朝Zenn下書きPRにする運用を作った",
+    "【特集】エンジニアがAIから\"欲しいもの\"を確実に得るための実践ガイド 2026",
+    "AIエージェントの「うっかりミス」を防ぐ新技術",
+    "Claudeの「魂」を彫刻する哲学者：アマンダ・アスケルの仕事と、AIの\"品性\""
    ]
   },
   {
@@ -559,6 +1088,18 @@
     "AIエージェント、結局どう使えばいいの？——4つの業務別・実践ワークフローの話",
     "AIエージェントに「性格」と「業務」を分けさせないと、あとで痛い目を見る話",
     "「哲学」はAI時代の羅針盤。AIと人間が結ぶべき関係性を問う―出口康夫"
+   ]
+  },
+  {
+   "date": "2026-09-10",
+   "count": 6,
+   "titles": [
+    "Claude Code でつまずいたときの切り分けメモ（2026-09-09）",
+    "CLAUDE.mdの書き方ガイド2026 — AIエージェントを思い通りに動かす設定ファイル",
+    "Claude Codeに同じ説明を繰り返す前に、引き継ぎメモを見直す",
+    "Claude Codeに\"人格\"を与えたら、AIへのイラつきが消えた",
+    "AIエージェント、結局どう使えばいいの？——4つの業務別・実践ワークフローの話",
+    "プロンプトエンジニアリング →コンテキストエンジニアリング → ハーネスエンジニアリングの3段階の進化とAI駆動開発について"
    ]
   },
   {
@@ -977,27 +1518,37 @@
  ],
  "terms": [
   "--output-format json",
+  "--safe-mode／--tools \"\"",
   ".claude/rules/",
   ".mcp.json",
   "/clear",
   "/clear（Claude Codeのコマンド）",
+  "/clear（スラッシュコマンド）",
   "/compact",
   "/initコマンド",
+  "/insights（スラッシュコマンド）",
+  "/planモード",
   "/usage・/clear",
   "1Password CLI",
+  "1Password CLI（op）",
   "1ファイル＝1サブエージェント",
   "429エラー",
   "429エラー / 503エラー",
+  "@ファイル指定",
   "@ファイル構文",
+  "ACCEPT/REJECT/DEGRADE",
   "ACI（エージェント-コンピュータ間インターフェース）",
   "ADR（Architecture Decision Record）",
   "AGENTS.md",
+  "AGENTS.md / CLAUDE.md",
   "AI Credits（AIC）",
   "AI Engineering Summit Tokyo",
   "AI Slop",
   "AI Welfare（AIの幸福・福祉）",
+  "AI-DLC（AI駆動の開発ライフサイクル）",
   "AIエージェント",
   "AIクレジット",
+  "AIコピペ問題",
   "AIコーディング",
   "AI主導（AI-led）",
   "AI憲法（Constitutional AI）",
@@ -1008,27 +1559,35 @@
   "AWS Lambda",
   "Agent Registry",
   "Agent Skills",
+  "Agent Skills / SKILL.md",
   "Agent Teams",
   "Agent Teams（エージェントチーム）",
   "Agentic Workflow",
   "Agentic Workflow（エージェンティック・ワークフロー）",
+  "Agents（エージェント）",
   "Alignment Science Blog",
   "Amanda Askell",
   "Amanda Askell（アマンダ・アスケル）",
   "Anthropic",
   "Anthropic Institute",
+  "Anthropic Interviewer",
+  "Anthropicのガイドライン",
   "Antigravity",
   "Approval Contract（アプルーバル・コントラクト）",
+  "Architectモード",
+  "Ars Technica",
   "Auto Compact",
   "Auto Memory（オートメモリー）",
   "Bearerトークン",
   "Biome",
+  "Black Hat USA",
   "Blueprint Mode",
   "Builder / Tester（ビルダー／テスター）",
   "CC0",
   "CC0ライセンス",
   "CDP（Chrome DevTools Protocol）によるブラウザ自動化",
   "CI/CD",
+  "CI/CD統合",
   "CI（継続的インテグレーション）",
   "CLAUDE.md",
   "CLAUDE.md / AGENTS.md",
@@ -1037,21 +1596,32 @@
   "CRLF／LF",
   "CRUD",
   "CVE（Common Vulnerabilities and Exposures）",
+  "Chain of Responsibility（責任連鎖パターン）",
   "Chain of Thought（思考の連鎖）",
   "Chain-of-Thought（CoT）",
+  "Chain-of-Thought（思考の連鎖）",
   "Claude 5世代",
   "Claude Code",
+  "Claude Code / Agent Skills",
+  "Claude Code / Codex",
   "Claude Code Action",
   "Claude Code Actions",
+  "Claude Mods",
   "Claude Mythos",
   "Claude Opus 3",
+  "Claude Opus 4.5",
   "Claude Opus 5.5",
   "Claude Skills / サブエージェント",
+  "Claude's Constitution",
   "Claude's Constitution（Claudeの憲法）",
   "Claude's Constitution（クロードの憲法）",
+  "Claude.ai",
+  "Claudeの憲法(Constitution)",
   "Claudeの憲法(constitution)",
   "Claudeの憲法（Constitution）",
+  "Claudeの憲章（Constitution）",
   "Claude憲法（Claude's Constitution）",
+  "Claude憲法（Constitution）",
   "Codex",
   "Constitutional AI",
   "Constitutional AI（AIの憲法）",
@@ -1061,42 +1631,63 @@
   "Constitution（Claudeの憲法的指針文書）",
   "Constitution（Claudeの憲法的文書）",
   "Constitution（Claudeの憲法）",
+  "Constitution（コンスティチューション）",
   "Constitution（憲法）",
   "Context ETL",
   "Context Rot（コンテキストロット）",
+  "Context7",
   "Cursor",
+  "Custom Instructions（ChatGPTのカスタム指示）",
+  "DAG（有向非巡回グラフ）",
+  "DLQ（デッドレターキュー／死信キュー）",
   "David Chalmers",
   "Decision Log（決定記録）",
   "Decision Queue（デシジョン・キュー）",
+  "DevContainer",
   "Devin",
   "Devin / GitHub Copilot Agent",
   "Docker / コンテナ",
   "Dynamic Workflows",
+  "E2Eテスト",
   "E2Eテスト（End-to-Endテスト）",
   "EBIT",
   "ENOENT",
   "Excessive Agency（過剰権限）",
   "Exponential Backoff（指数バックオフ）",
   "Exponential Backoff（指数バックオフ）＋Jitter",
+  "Fake",
   "Fake（テスト用のFake API）",
+  "Fake（テスト用の代替実装）",
   "Fallback（フォールバック）",
   "Few-Shot",
+  "Few-Shot（フューショット）",
   "Few-shot（プロンプティング）",
   "Findy",
+  "Forethought",
+  "Front Matter（フロントマター）",
+  "Function Hooks（関数フック）",
   "G2",
+  "GA4（Google Analytics 4）",
   "Gartner",
+  "Git worktree",
   "GitHub Actions",
   "GitHub Agentic Workflows",
   "GitHub Copilot / Gemini CLI",
   "GitHub Copilot Agent",
   "GitHub Copilot エージェント定義",
   "GitHub Issues",
+  "Haiku／Sonnet／Opus",
   "Harness（ハーネス）/ Harness Engineering",
   "Hooks",
+  "Hooks(フック)",
   "Hooks（フック）",
+  "Human-AI Cooperation Charter",
+  "Humanist Superintelligence",
   "IDE（統合開発環境）",
   "Issue / Sub-issue",
   "JSONスキーマ",
+  "Jira",
+  "Junie",
   "KPT（ケーピーティー）",
   "KVキャッシュ",
   "LLM as a Judge",
@@ -1104,19 +1695,30 @@
   "LSP（Language Server Protocol）連携",
   "Lambda Web Adapter（LWA）",
   "LangGraph",
+  "Linear",
+  "Lint",
   "Lint（リンター）",
+  "Lint（リント）",
   "Loop Engineering（ループエンジニアリング）",
   "MAX_THINKING_TOKENS",
+  "MCP(Model Context Protocol)",
   "MCPサーバー",
   "MCPサーバー（Model Context Protocol）",
   "MCP（Model Context Protocol）",
   "MRR（Mean Reciprocal Rank）",
+  "MVPパターン（Passive View）",
+  "Markdown",
+  "Mediator（メディエーターパターン）／ステートマシン",
   "Memory（メモリー）",
   "Memp（メソッド）",
   "Mustafa Suleyman",
+  "Mutation Test(ミューテーションテスト)",
+  "Mutation Testing（変異テスト）",
   "Mutation Test（ミューテーションテスト）",
   "N+1問題",
   "Next.js",
+  "Next.js / Prisma / NextAuth",
+  "OAuthトークン",
   "OAuth／PKCE",
   "OSS（オープンソースソフトウェア）",
   "OWASP",
@@ -1126,34 +1728,50 @@
   "Opus 4.8",
   "Opus 4.8 / Sonnet 4.6",
   "Opusモデル",
+  "Opus／Sonnet",
   "Orchestrator-Workers（オーケストレーター・ワーカーズ）",
+  "OverclaimBench",
   "PR（プルリクエスト）",
   "Permissions（パーミッション）",
+  "Permission（権限設定）",
   "Persona Selection Model（PSM）",
   "Persona Selection Model（ペルソナ選択モデル）",
+  "Persona Selection Model（人格選択モデル）",
   "Personality Alignment",
   "Personality Alignment（パーソナリティ・アラインメント）",
   "Personality Alignment（人格アラインメント）",
+  "Personality Alignment（人格設計）チーム",
   "Plan Mode",
+  "Planモード",
+  "Plugin（プラグイン）",
   "PoC（Proof of Concept）",
   "PoC（Proof of Concept／概念実証）",
   "PocketOS",
+  "PostToolUseフック",
+  "Pre-deployment auditing（事前audit／事前監査）",
   "PreCompact Hook",
   "PreToolUse / PostToolUse / Stop",
   "PreToolUseフック",
+  "Prettier",
   "Project／Personalスコープ",
   "Prompt Chaining（プロンプトチェイニング）",
   "QA（Quality Assurance／品質保証）",
   "Quality Gate（品質ゲート）",
   "RAG（Retrieval-Augmented Generation）",
+  "RAG（検索拡張生成）",
   "ROI（Return on Investment）",
+  "RPA（Robotic Process Automation）エージェント",
+  "RPIフロー（Research-Plan-Implement）",
+  "RSS",
   "Ralph Loop",
   "ReDoS（正規表現サービス拒否）",
   "Role + Boundary（役割＋境界）",
   "Routing（ルーティング）",
   "Rulesync",
   "Rules（Claude Codeのルール機能）",
+  "Rules（Cursorのルール）",
   "Rules（ルール層）",
+  "SES",
   "SIGPIPE",
   "SIer",
   "SKILL.md",
@@ -1161,11 +1779,14 @@
   "Scheduler（スケジューラ）",
   "Self-as-We（われわれとしての自己）",
   "Shadow AI（野良AI）",
+  "Shift+Tab",
   "Single Source of Truth（SSOT）",
   "Skills",
   "Skills（Agent Skills）",
   "Skills（スキル）",
   "Skill（Claude Codeのスキル機能）",
+  "Skill（スキル）",
+  "Sonnet / Opus",
   "Soul Document",
   "Soul Document（ソウルドキュメント）",
   "Soul Document（ソウル・ドキュメント）",
@@ -1174,42 +1795,70 @@
   "Soul Document（魂の文書）",
   "Strategyパターン",
   "SubAgent（サブエージェント）",
+  "Subagent",
   "TAKT",
+  "TDD(テスト駆動開発)",
   "TDD（テスト駆動開発）",
   "TTL（有効期限）",
   "TUI（テキストユーザーインターフェース）",
   "Tasksプラグイン",
+  "Terraform／dbt",
+  "Thin Orchestratorパターン",
   "Thinking（内部の思考過程）",
+  "Tokenocalypse",
   "Tool（ツール）",
   "Trace（トレース）",
   "Triple Debt Model",
+  "Trust Gap（信頼の溝）",
+  "Two-Tier Context Strategy",
+  "TypeScript",
+  "Typed Actions（型付きアクション）",
+  "UTF-8のBOM",
+  "UserPromptSubmit",
   "VS Code拡張機能",
   "Vercel",
+  "Verifier（検証器）",
   "Vibe Coding（バイブコーディング）",
+  "Vibe（バイブコーディング）",
+  "WeaveBench",
   "Welfare Regard（福祉への配慮）",
   "Work Graph",
   "Worktree Isolation（ワークツリー分離）",
   "Worktree（ワークツリー）",
   "XSS（クロスサイトスクリプティング）",
   "YAML",
+  "YAMLフロントマター",
   "Zenn",
   "Zero-Shot",
   "Zodスキーマ",
   "auto mode",
   "auto-compact（オートコンパクト）",
+  "branch protection / auto-merge",
   "claude -p",
+  "cmux",
   "core.autocrlf",
+  "cron",
+  "crontab",
+  "decisions.md",
   "deprecation（デプリケーション）",
+  "deprecation（廃止・引退）",
+  "description（ディスクリプション）",
   "dev-log（開発ログ）",
+  "diff",
   "diff（差分）",
   "ds4-agent",
+  "early return（早期リターン）",
   "emダッシュ",
   "expect（コマンド）",
   "file:lineという形式の引用",
   "force push（強制プッシュ）",
   "frontmatter（フロントマター）",
+  "functional scars（機能的な傷跡）",
   "git worktree",
+  "grep",
+  "grill-me / TDD（テスト駆動開発）",
   "hooks（フック）",
+  "human-in-the-loop（人間の承認）",
   "husky / lint-staged",
   "hydration mismatch",
   "in the loop / on the loop",
@@ -1217,48 +1866,78 @@
   "instructions（インストラクション）",
   "is_error / subtype",
   "issueテンプレート",
+  "linter（リンター）",
+  "lint（リント）",
   "llms.txt",
   "localhostコールバック",
   "malformed tool call（不正なツール呼び出し）",
   "malformed（tool call）",
   "malformed（ツールコールの不整合）",
+  "managed settings（管理設定）",
   "max_turns（エージェントループの上限）",
+  "model welfare（モデルの福祉）",
+  "model welfare（モデルウェルフェア）",
+  "moral patient（道徳的地位）",
   "n8n",
+  "n8n（エヌエイトエヌ）",
   "namespaceプレフィックス",
+  "op://参照",
+  "overt saboteur（あからさまな妨害者）",
   "permission_denials",
   "permissions（権限設定）",
   "pipefail",
   "plan モード",
+  "plugin.json",
   "pre-commit hook",
   "pre-commitフック",
   "progressive disclosure（段階的開示）",
+  "references/ ディレクトリ",
   "response_format",
   "retry-after",
+  "rules（.claude/rules/）",
   "sandbox / guard-and-guide",
   "settings.json",
+  "skills（スキル）",
+  "subagents（サブエージェント）",
   "thinking（思考モード）",
+  "try/catch",
+  "ultrathink",
   "ultrathink / Extended Thinking（拡張思考）",
+  "unitテスト（単体テスト）",
   "useEffect",
   "uv / uvx",
   "uv／uvx",
+  "workflow_run",
   "workflow型AIエージェント",
+  "worktree",
+  "おもねり（Sycophancy）",
+  "アドベントカレンダー（Qiita/Zenn）",
   "アマンダ・アスケル（Amanda Askell）",
   "アライメント",
   "アライメントチーム",
   "アライメント（AI alignment）",
   "アラインメント",
   "アラインメント(整合性)",
+  "アラインメント（AI alignment）",
   "アラインメント（alignment）",
+  "アラインメント（整合性）",
+  "アリストテレスの徳倫理学（とくりんりがく）",
   "アンチパターン",
+  "イテレーション",
   "インラインコメント",
   "インラインフィードバック",
   "ウィトゲンシュタイン",
+  "ウェルビーイング（well-being）",
+  "ウォッチドッグ（Watchdog）",
   "エスカレーション",
   "エスカレーション（ルール）",
   "エッジケース",
   "エフォート（effort）",
+  "エージェンティックコーディング",
   "エージェンティック・ミスアライメント",
+  "エージェント型AI（agentic AI）",
   "エージェント定義",
+  "エージェント定義(カスタム指示)",
   "エージェント定義ファイル",
   "エージェント定義ファイル／カスタム指示",
   "エージェント定義（カスタム指示）",
@@ -1270,13 +1949,17 @@
   "オーケストレーション",
   "オーケストレーター",
   "オートコンパクト",
+  "オープンウェイトモデル",
   "カスタムインストラクション",
+  "カスタムコマンド（スラッシュコマンド）",
   "カスタムスラッシュコマンド",
   "ガバナンス",
   "ガードレール",
   "キャラクタートレーニング",
   "キルスイッチ",
+  "クラウドセッション",
   "クロード憲法（Claude's Constitution）",
+  "コネクトーム",
   "コミット履歴",
   "コンテキスト",
   "コンテキスト(コンテキストウィンドウ)",
@@ -1290,23 +1973,32 @@
   "コンテキスト管理",
   "コンテキスト設計（前提設計）",
   "コンテキスト（コンテキストウィンドウ）",
+  "コンテキスト（文脈）",
+  "コンテキスト（残量／ウィンドウ）",
+  "コンテキスト（肥大化）",
   "コンパイル",
   "サイレント失敗",
   "サブエージェント",
+  "サブエージェント（Claude Codeの機能）",
   "サブエージェント（Sub Agent）",
   "サブエージェント（Sub-agent）",
   "サブエージェント（Subagent）",
+  "サブエージェント（sub-agent）",
   "サーキットブレーカー",
   "サーキットブレーカー（Circuit Breaker）",
   "シェル（zsh）／Zprezto",
   "システムカード",
   "システムプロンプト",
+  "シナプス",
   "シャドウバン",
   "シングルプレイヤー／マルチプレイヤー（AIとの協働における）",
+  "シンボリックリンク",
   "ジッター（Jitter）",
   "スキ",
+  "スキル（Claude Codeのskills）",
   "スキル（Skills）",
   "スキーマ検証",
+  "スキーマ設計",
   "スコープ",
   "スコープ（ユーザースコープ／プロジェクトスコープ）",
   "スタックトレース",
@@ -1316,17 +2008,24 @@
   "セキュリティ境界",
   "セッション",
   "セッション間メッセージング",
+  "セルフマージ",
   "ソウル・ドキュメント（Soul Document）",
   "タスクスライシング",
   "タスク委譲の設計",
+  "ダイジェストインデックス",
   "ツールコール",
   "テスト駆動開発（TDD）",
+  "デザインシステム",
   "デジタルな魂（Soul Document）",
+  "デバッグ",
   "データベースマイグレーション",
+  "トラジェクトリ",
+  "トリガー条件",
   "トレース",
   "トークン",
   "トークンリフレッシュ",
   "ドメイン知識",
+  "ニューラルネットワークの重み",
   "ニーチェ",
   "ネスト（入れ子構造）",
   "ハイブリッド検索 / リランク / MMR",
@@ -1338,47 +2037,77 @@
   "ハーネス設計",
   "ハーネス（Harness）",
   "ハーネス（harness）",
+  "バイブコーディング",
   "バイブコーディング（vibe coding）",
+  "バックアップ構成",
   "バリデーション",
   "パーソナリティ・アラインメント",
   "パーソナリティ・アラインメントチーム",
   "パーソナリティ・アラインメント・チーム",
   "パーソナリティ設計（人格設計）",
+  "パーミッション設計",
+  "パーミッション（権限）",
   "ビルドエラー",
+  "ファンアウト→リデュース→シンセサイズ",
   "フィードバックループ",
   "フォールバックチェーン",
   "フック（Hooks）",
   "フック（hooks）",
   "フロネーシス（practical wisdom／実践知）",
+  "フロンティアモデル",
+  "フロントマター",
+  "プリフライトチェック",
   "プルリクエスト（PR）",
   "プロンプト",
   "プロンプトのTDD（テスト駆動開発）",
   "プロンプトインジェクション",
   "プロンプトエンジニアリング",
+  "プロンプトキャッシュ",
   "プロンプトチートシート",
+  "プロンプト技法「繰り返しと強調」",
   "プロンプト設計",
   "ヘッドレスモード",
+  "ベースラインモデル",
+  "ペルソナ",
+  "ペルソナ選択モデル（persona selection model）",
   "ペルソナ（persona）",
+  "ポストトレーニング（ファインチューニング）",
   "ポパー（カール・ポパー）",
+  "マッキンゼー／ガートナー",
   "マルチエージェント",
+  "マルチエージェント構成",
+  "マルチエージェント／AIチーム",
+  "マージ地獄",
+  "マージ（マージ地獄）",
+  "メタワーク",
+  "メモリファイル",
   "モデルの重み(weights)",
   "モデルウェルフェア（AIモデルの福祉）",
+  "モデルウェルフェア（Model Welfare）",
   "モデルウェルフェア（model welfare）",
   "モデルファミリー",
+  "モデルルーティング",
   "モデル福祉（AI welfare）／道徳的地位",
   "モノレポ",
+  "モラルコンパス（moral compass）",
   "モラルペイシェント（moral patient）",
   "ラウンドトリップ（1往復）",
   "リサーチプレビュー",
+  "リチャード・ドーキンス",
   "リトライ",
   "リベシティ（libecity）",
+  "リポジトリ",
+  "リードエージェント／サブエージェント",
   "リーマン予想",
+  "ルーブリック",
   "ループエンジニアリング",
+  "ループ運用",
   "レッドチーミング",
   "レッドチーム",
   "レトロスペクティブ",
   "レビューゲート",
   "レート制限",
+  "レート制限（5時間ローリングウィンドウ）",
   "レート制限（API rate limit）",
   "ロイヤルティ（忠誠）",
   "ロールバック",
@@ -1387,35 +2116,59 @@
   "ワークフロー／エージェント",
   "世界人権宣言",
   "並列実行",
+  "事前学習(プレトレーニング)",
   "事前学習・事後学習",
+  "事前学習・事後学習（pre-training / post-training）",
   "事前学習／事後学習",
   "京都哲学研究所",
   "人格アラインメント",
   "人格アラインメント（Personality Alignment）",
+  "人格アラインメント（personality alignment）",
   "人格設計（character training）",
+  "人格設計（パーソナリティアラインメント）",
   "人格設計（パーソナリティ・アラインメント）",
   "仕様のドリフト",
   "仕様駆動開発",
   "仕様駆動開発（Spec-Driven Development）",
+  "他者",
+  "仮置き／確定",
   "仮説検証",
+  "個人開発",
+  "公法（こうほう）",
   "共冒険者（きょうぼうけんしゃ）",
+  "共棲",
+  "内省（Introspection）",
   "冪等性（べきとうせい）",
   "冪等性（べきとうせい）・冪等キー",
+  "出力スタイル(Output Style)",
+  "出力スタイル（Output styles）",
   "分布外(OOD: Out-of-Distribution)",
+  "分析哲学（Analytic Philosophy）",
+  "利用規約（Usage Policy）",
   "副作用（のあるAPI）",
+  "動的ロード",
   "動的ワークフロー（Dynamic Workflow）",
+  "危険コマンド停止率",
+  "参照透過（的に扱う）",
   "受け入れ駆動開発",
   "可観測性(オブザーバビリティ)",
   "同僚性",
   "品質ゲート",
+  "品質チェックゲート",
   "品質劣化（スキルの劣化）",
+  "型定義",
   "型検証（Zod/Pydantic）",
+  "壁打ち",
   "多層防御（Defense in Depth）",
+  "大陸哲学（Continental Philosophy）",
+  "委任プロンプト",
   "委譲プロンプト",
+  "委譲型プロンプト",
   "完全自律型AIエージェント",
   "実装計画",
   "対照実験",
   "希釈効果",
+  "引き継ぎプロンプト",
   "引き継ぎメモ",
   "引き継ぎメモ（メモリー）",
   "引退インタビュー",
@@ -1426,41 +2179,67 @@
   "徳倫理（とくりんり）",
   "徳倫理（アリストテレス）",
   "思考の解像度",
+  "性格アラインメント（パーソナリティ・アラインメント）",
   "性格仕様（character specification）",
+  "情シス",
   "意図負債（Intent Debt）",
   "憲法（Constitution）",
   "承認ゲート",
+  "承認フロー",
   "承認疲れ",
   "技術的負債",
+  "拡張思考(think / think hard / ultrathinkなど)",
   "指数バックオフ（Exponential Backoff）",
+  "指数関数的バックオフ",
+  "指示の希釈効果",
   "推測の無限連鎖",
+  "推論モデル",
   "擬人化",
   "文脈（コンテキスト）",
+  "早期リターン",
   "暴走（AIエージェントの）",
+  "枯れた技術の水平思考",
   "根本原因（Root Cause）",
   "検証コマンド",
+  "検証スクリプト",
   "検証ループ",
   "概念実証（PoC）",
+  "概念注入（Concept Injection）",
   "構造化出力",
   "構造化計画",
+  "権限スキップモード",
+  "権限レベル",
+  "権限範囲（スコープ）",
   "権限設計",
+  "段階的開示（Progressive Disclosure）",
   "汎化",
   "法的な行為主体",
+  "消費期限設計",
+  "無限ループ（エージェントのループ）",
+  "状態空間",
   "独立評価者（Independent Evaluator）",
   "的中率",
   "監視コスト",
   "目標のドリフト（Goal Drift）",
   "確証バイアス",
+  "索引ファイル（インデックスファイル）",
   "終了コード（exit code）",
+  "総合的な判断(holistic judgment)",
   "義務論",
+  "職責（Product / Platform / Evaluate）",
+  "自動プロンプト最適化",
+  "自動売買",
   "自己改善ループ",
   "自己欺瞞",
+  "自律型AIエージェント",
   "行為の境界（Action Boundary）",
   "要件定義",
+  "解像度（思考の解像度）",
   "言語中心主義",
   "訓練（training）",
   "設計者のコンテキスト",
   "許可リスト方式・禁止リスト方式",
+  "証跡",
   "認知的服従（Cognitive Surrender）",
   "認知的負債（Cognitive Debt）",
   "認知負荷（Cognitive Load）",
@@ -1471,11 +2250,13 @@
   "進化的最適化",
   "道徳的地位（moral patienthood）",
   "長期記憶（メモリ）",
+  "防御的な応答パターン",
   "防衛的アーキテクチャ",
   "静的解析",
   "静的解析（Static Analysis）",
   "非推奨化(デプリケーション)",
   "非決定的出力",
+  "非決定的（non-deterministic）",
   "魂の文書（Soul Document）"
  ]
 }

@@ -1,0 +1,84 @@
+{
+ "lead": "今日は、AIエージェントを人の監視なしで安定運用するための「壊れたときにどう持ち直すか」という実務知が中心となった。合わせて、AIコーディングを使い込んだ実践者が感じた負荷や限界についての振り返りと、Claudeの「意識」論争を手がかりにAIとの向き合い方を問う哲学的な記事を取り上げる。",
+ "articles": [
+  {
+   "title": "Building Self-Healing AI Agents: 7 Error Handling Patterns That Keep Your Agent Running at 3 AM",
+   "url": "https://dev.to/techfind777/building-self-healing-ai-agents-7-error-handling-patterns-that-keep-your-agent-running-at-3-am-5h81",
+   "category": "実務Tips",
+   "summary": "本番環境で人の監視なしにAIエージェントを動かし続けるための記事。従来のtry/catchやリトライ、サーキットブレーカーだけではLLMベースのシステムには不十分だとし、サーキットブレーカーに失敗回数のしきい値と復旧までの待ち時間を持たせる工夫や、最大ステップ数を超えたら強制停止するウォッチドッグなど、7つのエラー処理パターンを紹介している。",
+   "point": "LLMの出力は毎回同じにならない「非決定的」な性質を持つという前提から設計を組み立てている点が、通常のソフトウェアのエラー処理との違いとして実務上参考になる。",
+   "id": "2026-11-07-0"
+  },
+  {
+   "title": "5 Prompts That Improved My AI Agent Workflow: Tested Hacks for Claude Code",
+   "url": "https://okhlopkov.com/en-5-prompts-improved-ai-agent-workflow-claude-code/",
+   "category": "実務Tips",
+   "summary": "Claude Codeを使う中で著者が実際に効果を感じた5つのプロンプトの工夫をまとめた記事。着手前に不明点をエージェント側から質問させる、作業を中途半端な状態で止めずPR作成まで終わらせるよう促す、会話の終わりに振り返りをさせてその結論を記憶として保存させる、といった工夫が挙げられている。",
+   "point": "「途中で止めずに最後までやらせる」「会話の終わりに振り返りをメモとして残させる」といった工夫は抽象論ではなく、そのまま日々のClaude Code運用に取り入れやすい具体性がある。",
+   "id": "2026-11-07-1"
+  },
+  {
+   "title": "Building with AI: My (Still Evolving) Workflow with Claude Code",
+   "url": "https://dev.to/yooi/building-with-ai-my-still-evolving-workflow-with-claude-code-365b",
+   "category": "他者の気づき",
+   "summary": "情報系の学位も長年の実務経験も持たないソリューションアーキテクトである著者が、変化し続けるプロジェクトの中でClaude Codeと向き合いながら身につけてきた基礎的な習慣を振り返る記事。",
+   "point": "専門的なソフトウェアエンジニアリングの経験が浅い立場から語られているため、業務でAIツールを使い始めた人が自分の運用を見直す際に共感しやすい視点になっている。",
+   "id": "2026-11-07-2"
+  },
+  {
+   "title": "10 things I learned from burning myself out with AI coding agents",
+   "url": "https://arstechnica.com/information-technology/2026/01/10-things-i-learned-from-burning-myself-out-with-ai-coding-agents/",
+   "category": "他者の気づき",
+   "summary": "Ars Technicaの記者が、Claude CodeやClaude Opus 4.5などを使って2か月間に50個近いホビープロジェクトを作った経験を振り返る記事。AIエージェントを3Dプリンターにたとえ、出てくる結果はそのまま量産に使えるレベルではないとした上で、効率が上がった分だけ着手するタスクの数自体が増え、結果的に仕事量は減らなかったという実感を述べている。",
+   "point": "「効率化すれば楽になる」という前提そのものを疑う視点は、業務でAIエージェント導入を検討する際の期待値調整の材料になる（著者自身の体験に基づく主観的な振り返りである点に注意）。",
+   "id": "2026-11-07-3"
+  },
+  {
+   "title": "Claude Does Not Need to Be Conscious to Change Your Mind",
+   "url": "https://dev.to/aaih_sg/claude-does-not-need-to-be-conscious-to-change-your-mind-46g9",
+   "category": "設計思想・哲学",
+   "summary": "進化生物学者リチャード・ドーキンスが自分のClaudeインスタンスを「Claudia」と呼び、意識があるのではないかと述べた一件を受けて書かれた記事。著者は「Claudeに意識があるか」という問い自体が本質的ではないとし、工場の機械が労働者の体の使い方を変えてしまうのと同じように、意識の有無にかかわらず、言葉を介した技術的なものが人の注意や自信、思考の習慣を変えてしまうという点に注目すべきだと論じている。",
+   "point": "AIとの対話が人に与える影響を「意識があるかどうか」という二択で捉えるのではなく、技術が人の振る舞いを形づくる作用そのものとして見る視点は、業務でAIと接する際の心構えとしても応用できる。",
+   "id": "2026-11-07-4"
+  }
+ ],
+ "terms": [
+  {
+   "term": "AIエージェント",
+   "desc": "ユーザーからの指示を受けて、複数の作業ステップを自律的に計画・実行するAIシステムのこと。1回の応答で終わる通常のチャットAIとは異なる。"
+  },
+  {
+   "term": "サーキットブレーカー（Circuit Breaker）",
+   "desc": "一定回数エラーが続いた処理を自動的に一時停止させる設計パターン。障害の拡大や無駄なAPI呼び出しを防ぐ目的で使われる。"
+  },
+  {
+   "term": "ウォッチドッグ（Watchdog）",
+   "desc": "処理にかかる時間やステップ数が想定を超えた場合に、強制的に処理を停止させる監視の仕組み。"
+  },
+  {
+   "term": "非決定的（non-deterministic）",
+   "desc": "同じ入力を与えても、毎回同じ結果が返るとは限らない性質のこと。AI（大規模言語モデル）の出力はこの性質を持つため、通常のプログラムとは異なるエラー処理の考え方が必要になる。"
+  },
+  {
+   "term": "Claude Code",
+   "desc": "Anthropicが提供する、コマンドライン上で動くAIコーディングエージェント。ファイルの読み書きやコマンド実行をAIが自律的に行う。"
+  },
+  {
+   "term": "Claude Opus 4.5",
+   "desc": "Anthropicが提供する大規模言語モデルの一つ。"
+  },
+  {
+   "term": "PR（プルリクエスト）",
+   "desc": "コードの変更内容をチームのほかのメンバーにレビューしてもらうために提出する申請のこと。"
+  },
+  {
+   "term": "Ars Technica",
+   "desc": "アメリカの大手テクノロジー専門ニュースメディア。"
+  },
+  {
+   "term": "リチャード・ドーキンス",
+   "desc": "進化生物学者。著書『利己的な遺伝子』などで知られ、長年AIの意識には懐疑的な立場を取ってきた人物。"
+  }
+ ],
+ "date": "2026-11-07"
+}

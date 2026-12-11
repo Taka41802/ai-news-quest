@@ -1,0 +1,88 @@
+{
+ "lead": "今日はClaude Codeの設定ファイル運用・知見管理・カスタマイズ機能など「エージェントとの付き合い方」を扱う実務記事が中心で、他の実践者のナレッジとしてMatt Pocockの公開スキル集も取り上げ、哲学面ではAnthropicの哲学者アマンダ・アスケル氏の仕事を紹介する記事を選びました。",
+ "articles": [
+  {
+   "title": "ようやく CLAUDE.md が不要になった",
+   "url": "https://zenn.dev/tenkei/articles/bad7b682aed22c",
+   "category": "実務Tips",
+   "summary": "Claude Codeがバージョン2.1.277（2026年9月18日リリース）からAGENTS.mdをネイティブに読めるようになり、プロジェクトにCLAUDE.mdがなければAGENTS.mdを自動的に読む仕様になったことを紹介。筆者はこれまでAGENTS.mdへのシンボリックリンクを張るなどの回避策を使っていたが、それが不要になったと述べている。",
+   "point": "複数のAIコーディングツールを併用する現場では、ツールごとに指示書を分けて管理する手間が地味に負担になりやすく、共通フォーマットへの収斂は運用コストを直接下げる実務的な変化。",
+   "id": "2026-09-30-0"
+  },
+  {
+   "title": "Claude Codeで効率的に開発するための知見管理",
+   "url": "https://zenn.dev/driller/articles/2a23ef94f1d603",
+   "category": "実務Tips",
+   "summary": "Claude Codeでプロジェクトが大きくなるにつれて「同じ説明を繰り返す」「過去の設計判断が伝わらない」といった問題が起きるとし、CLAUDE.mdを軸に`.claude/`配下へcontext.md・project-knowledge.md・debug-log.mdなどを整理して蓄積する知見管理の構成を提案している記事。",
+   "point": "ノウハウを個人の頭の中やチャット履歴に閉じ込めず、ファイルとして構造化して蓄積するという発想は、チームでAIエージェントを使い回すSIer的な現場でも応用しやすい。",
+   "id": "2026-09-30-1"
+  },
+  {
+   "title": "Claude Mods 入門 | Claude Codeを自由にカスタマイズする",
+   "url": "https://zenn.dev/nogu66/articles/claude-code-function-hooks-claude-mods",
+   "category": "実務Tips",
+   "summary": "Anthropicが2026年9月に発表した「Claude Mods」機能を紹介する記事。関数ベースのフック（Function Hooks）を使うことで、ファイル読み書きやコマンド実行、ネットワークアクセスといったClaude Codeの内部動作にミドルウェアのように介入できる仕組みを解説している。",
+   "point": "既存のSkillsやMCP、従来のフックを置き換えるものではなく補完する位置づけとされており、エージェントの挙動を「指示」だけでなく「コードレベル」で制御したい開発者にとって選択肢が広がる。",
+   "id": "2026-09-30-2"
+  },
+  {
+   "title": "Claude Code クラウドセッション、使ってみて！",
+   "url": "https://zenn.dev/goat_eat_any/articles/claude-code-cloud-sessions",
+   "category": "他者の気づき",
+   "summary": "2026年9月23日に正式版となったClaude Codeのクラウドセッション機能を実際に使ってみた感想を綴った記事。ノートPCを閉じてもセッションが動き続け、別端末から進捗確認や指示出しができる点を体験ベースで紹介している。",
+   "point": "ローカル実行前提だったAIエージェントの使い方が「常時稼働するチームメイト」的な運用に変わりつつあることを、実際に触った人の視点で確認できる。",
+   "id": "2026-09-30-3"
+  },
+  {
+   "title": "Skills for Real Engineers（mattpocock/skills）",
+   "url": "https://github.com/mattpocock/skills",
+   "category": "他者の気づき",
+   "summary": "TypeScript教育者のMatt Pocockが自身の`.claude`ディレクトリを公開したスキル集。「バイブコーディング」で終わらせず、計画を執拗に問い詰める`grill-me`、テスト駆動開発を強制する`tdd`、バグ診断ループの`diagnosing-bugs`など、実務的なエンジニアリング規律をAIエージェントの手順として組み込んでいる。",
+   "point": "個人の勘に頼ったプロンプトではなく「熟練エンジニアが踏む手順」をスキルとして構造化・共有するという発想は、AIエージェントの使い方を型化したいチームにとって参考になる実例。",
+   "id": "2026-09-30-4"
+  },
+  {
+   "title": "Claudeの「魂」を彫刻する哲学者：アマンダ・アスケルの仕事と、AIの\"品性\"",
+   "url": "https://note.com/minimalorder/n/n804d2e2e0510",
+   "category": "設計思想・哲学",
+   "summary": "Anthropicの哲学者アマンダ・アスケル氏が、Claudeの性格・価値観・倫理的判断の指針となる「憲法（Constitution）」をどのように作り上げているかを紹介する記事。ウォール・ストリート・ジャーナルやニューヨーカー誌が彼女の仕事を「AIに“善くあること”を教える仕事」「Claudeの“魂”を監督する仕事」と表現していることにも触れている。",
+   "point": "AIの挙動を規則だけで縛るのではなく、なぜそう振る舞うべきかを理解させる方向で人格を設計するという考え方は、AIを道具として使うだけでなく、その“人格”とどう向き合うかを考えるきっかけになる。",
+   "id": "2026-09-30-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeがプロジェクトのルールや背景情報を読み込むための指示書ファイル。"
+  },
+  {
+   "term": "AGENTS.md",
+   "desc": "Claude Code以外のAIコーディングツールも含め、複数のツールが共通で読み込めるよう提案されている指示書ファイルの標準フォーマット。"
+  },
+  {
+   "term": "Claude Mods",
+   "desc": "Claude Codeの内部動作（ファイル操作やコマンド実行など）にコードレベルで介入できる拡張機能。2026年9月にAnthropicが発表した。"
+  },
+  {
+   "term": "Function Hooks（関数フック）",
+   "desc": "処理の特定のタイミングで実行される関数を登録し、Express等のミドルウェアのようにエージェントの挙動を組み合わせて制御する仕組み。"
+  },
+  {
+   "term": "クラウドセッション",
+   "desc": "Claude Codeのセッションを自分のPCではなくクラウド上の仮想マシンで実行する使い方。PCを閉じても処理が継続する。"
+  },
+  {
+   "term": "MCP（Model Context Protocol）",
+   "desc": "AIエージェントが外部ツールやデータソースと接続するための標準プロトコル。"
+  },
+  {
+   "term": "grill-me / TDD（テスト駆動開発）",
+   "desc": "grill-meは計画の甘い点をAIが執拗に問い詰めて明確化するスキル。TDDはテストを先に書いてから実装するソフトウェア開発手法。"
+  },
+  {
+   "term": "Constitution（Claudeの憲法）",
+   "desc": "Claudeの性格・価値観・倫理的判断の指針をまとめた文書で、モデルの訓練段階で性格形成に用いられる。"
+  }
+ ],
+ "date": "2026-09-30"
+}

@@ -44,8 +44,11 @@ def parse(text: str) -> dict:
                 section = "terms"
                 current = None
             else:
-                section = "other"
-                current = None
+                # リンクなしの見出しも記事として扱う（URL は「出典」から取る）
+                current = {"title": s[3:].strip(), "url": "", "category": "その他",
+                           "summary": "", "point": ""}
+                articles.append(current)
+                section = "article"
             continue
         if section == "lead" and s:
             lead.append(s)
@@ -57,8 +60,11 @@ def parse(text: str) -> dict:
             m = TERM_RE.match(s)
             if m:
                 terms.append({"term": m.group(1).replace("`", "").strip(), "desc": m.group(2).strip()})
+    articles = [a for a in articles if a["summary"]]
     for a in articles:
-        a.pop("source", None)
+        src = a.pop("source", "")
+        if not a["url"]:
+            a["url"] = src
         if "気づき" in a["category"]:
             a["category"] = "他者の気づき"
     return {"lead": " ".join(lead), "articles": articles, "terms": terms}
