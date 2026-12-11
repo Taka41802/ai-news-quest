@@ -77,6 +77,8 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);
 .row{display:flex;gap:8px;margin-top:8px}.row button{flex:1}
 .note{font-size:13px;color:var(--sub)}
 .err{color:var(--ng);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:12;animation:toastin 2.6s ease forwards}
+@keyframes toastin{0%{opacity:0;transform:translate(-50%,12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -128,7 +130,28 @@ async function init() {
   } catch (e) {
     app.innerHTML = `<p class="err">記事を読み込めませんでした。電波の良い場所で開き直してください。</p>`; return;
   }
+  lastCheck = Date.now();
   window.addEventListener("hashchange", route); route();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+}
+
+// 裏から戻ってきたとき、新しい記事が出ていれば画面を描き直す（記事を読んでいる途中なら描き直さない）
+let lastCheck = 0;
+async function refresh() {
+  if (Date.now() - lastCheck < 60 * 1000) return;
+  lastCheck = Date.now();
+  let next;
+  try { next = await getJSON("data/index.json"); } catch (e) { return; }
+  const changed = next.days[0]?.date !== INDEX.days[0]?.date || next.days.length !== INDEX.days.length;
+  INDEX = next;
+  if (!changed) { if (!location.hash.startsWith("#a/")) route(); return; }
+  dayCache = {};
+  if (!location.hash.startsWith("#a/")) { location.hash = ""; route(); toast("新しい記事が届きました"); }
+}
+
+function toast(text) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
 }
 
 function route() {
