@@ -1,0 +1,92 @@
+{
+ "lead": "今日は、Claude Codeを実務で使いこなすための具体的な工夫（サブエージェントの設計、CLAUDE.mdの書き方、エラー対処）が中心で、他の実践者の気づきでは「指示を増やすほど良くなるわけではない」という逆説的な体験が目立った。思想・哲学系では、AnthropicがClaudeの判断基準を定めた「憲法（Constitution）」を公開した経緯を取り上げる。",
+ "articles": [
+  {
+   "title": "Claude Codeのサブエージェント、作り方とベストプラクティス（2026年版）",
+   "url": "https://qiita.com/dai_chi/items/be7d85b7413ed02e8a19",
+   "category": "実務Tips",
+   "summary": "長い会話で不要な情報がメインのやり取りに混ざり込み、推論精度が落ちる問題を踏まえ、Claude Codeのサブエージェント（独立したコンテキストウィンドウで動く専門エージェント）の基本的な作り方からベストプラクティスまでをまとめた記事。",
+   "point": "タスクごとに専用のサブエージェントへ処理を切り出し、結果だけをメインセッションに返す設計は、複雑な作業でもコンテキストを汚さずに精度を保つ実務上の工夫として参考になる。",
+   "id": "2026-10-29-0"
+  },
+  {
+   "title": "Claude Code初学者が「業務自動化」を実現するまでのロードマップ",
+   "url": "https://qiita.com/marugame/items/8b870661f80d63499336",
+   "category": "実務Tips",
+   "summary": "Claude Codeの初学者が、Qiitaへの記事投稿を自動化するところまでを目標に、APIトークンの準備からClaude Codeに記事を作成・投稿させる手順までを順を追って解説したロードマップ記事。",
+   "point": "一連の手順を再利用可能な「スキル」としてまとめ、繰り返し作業を自動化していく進め方は、日常業務の定型作業をAIエージェントに任せていく際の具体的な参考になる。",
+   "id": "2026-10-29-1"
+  },
+  {
+   "title": "5 CLAUDE.md Rules That Made My AI Stop Asking and Start Doing",
+   "url": "https://dev.to/yurukusa/5-claudemd-rules-that-made-my-ai-stop-asking-and-start-doing-43e1",
+   "category": "実務Tips",
+   "summary": "Claude Codeが作業中に確認の質問を頻繁に挟んでくる原因は、AI自体ではなくCLAUDE.mdの書き方にあるとして、曖昧な期待値を「あらかじめ決めたルール」に書き換えることで確認の手間を減らす工夫を紹介する記事。",
+   "point": "「判断に迷ったらこうする」という分岐をあらかじめ明文化しておく発想は、AIエージェントへの指示を都度与え直す手間を減らしたい実務者にそのまま応用できる。",
+   "id": "2026-10-29-2"
+  },
+  {
+   "title": "Claude Codeでparse error near `()'みたいのが出る時",
+   "url": "https://scrapbox.io/zakuni/Claude_Code%E3%81%A7parse_error_near_%60()'%E3%81%BF%E3%81%9F%E3%81%84%E3%81%AE%E3%81%8C%E5%87%BA%E3%82%8B%E6%99%82",
+   "category": "実務Tips",
+   "summary": "Claude Code利用中に`parse error near '()'`というエラーが出る原因が、利用していたzshの設定フレームワーク（Zprezto）にあったとして、`SHELL=/bin/bash claude`で起動する回避策や、`.zshrc`側でClaude Code実行時だけ設定の読み込みを止める対処法を紹介する記録。",
+   "point": "AIエージェント自体の不具合ではなく、普段使っているシェル環境との相性がエラーの原因になることがあるという切り分けの視点は、同様のエラーに遭遇した際にまず確認すべきポイントとして実務に活かせる。",
+   "id": "2026-10-29-3"
+  },
+  {
+   "title": "I Cut My CLAUDE.md in Half, and Claude Code Stopped Fighting Itself（Lifehacker Japan版）",
+   "url": "https://www.lifehacker.jp/article/2610-i-cut-my-claudemd-in-half-and-claude-code-stopped-fighting-itself/",
+   "category": "他者の気づき",
+   "summary": "CLAUDE.mdに指示を書き込みすぎたところ、長い会話の途中から「emダッシュを使わない」といったルールが無視されるようになり、原因を調べると似た内容のルールが重複していたことが分かったという体験記。Claude Code自身にファイルを整理させ、詳細なガイドラインを別ファイルに分離したところ、長い会話でも挙動が安定したという。",
+   "point": "「指示を増やすほど精度が上がる」とは限らず、重複した指示がむしろAIの挙動を不安定にするという逆説的な気づきは、プロジェクトの指示ファイルを育てていく際に見直すべき観点を示している。",
+   "id": "2026-10-29-4"
+  },
+  {
+   "title": "Claude's Constitution（Claudeの憲法）",
+   "url": "https://www.anthropic.com/news/claude-new-constitution",
+   "category": "設計思想・哲学",
+   "summary": "Anthropicが2026年1月、Claudeの判断基準を定めた文書「Constitution（憲法）」の改訂版をCC0（パブリックドメイン相当）で公開した。「広く安全であること」「広く倫理的であること」「Anthropicのガイドラインを守ること」「本当に役立つこと」という優先順位を示し、望ましい行動の理由そのものをClaudeに教えることで、未知の状況にも応用しやすくするという考え方に基づいているとされる。",
+   "point": "行動のルールを個別に列挙するのではなく「なぜそうすべきか」という理由づけを教えることで汎化を狙うという発想は、AIの「人格」や振る舞いを固定的な仕様ではなく、継続的に言語化・更新していく対象として捉える視座を与えてくれる。",
+   "id": "2026-10-29-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "サブエージェント（Subagent）",
+   "desc": "Claude Codeなどが、特定の作業だけを切り出して処理させるために呼び出す、独立した専門エージェントのこと。"
+  },
+  {
+   "term": "コンテキストウィンドウ",
+   "desc": "AIが一度に読み込んで参照できる、会話履歴や情報の範囲のこと。"
+  },
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeにプロジェクトのルールや前提情報を伝えるために、プロジェクト内に置く設定ファイルのこと。"
+  },
+  {
+   "term": "スキル（Skills）",
+   "desc": "Claude Codeなどで、繰り返し使う作業手順をまとめて再利用できるようにした機能のこと。"
+  },
+  {
+   "term": "シェル（zsh）／Zprezto",
+   "desc": "コマンドを実行するためのプログラムの一種（シェル）と、そのzsh向けの設定を便利にする拡張フレームワークのこと。"
+  },
+  {
+   "term": "emダッシュ",
+   "desc": "欧文で使われる長い横線（—）の記号のこと。文章の区切りや強調に使われる。"
+  },
+  {
+   "term": "Constitution（憲法）",
+   "desc": "AnthropicがClaudeの価値観や判断基準を言語化した文書のこと。モデルの学習に反映される。"
+  },
+  {
+   "term": "CC0",
+   "desc": "著作権を放棄し、誰でも自由に利用できるようにするためのライセンス表示のこと。"
+  },
+  {
+   "term": "汎化",
+   "desc": "学習した内容を、個別の事例だけでなく未知の状況にも応用できる能力のこと。"
+  }
+ ],
+ "date": "2026-10-29"
+}

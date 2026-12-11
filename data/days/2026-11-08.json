@@ -1,0 +1,108 @@
+{
+ "lead": "今日は、コードレビュー自動化やプロンプト設計、利用量管理といった実務Tipsに加え、「AIによる複数プラットフォーム自動化」や「AIエージェント開発」で実際に失敗した経験を率直に振り返る記事が目立った。設計思想では、Anthropicの23,000語に及ぶ「憲法（Constitution）」の長さ自体が、AIの性格設計がまだ答えの出ていない課題であることを示しているという指摘を取り上げる。",
+ "articles": [
+  {
+   "title": "Claude Code Actionsでコードレビューの負荷を下げる",
+   "url": "https://zenn.dev/sompojapan_dx/articles/164da2ab3d1254",
+   "category": "実務Tips",
+   "summary": "AI駆動開発によってコードレビューの量が増え、レビュアーの負荷が課題になっているという背景から、Claude Code Actionsによるレビュー自動化にカスタムインストラクションを加えて改善した事例を紹介する記事。デフォルト設定では指摘が全体コメントにまとまってしまい観点や優先度が分かりにくいため、日本語でのレビューやGitHubのインラインフィードバック機能を使うよう設定する具体的な手順を示している。",
+   "point": "レビュー自動化を「導入すること」自体ではなく、「指摘の出し方」まで設定でコントロールするという視点は、SIer業務でAIレビューを導入する際にそのまま参考になる。",
+   "id": "2026-11-08-0"
+  },
+  {
+   "title": "Prompt Engineering for AI Agents: 7 Production Patterns That Beat \"Better Prompts\"",
+   "url": "https://dev.to/suifeng023/prompt-engineering-for-ai-agents-7-production-patterns-that-beat-better-prompts-3p9h",
+   "category": "実務Tips",
+   "summary": "「役割だけ与えて境界を与えない」プロンプトはエージェントが暴走しやすいとして、役割と制約をセットで書く「Role + Boundary」、思考過程を簡潔な記録として残す「Decision Log」、まず計画を書かせてから実行させる「Plan First, Act Second」、高リスクな判断では答えずに人にエスカレーションさせるルールなど、本番運用を想定した7つの設計パターンを紹介する記事。",
+   "point": "「良いプロンプト文を書く」ことよりも「プロンプトの構造・運用ルールを設計する」ことを重視する姿勢は、個々の指示文の工夫に留まらず、AIエージェントを業務フローに組み込む際の土台づくりの参考になる。",
+   "id": "2026-11-08-1"
+  },
+  {
+   "title": "Claude Code Tips Complete Guide - Practical Techniques for Beginners",
+   "url": "https://lilting.ch/articles/claude-code-tips-guide",
+   "category": "実務Tips",
+   "summary": "Claude Codeのトークン使用量を/usageコマンドで確認し、消費が多ければ/clearで会話をリセットする運用方法を紹介する記事。タスク完了時、新機能への切り替え時、使用量が70%を超えた時、別プロジェクトへ移る時など、会話を分割すべき具体的なタイミングも挙げている。",
+   "point": "「何となく会話を続ける」のではなく、区切るべきタイミングを基準として持つことは、長時間の対話でコンテキストが肥大化し応答の質が落ちるのを防ぐ実務的な工夫になる。",
+   "id": "2026-11-08-2"
+  },
+  {
+   "title": "I Tried to Automate Marketing Across 10 Platforms with AI — Here's What Worked and What Broke",
+   "url": "https://dev.to/yurukusa/i-tried-to-automate-marketing-across-10-platforms-with-ai-heres-what-worked-and-what-broke-29h2",
+   "category": "他者の気づき",
+   "summary": "Claude Codeとブラウザ自動化を使って11個のプラットフォームへのマーケティング投稿を自動化しようとした記録。標準的なAPIを持つはてなブログやnote、Qiitaなどは安定して動いた一方、Zennでは記事が2度にわたり全消去される致命的な不具合が発生し、Redditではアカウント作成直後にシャドウバンされたとしている（数値は著者の自己申告に基づく）。",
+   "point": "「APIが用意されているサービスは自動化しやすく、投稿フォームを模したUI操作は脆い」という切り分けは、業務でAIにブラウザ操作を任せる際に、どこまでなら安全に自動化できるかを見積もる手がかりになる。",
+   "id": "2026-11-08-3"
+  },
+  {
+   "title": "I Tried Building an AI Agent and It Failed Halfway Through. Here's Why.",
+   "url": "https://dev.to/leena_malhotra/i-tried-building-an-ai-agent-and-it-failed-halfway-through-heres-why-3na5",
+   "category": "他者の気づき",
+   "summary": "3週間かけてコードレビューを自動化するAIエージェントを開発した著者が、途中で頓挫した経験を振り返る記事。原因を「エージェントが実務のワークフローで何の役に立つのか」の理解不足に求め、想定外の状況に出会った際にエージェントが無理に処理を続けて余計な指摘を出すか、逆に黙って失敗して信頼を失うかのどちらかに陥ったと述べている。",
+   "point": "失敗の原因を技術的な実装ミスではなく「エージェントに何をどこまで任せるかの設計不足」に置いている点は、AIエージェント導入を検討する際に技術検証より先に押さえるべき論点を示している。",
+   "id": "2026-11-08-4"
+  },
+  {
+   "title": "What Anthropic's New 23,000-Word AI Constitution Reveals About Its Struggles",
+   "url": "https://besthub.dev/articles/what-anthropic-s-new-23-000-word-ai-constitution-reveals-about-its-struggles-c5fecf4c609e",
+   "category": "設計思想・哲学",
+   "summary": "Anthropicが2026年1月に公開したClaudeの「憲法（Constitution）」が、2023年版の約2,700語から23,000語へ大幅に増えたことを取り上げ、AnthropicがClaudeの性格づけについてまだ答えを持たないまま試行を続けていることの表れだと論じる記事。Anthropic自身もこの文書を「永続的な作業中（perpetual work in progress）」と位置づけ、将来「見当違い（misguided）」に見える可能性があると認めている点も紹介している。",
+   "point": "文書が長く・詳細になることを「成熟」ではなく「未解決の課題の多さ」の表れとして読む視点は、AIの振る舞いのブレを仕様の不備と捉えるか、本質的に答えの出ていない問題と捉えるかという向き合い方の違いを考えさせる。",
+   "id": "2026-11-08-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Claude Code Actions",
+   "desc": "GitHub上のプルリクエストなどに対して、Claude Codeが自動でコードレビューなどを行う仕組み。CI/CDの一部として組み込める。"
+  },
+  {
+   "term": "カスタムインストラクション",
+   "desc": "AIツールの標準の動作に対して、利用者側が独自に追加する指示設定のこと。出力言語やコメントの出し方などを変更できる。"
+  },
+  {
+   "term": "インラインフィードバック",
+   "desc": "コードの該当行に直接ひも付けてコメントを残す、GitHubのレビュー機能のこと。レビューコメントがどこを指しているか分かりやすくなる。"
+  },
+  {
+   "term": "プロンプトエンジニアリング",
+   "desc": "AIに意図した出力をさせるために、指示文（プロンプト）の書き方や構造を工夫する技術・手法のこと。"
+  },
+  {
+   "term": "Role + Boundary（役割＋境界）",
+   "desc": "AIエージェントに「何をする役割か」だけでなく「どこまでやってよいか」という制約も合わせて指示するプロンプト設計の考え方。"
+  },
+  {
+   "term": "Decision Log（決定記録）",
+   "desc": "AIエージェントが判断に至った理由を、簡潔に記録として残す仕組み。後から動作を検証しやすくする。"
+  },
+  {
+   "term": "エスカレーション（ルール）",
+   "desc": "AIが自分で判断すべきでない高リスクな場面で、処理を止めて人間に判断を委ねるよう事前に決めておく運用ルール。"
+  },
+  {
+   "term": "/usage・/clear",
+   "desc": "Claude Codeで現在の利用量（トークン消費）を確認するコマンドと、会話内容をリセットするコマンド。"
+  },
+  {
+   "term": "コンテキスト（コンテキストウィンドウ）",
+   "desc": "AIが一度に読み込める会話や情報の範囲のこと。会話が長くなるほどこの範囲を消費し、応答の質に影響することがある。"
+  },
+  {
+   "term": "CDP（Chrome DevTools Protocol）によるブラウザ自動化",
+   "desc": "ブラウザの操作を外部プログラムから制御する仕組みを使い、Webサイトの操作をAIなどに自動実行させる手法。"
+  },
+  {
+   "term": "シャドウバン",
+   "desc": "SNSなどで、利用者に通知せずに投稿の表示範囲を制限したり事実上凍結したりする措置のこと。"
+  },
+  {
+   "term": "Constitution（Claudeの憲法）",
+   "desc": "Anthropicが公開している、Claudeが従うべき価値観や判断の指針をまとめた文書のこと。"
+  },
+  {
+   "term": "CC0ライセンス",
+   "desc": "著作権を放棄し、誰でも自由に利用・改変・再配布できることを示すライセンス（ライセンス表示）の一種。"
+  }
+ ],
+ "date": "2026-11-08"
+}

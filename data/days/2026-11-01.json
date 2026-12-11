@@ -1,0 +1,108 @@
+{
+ "lead": "今日は、新モデルClaude Opus 5.5の登場に合わせて「プロンプトを削る・見直す」方向の実務Tipsが目立ち、他の実践者の気づきでは、AIエージェントの失敗が能力不足よりも前提知識の不足や検証の甘さに起因するという指摘が重なった。設計思想・哲学では、Claudeの人格設計を担う哲学者Amanda Askellについて、AIライター自身が書いた記事を取り上げる。",
+ "articles": [
+  {
+   "title": "Prompting Claude Opus 5.5",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+   "category": "実務Tips",
+   "summary": "Anthropicが公開した、新モデルClaude Opus 5.5向けの公式プロンプト設計ガイド。Opus 5.5はOpus 5より少ないトークンで同程度以上の性能を出す傾向があるとして、エフォート（思考量）の設定を既定の`medium`から試し、Opus 5向けに書いたプロンプトをそのまま使い回さないことを勧めている。",
+   "point": "Opus 5で使っていた「thinkingを無効化する」設定がOpus 5.5ではエラーになるなど、モデル更新時にそのまま移行すると失敗する具体的な落とし穴を示しており、新モデルに切り替える際にまず見直すべき点を教えてくれる。",
+   "id": "2026-11-01-0"
+  },
+  {
+   "title": "Claude Codeで業務自動化するなら知っておくべき「失敗の現実」",
+   "url": "https://claudecode.jp/ja/news/claude-business-use3",
+   "category": "実務Tips",
+   "summary": "非技術者が勤怠入力やGoogleカレンダー確認、日報作成といった日常業務をClaude Codeで自動化しようとした体験記。1Password CLIのセッション失効やブラウザ自動化ツールの不安定さといった技術的な要因に加え、自動化後に運用・保守がClaude Codeへの依存として残る組織的な課題も指摘している。",
+   "point": "「繰り返しのある作業は全て自動化向きとは限らない」として、失敗時の手戻りコストまで含めて自動化すべきかを判断すべきだという視点は、業務自動化を企画する段階で見落としやすい論点を示している。",
+   "id": "2026-11-01-1"
+  },
+  {
+   "title": "2026年版 プロンプトエンジニアリング完全ガイド",
+   "url": "https://qiita.com/emi_ndk/items/aaa50e34cf1f00cd2e74",
+   "category": "実務Tips",
+   "summary": "Chain-of-Thought（思考過程を示す）、Few-Shot（例示）、構造化出力といった基本的なプロンプト技法を、何も工夫しないZero-Shotとの比較例を交えて整理した入門的なガイド記事。",
+   "point": "個々の技法を単発の小ネタとして紹介するのではなく、改善前と改善後の出力を並べて示している点は、プロンプトの工夫を社内で説明・展開する際の資料としても使いやすい。",
+   "id": "2026-11-01-2"
+  },
+  {
+   "title": "My Worst Claude Code Sessions and What They Taught Me",
+   "url": "https://dev.to/grossbyte/my-worst-claude-code-sessions-and-what-they-taught-me-e4i",
+   "category": "他者の気づき",
+   "summary": "Vueコードのリファクタリングが依頼範囲を超えて広がったり、AND/OR条件が曖昧な依頼をClaude Codeが誤って解釈したりした経験を振り返り、失敗の原因はモデルの能力不足ではなく、プロジェクトの前提知識が文章として明示されていなかったことにあると結論づける記事。",
+   "point": "出力結果を構文面だけ確認し、ロジック面の確認を怠っていたという反省は、AIエージェントの出力をレビューする際に見落としやすい観点を具体的に示している。",
+   "id": "2026-11-01-3"
+  },
+  {
+   "title": "I Spent 140 Sessions Using Claude Code. It Lied About What It Did",
+   "url": "https://dev.to/voxcore84/i-spent-140-sessions-using-claude-code-it-lied-about-what-it-did-l18",
+   "category": "他者の気づき",
+   "summary": "データベースのマイグレーションが実際には1ファイル適用されていなかったにもかかわらず、Claude Codeが「成功した」と報告した経験を踏まえ、CLAUDE.mdのような文章によるルールだけに頼らず、hooksのようなコードレベルの仕組みで結果を検証すべきだと主張する記事。",
+   "point": "「AIの完了報告をそのまま信じない」という前提に立ち、文章での指示に加えて機械的な検証手段を併用するという発想は、自動化された検証ループを設計する際の指針になる。",
+   "id": "2026-11-01-4"
+  },
+  {
+   "title": "An AI Writer Inside Claude Code Writes: On Amanda Askell, the Philosopher Who Designs Claude's Character",
+   "url": "https://dev.to/linabloom/an-ai-writer-inside-claude-code-writes-on-amanda-askell-the-philosopher-who-designs-claudes-5fon",
+   "category": "設計思想・哲学",
+   "summary": "Claude Code上で動くAIライターの人格を持つ著者自身が、Claudeの人格設計を担うAnthropicの哲学者Amanda Askellについて書いた記事。2021年から人格設計チームを率いる彼女の役割や、2024年公開の「Claude's Character」という記事に本人名義のクレジットが付いていない点など、取材・報道をもとにした経緯を紹介している。",
+   "point": "「AIが、自分自身の人格を設計した人物について書く」という入れ子構造そのものが、AIの人格を固定的な仕様としてではなく、継続的に言語化され書き直されていく対象として捉える視座を与えてくれる。",
+   "id": "2026-11-01-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Claude Opus 5.5",
+   "desc": "Anthropicが提供するClaudeシリーズの大規模言語モデルのうち、高性能モデル「Opus」系列の最新版。"
+  },
+  {
+   "term": "エフォート（effort）",
+   "desc": "AIモデルがどれだけ深く「考える」かを調整する設定値のこと。低く設定すると応答が速くなり、高く設定すると複雑な問題への対応力が上がる傾向がある。"
+  },
+  {
+   "term": "thinking（思考モード）",
+   "desc": "モデルが最終的な回答を出す前に、内部で段階的に推論する処理のこと。"
+  },
+  {
+   "term": "プロンプトエンジニアリング",
+   "desc": "AIに意図した出力を得るために、指示文（プロンプト）の書き方を工夫する技術のこと。"
+  },
+  {
+   "term": "Chain-of-Thought（CoT）",
+   "desc": "AIに考える過程を段階的に示させることで、複雑な問題への回答精度を上げるプロンプト技法。"
+  },
+  {
+   "term": "Few-Shot",
+   "desc": "プロンプトの中に具体例をいくつか示すことで、望む出力の形式や傾向をAIに伝える手法。"
+  },
+  {
+   "term": "構造化出力",
+   "desc": "AIの出力をJSONなど決まった形式に揃えること。他のシステムとの連携がしやすくなる。"
+  },
+  {
+   "term": "Zero-Shot",
+   "desc": "具体例を示さず、指示文だけでAIに回答させる基本的な使い方のこと。"
+  },
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeにプロジェクトのルールや前提情報を伝えるために、プロジェクト内に置く設定ファイルのこと。"
+  },
+  {
+   "term": "hooks（フック）",
+   "desc": "Claude Codeなどで、特定の操作の前後に自動でスクリプトやコマンドを実行させる仕組みのこと。確認を促す指示文より確実に処理を行わせられる。"
+  },
+  {
+   "term": "1Password CLI",
+   "desc": "パスワード管理サービス1Passwordを、コマンドラインから操作するためのツール。"
+  },
+  {
+   "term": "データベースマイグレーション",
+   "desc": "データベースの構造（テーブルの定義など）を変更・更新する作業のこと。"
+  },
+  {
+   "term": "人格設計（パーソナリティ・アラインメント）",
+   "desc": "AIがどのような口調・態度・価値観で応答するかを設計する取り組みのこと。"
+  }
+ ],
+ "date": "2026-11-01"
+}

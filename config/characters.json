@@ -1,0 +1,24 @@
+{
+ "_説明": "キャラクターのテーマ。stages の level は、その段階になるレベル。絵文字・名前・レベルを書き換えれば見た目が変わる",
+ "themes": {
+  "plant": {"name": "植物", "stages": [
+   {"level": 1, "emoji": "🌱", "name": "芽"},
+   {"level": 5, "emoji": "🌿", "name": "若葉"},
+   {"level": 10, "emoji": "🪴", "name": "若木"},
+   {"level": 15, "emoji": "🌳", "name": "大樹"},
+   {"level": 20, "emoji": "🌸", "name": "満開"}]},
+  "sea": {"name": "海の生き物", "stages": [
+   {"level": 1, "emoji": "🥚", "name": "卵"},
+   {"level": 5, "emoji": "🐟", "name": "小魚"},
+   {"level": 10, "emoji": "🐠", "name": "熱帯魚"},
+   {"level": 15, "emoji": "🐬", "name": "イルカ"},
+   {"level": 20, "emoji": "🐋", "name": "クジラ"}]},
+  "mountain": {"name": "山登り", "stages": [
+   {"level": 1, "emoji": "🗺️", "name": "計画中"},
+   {"level": 5, "emoji": "🥾", "name": "登山口"},
+   {"level": 10, "emoji": "🌲", "name": "樹林帯"},
+   {"level": 15, "emoji": "⛰️", "name": "稜線"},
+   {"level": 20, "emoji": "🏔️", "name": "山頂"}]}
+ },
+ "rules": {"xpPerRead": 20, "xpPerQuiz": 10, "xpPerLevel": 100}
+}

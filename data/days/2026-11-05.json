@@ -1,0 +1,104 @@
+{
+ "lead": "今日は、Claude Codeを長期間使い込んだ個人の記録から得られる実務Tips（プロンプトの型、コスト管理、レビューゲート）が中心となり、運用ルールを決めずに進めて失敗した経験から学んだという気づき系の記事も目立った。設計思想では、Claudeの人格設計をめぐる「Constitution」と「Persona Selection Model」という2つの枠組みを比較する考察を取り上げる。",
+ "articles": [
+  {
+   "title": "6 months of heavy Claude Code use: 4 prompt patterns that survived my notebook cleanup",
+   "url": "https://dev.to/habit/6-months-of-heavy-claude-code-use-4-prompt-patterns-that-survived-my-notebook-cleanup-1755",
+   "category": "実務Tips",
+   "summary": "6か月間Claude Codeを使い込んだ著者が、溜まったプロンプトメモの大半を削除し、最終的に残った4つのプロンプトパターンを紹介する記事。出力形式を固定するプロンプトや、調査結果の報告には必ずfile:line形式の引用を求めるプロンプトなどが挙げられている。",
+   "point": "「効いたプロンプト」だけを集めるのではなく、「結局使わなくなったプロンプト」を削っていく過程を見せている点が、自分のプロンプト運用を見直す際の参考になる。",
+   "id": "2026-11-05-0"
+  },
+  {
+   "title": "Claude Code in Production: 12 Tips After 10,000+ API Calls",
+   "url": "https://dev.to/dohkoai/claude-code-in-production-12-tips-after-10000-api-calls-ae5",
+   "category": "実務Tips",
+   "summary": "本番環境で10,000回以上Claude CodeのAPI呼び出しを行った経験から得られた12のTipsをまとめた記事。コンテキストを絞って渡すこと、コスト管理、MCPサーバーを増やし過ぎないこと、AI生成コードを必ず人間がレビューする「レビューゲート」の設け方などを扱っている。",
+   "point": "「同じ方向性で3回失敗したら別のアプローチに切り替える」といった具体的な運用ルールは、Claude Codeを現場で使う際にそのまま応用しやすい。",
+   "id": "2026-11-05-1"
+  },
+  {
+   "title": "30 Claude Code Tips from Power Users (2026)",
+   "url": "https://dev.to/claudeguide/30-claude-code-tips-from-power-users-2026-1gh3",
+   "category": "実務Tips",
+   "summary": "CLAUDE.mdの構成、日々の運用習慣、プロンプト設計、コスト管理、デバッグまで広く扱った30個のTips集。会話が30～40メッセージを超えたらコンテキストを要約・圧縮するタイミングの目安なども紹介している。",
+   "point": "個々のTipsは断片的だが、「いつ・どの操作をすべきか」というタイミングの判断基準を示すものが多く、日々の運用ルール作りの手がかりになる。",
+   "id": "2026-11-05-2"
+  },
+  {
+   "title": "Claude Codeで失敗した話と、そこから学んだこと",
+   "url": "https://zenn.dev/soshi1234/articles/indie-story-20260228-1858",
+   "category": "他者の気づき",
+   "summary": "個人開発者が、ツールを次々と追加する一方で運用ルールを決めずに進めた結果、通知やログが散らかり作業が混乱した経験を振り返るZenn記事。最終的に「開始時の報告・終了時の報告・次のアクションを1行で書く」という3点だけに運用を絞り込んだところ落ち着いたとしている。",
+   "point": "機能や自動化を増やすこと自体ではなく、それを支える運用ルールの有無が成否を分けるという指摘は、AIエージェントを業務に組み込む際にも共通しうる教訓といえる。",
+   "id": "2026-11-05-3"
+  },
+  {
+   "title": "I Spent $8,857 Using Claude Code to Build 6 Projects. Here's What I Learned.",
+   "url": "https://dev.to/ethan0506/i-spent-8857-using-claude-code-to-build-6-projects-heres-what-i-learned-2hoj",
+   "category": "他者の気づき",
+   "summary": "6つのプロジェクトを並行して進める中でClaude Codeに約8,857ドルを費やした著者が、コストと得られた価値を振り返る記事。Claude Codeが最も効果を発揮するのは「中程度の複雑さで、要件が明確なタスク」であり、簡単すぎる作業ではむしろ指示や確認の手間が割高になると述べている。",
+   "point": "コード品質の向上は「せいぜい10%程度」で、既定のエフォート設定では「とりあえず動けば良い」レベルのコードになりがちだという率直な評価は、AIコーディングへの期待値を調整する材料になる（著者自身の体験に基づく主観的な評価であり、数値は検証されたものではない点に注意）。",
+   "id": "2026-11-05-4"
+  },
+  {
+   "title": "Anthropic's Constitution, Amanda Askell, and the Problem the Persona Selection Model Can't Solve",
+   "url": "https://medium.com/@izayohi/anthropics-constitution-amanda-askell-and-the-problem-the-persona-selection-model-can-t-solve-f4b0cd33d32a",
+   "category": "設計思想・哲学",
+   "summary": "Claudeの人格設計を主導してきた哲学者Amanda Askellが中心となって書いたとされるAnthropicの「Constitution（憲法）」と、2026年2月に公表された「Persona Selection Model（PSM）」という2つの枠組みを比較するMedium記事。Constitutionは価値観や道徳的不確実性への向き合い方を扱う一方、PSMは事前学習で形成された多様な人格表現の中から、事後学習を通じてアシスタントとしての人格を選び出す仕組みを説明するものだとしている。",
+   "point": "「AIの人格は単一のものを作り込むのではなく、すでに存在する可能性の中から選び出されたものだ」という視点は、AIの応答の一貫性や「らしさ」をどう捉えるべきかを考えるきっかけになる。",
+   "id": "2026-11-05-5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Claude Code",
+   "desc": "Anthropicが提供する、コマンドライン上で動くAIコーディングエージェント。ファイルの読み書きやコマンド実行をAIが自律的に行う。"
+  },
+  {
+   "term": "プロンプト",
+   "desc": "AIに対して出す指示文のこと。書き方次第で出力の質や形式が変わる。"
+  },
+  {
+   "term": "コンテキスト（コンテキストウィンドウ）",
+   "desc": "AIが一度に読み込める会話や情報の範囲のこと。会話が長くなるほどこの範囲を消費していく。"
+  },
+  {
+   "term": "file:lineという形式の引用",
+   "desc": "ソースコードの該当箇所を「ファイル名:行番号」の形で示すこと。AIの報告内容を人間が素早く確認しやすくなる。"
+  },
+  {
+   "term": "MCPサーバー（Model Context Protocol）",
+   "desc": "AIに外部のツールやデータソースへのアクセスを追加するための標準的な接続の仕組み。"
+  },
+  {
+   "term": "レビューゲート",
+   "desc": "AIが生成したコードを、そのまま使わずに必ず人間が確認してから採用する運用上の関所のこと。"
+  },
+  {
+   "term": "CLAUDE.md",
+   "desc": "Claude Codeにプロジェクトのルールや前提情報を伝えるために、プロジェクト内に置く設定ファイルのこと。"
+  },
+  {
+   "term": "エフォート（effort）",
+   "desc": "AIモデルがどれだけ深く「考える」かを調整する設定値のこと。既定値のままだと簡易な対応になりやすい場合がある。"
+  },
+  {
+   "term": "Zenn",
+   "desc": "日本の技術者向け記事投稿サービス。個人のエンジニアが技術的な知見や体験談を公開する場として使われている。"
+  },
+  {
+   "term": "Persona Selection Model（PSM）",
+   "desc": "AIの事前学習によって形成された多様な「人格」の候補の中から、事後学習を通じて実際に使われる人格を選び出すという考え方の枠組み。"
+  },
+  {
+   "term": "Constitution（Claudeの憲法）",
+   "desc": "Anthropicが公開している、Claudeが従うべき価値観や判断の指針をまとめた文書のこと。"
+  },
+  {
+   "term": "事前学習・事後学習",
+   "desc": "事前学習は大量の文章データからAIの基礎的な能力を作る工程、事後学習はその後に応答の仕方や振る舞いを調整する工程のこと。"
+  }
+ ],
+ "date": "2026-11-05"
+}

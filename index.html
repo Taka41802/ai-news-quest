@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIニュースクエスト</title>
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIクエスト">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--text:#1f1e1c;--sub:#6b6963;--muted:#8d8b84;--line:rgba(0,0,0,.09);
+--accent:#2f6fd0;--accent-bg:#e6effb;--ok:#3b7d1a;--ok-bg:#e8f2dc;--ng:#b23b3b;--ng-bg:#fbe9e9;--warn:#8a5a07;--warn-bg:#fbf0d9;--bar:#5b9a2a;--track:rgba(0,0,0,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1a;--card:#262624;--text:#eeede9;--sub:#aaa8a1;--muted:#87857f;--line:rgba(255,255,255,.08);
+--accent:#7fb0f0;--accent-bg:#20324a;--ok:#9bd36d;--ok-bg:#263a1a;--ng:#f09595;--ng-bg:#432222;--warn:#f0c674;--warn-bg:#3d3018;--bar:#8cc75a;--track:rgba(255,255,255,.1)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+h1{font-size:15px;font-weight:600;margin:0;color:var(--sub)}
+h2{font-size:14px;font-weight:600;color:var(--sub);margin:22px 0 8px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:active{transform:scale(.97)}
+.primary{background:var(--text);color:var(--bg);border:none;width:100%;padding:14px;font-weight:600;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ghost{border:none;background:none;padding:6px;font-size:20px;line-height:1}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;position:relative}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--ok-bg);display:flex;align-items:center;justify-content:center;font-size:42px;flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lv{font-size:22px;font-weight:700;margin:0;line-height:1.2}
+.stage{font-size:13px;color:var(--sub);margin:0}
+.bar{height:10px;background:var(--track);border-radius:5px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--bar);border-radius:5px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rest{font-size:12px;color:var(--muted);margin:3px 0 0}
+.stats{display:flex;gap:8px;margin-top:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.stat p{margin:0}.stat .k{font-size:12px;color:var(--sub)}.stat .v{font-size:17px;font-weight:600}
+.quest{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px;background:var(--warn-bg);color:var(--warn)}
+.quest.clear{background:var(--ok-bg);color:var(--ok)}
+.lead{font-size:13px;color:var(--sub);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.lead.open{-webkit-line-clamp:unset}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:transform .12s;animation:in .35s ease both}
+.card:active{transform:scale(.97)}
+.card.done{opacity:.6}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px;color:var(--muted)}
+.chip{font-size:12px;background:var(--accent-bg);color:var(--accent);padding:2px 8px;border-radius:6px}
+.ctitle{margin:0;font-size:15px;line-height:1.55;font-weight:500}
+.day{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.day small{color:var(--muted)}
+.label{font-size:12px;color:var(--sub);margin:16px 0 2px}
+.box{background:var(--warn-bg);border-radius:12px;padding:10px 12px;margin-top:6px}
+.box .label{color:var(--warn);margin:0}
+.atitle{font-size:19px;font-weight:600;line-height:1.5;margin:8px 0 0}
+.link{display:inline-block;margin-top:12px;color:var(--accent);font-size:14px;text-decoration:none}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:18px 0 14px}
+.quiz .q{font-size:14px;margin:4px 0 8px;color:var(--sub)}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.ng{border-color:var(--ng);background:var(--ng-bg);color:var(--ng)}
+.msg{font-size:14px;margin:8px 0 0;min-height:1em}
+.float{position:absolute;right:16px;top:10px;color:var(--ok);font-weight:700;font-size:18px;animation:up 1.4s ease forwards;pointer-events:none}
+@keyframes up{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--card);border-radius:20px;padding:24px 20px;width:min(86vw,340px);text-align:center;animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.big{font-size:84px;line-height:1.1;animation:spin 1s ease}
+@keyframes spin{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.2) rotate(8deg)}100%{transform:none}}
+.confetti{position:fixed;top:-10px;width:8px;height:12px;border-radius:2px;z-index:11;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+textarea{width:100%;min-height:110px;font:13px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--text)}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%}
+.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1}
+.note{font-size:13px;color:var(--sub)}
+.err{color:var(--ng);font-size:14px}
+</style>
+</head>
+<body>
+<main id="app"><p class="note">読み込み中…</p></main>
+<script>
+"use strict";
+const KEY = "anq.v1";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const shiftDay = (s, n) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const fmtDate = s => { const d = new Date(s + "T00:00:00"); return `${d.getMonth()+1}月${d.getDate()}日（${"日月火水木金土"[d.getDay()]}）`; };
+const app = $("#app");
+
+let CFG, INDEX, dayCache = {};
+let S = load();
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.reads) return s; } catch (e) {}
+  return { reads: {}, theme: "plant" };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+function xpTotal() {
+  const r = CFG.rules; let xp = 0;
+  for (const v of Object.values(S.reads)) xp += r.xpPerRead + (v.q ? r.xpPerQuiz : 0);
+  return xp;
+}
+function levelInfo(xp = xpTotal()) {
+  const per = CFG.rules.xpPerLevel;
+  return { lv: Math.floor(xp / per) + 1, cur: xp % per, per };
+}
+function stageFor(lv) {
+  const st = (CFG.themes[S.theme] || CFG.themes.plant).stages;
+  let s = st[0]; for (const x of st) if (lv >= x.level) s = x; return s;
+}
+function readDates() { return new Set(Object.values(S.reads).map(v => v.d)); }
+function streak() {
+  const ds = readDates(); let d = today(); if (!ds.has(d)) d = shiftDay(d, -1);
+  let n = 0; while (ds.has(d)) { n++; d = shiftDay(d, -1); } return n;
+}
+
+async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url); return r.json(); }
+async function getDay(date) { return dayCache[date] ||= await getJSON(`data/days/${date}.json`); }
+
+async function init() {
+  try {
+    [CFG, INDEX] = await Promise.all([getJSON("config/characters.json"), getJSON("data/index.json")]);
+  } catch (e) {
+    app.innerHTML = `<p class="err">記事を読み込めませんでした。電波の良い場所で開き直してください。</p>`; return;
+  }
+  window.addEventListener("hashchange", route); route();
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const [kind, arg] = h.split("/");
+  if (kind === "a") return showArticle(arg);
+  if (kind === "d") return showHome(arg);
+  if (kind === "past") return showPast();
+  if (kind === "settings") return showSettings();
+  showHome();
+}
+
+function heroHTML() {
+  const { lv, cur, per } = levelInfo(); const st = stageFor(lv);
+  const todayDone = readDates().has(today());
+  return `<div class="hero" id="hero">
+    <div class="avatar" id="avatar">${st.emoji}</div>
+    <div style="flex:1;min-width:0">
+      <p class="stage">${esc((CFG.themes[S.theme]||CFG.themes.plant).name)}・${esc(st.name)}</p>
+      <p class="lv">Lv.${lv}</p>
+      <div class="bar"><div id="bar" style="width:${Math.round(cur / per * 100)}%"></div></div>
+      <p class="rest">次のレベルまで ${per - cur} XP</p>
+    </div></div>
+  <div class="stats">
+    <div class="stat"><p class="k">連続日数</p><p class="v">🔥 ${streak()}日</p></div>
+    <div class="stat"><p class="k">読んだ記事</p><p class="v">${Object.keys(S.reads).length}本</p></div>
+  </div>
+  <div class="quest ${todayDone ? "clear" : ""}">${todayDone ? "✅ 今日のクエスト クリア！ 余裕があればもう1本どうぞ" : "🎯 今日のクエスト：1本読めばクリア"}</div>`;
+}
+
+async function showHome(date) {
+  date = date || INDEX.days[0].date;
+  const day = await getDay(date);
+  const latest = date === INDEX.days[0].date;
+  app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></div>
+  ${heroHTML()}
+  <h2>${latest ? "最新の記事" : "過去の記事"}・${fmtDate(date)}</h2>
+  ${day.lead ? `<p class="lead" onclick="this.classList.toggle('open')">${esc(day.lead)}</p>` : ""}
+  <div id="list"></div>
+  <button style="width:100%;margin-top:6px" onclick="location.hash='past'">📚 ほかの日の記事を見る</button>`;
+  const list = $("#list");
+  day.articles.forEach((a, i) => {
+    const done = !!S.reads[a.id];
+    const el = document.createElement("div");
+    el.className = "card" + (done ? " done" : "");
+    el.style.animationDelay = (i * 60) + "ms";
+    el.innerHTML = `<div class="meta"><span class="chip">${esc(a.category)}</span><span>${done ? "✓ 読了" : "+" + CFG.rules.xpPerRead + "XP"}</span></div><p class="ctitle">${esc(a.title)}</p>`;
+    el.onclick = () => location.hash = "a/" + a.id;
+    list.appendChild(el);
+  });
+  window.scrollTo(0, 0);
+}
+
+function showPast() {
+  const items = INDEX.days.map(d => {
+    const n = d.titles.filter((_, i) => S.reads[`${d.date}-${i}`]).length;
+    return `<div class="day" onclick="location.hash='d/${d.date}'"><span>${fmtDate(d.date)}</span><small>${n ? `${n}/${d.count} 読了` : `${d.count}本`}</small></div>`;
+  }).join("");
+  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash=''">←</button><h1>ほかの日の記事</h1><span style="width:32px"></span></div>${items}`;
+  window.scrollTo(0, 0);
+}
+
+function pickQuiz(day, a) {
+  const text = a.title + a.summary + a.point;
+  const base = t => t.term.split(/[（(]/)[0].trim();
+  const hit = day.terms.filter(t => base(t) && text.includes(base(t)));
+  if (!hit.length) return null;
+  const t = hit[Math.floor(Math.random() * hit.length)];
+  const pool = INDEX.terms.filter(x => x !== t.term);
+  const opts = [t.term];
+  while (opts.length < 3 && pool.length) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  opts.sort(() => Math.random() - .5);
+  const desc = t.desc.split(base(t)).join("〇〇");
+  return { desc, answer: t.term, opts };
+}
+
+async function showArticle(id) {
+  const date = id.slice(0, 10);
+  let day; try { day = await getDay(date); } catch (e) { return showHome(); }
+  const a = day.articles.find(x => x.id === id); if (!a) return showHome();
+  const done = S.reads[id];
+  const quiz = done ? null : pickQuiz(day, a);
+  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="history.length>1?history.back():location.hash=''">←</button><h1>${fmtDate(date)}</h1><span style="width:32px"></span></div>
+  <span class="chip">${esc(a.category)}</span>
+  <p class="atitle">${esc(a.title)}</p>
+  <p class="label">ひとことで</p><p style="margin:0">${esc(a.summary)}</p>
+  <div class="box"><p class="label">注目ポイント</p><p style="margin:0;font-size:15px">${esc(a.point)}</p></div>
+  <a class="link" href="${esc(a.url)}" target="_blank" rel="noopener">元の記事を開く ↗</a>
+  ${quiz ? `<div class="quiz"><p style="margin:0;font-weight:600;font-size:14px">用語クイズ（正解で +${CFG.rules.xpPerQuiz}XP）</p><p class="q">「${esc(quiz.desc)}」<br>〇〇に入る用語は？</p><div id="opts"></div><p class="msg" id="msg"></p></div>` : `<div style="height:18px"></div>`}
+  ${done ? `<p class="note" style="text-align:center">✓ この記事は読了済みです</p>` : `<button class="primary" id="fin">読んだ（+${CFG.rules.xpPerRead}XP）</button>`}`;
+  window.scrollTo(0, 0);
+  let quizOk = false;
+  if (quiz) {
+    let answered = false;
+    quiz.opts.forEach(o => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = o;
+      b.onclick = () => {
+        if (answered) return; answered = true; quizOk = o === quiz.answer;
+        b.classList.add(quizOk ? "ok" : "ng");
+        if (!quizOk) [...$("#opts").children].find(x => x.textContent === quiz.answer)?.classList.add("ok");
+        $("#msg").innerHTML = quizOk ? `<span style="color:var(--ok)">正解！ ボーナス +${CFG.rules.xpPerQuiz}XP</span>` : `<span style="color:var(--ng)">おしい。正解は「${esc(quiz.answer)}」</span>`;
+      };
+      $("#opts").appendChild(b);
+    });
+  }
+  const fin = $("#fin");
+  if (fin) fin.onclick = () => {
+    const before = levelInfo(); const firstToday = !readDates().has(today());
+    S.reads[id] = { d: today(), q: quizOk }; save();
+    const gained = CFG.rules.xpPerRead + (quizOk ? CFG.rules.xpPerQuiz : 0);
+    const after = levelInfo();
+    location.hash = date === INDEX.days[0].date ? "" : "d/" + date;
+    setTimeout(() => celebrate(gained, before, after, firstToday), 300);
+  };
+}
+
+function celebrate(gained, before, after, firstToday) {
+  const hero = $("#hero"); if (!hero) return;
+  const f = document.createElement("span"); f.className = "float"; f.textContent = `+${gained}XP`; hero.appendChild(f);
+  if (navigator.vibrate) navigator.vibrate(30);
+  if (after.lv > before.lv) {
+    const oldSt = stageFor(before.lv), st = stageFor(after.lv);
+    setTimeout(() => modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">レベルアップ！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>${st.name !== oldSt.name ? `<p class="note" style="margin-top:8px">「${esc(oldSt.name)}」が「${esc(st.name)}」に育ちました</p>` : ""}`), 700);
+  } else if (firstToday) {
+    setTimeout(() => modal(`<div class="big">🎯</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">今日のクエスト クリア</p><p class="note">連続 ${streak()} 日目</p>`), 700);
+  }
+}
+
+function modal(html) {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="modal">${html}<button class="primary" style="margin-top:16px">OK</button></div>`;
+  o.onclick = e => { if (e.target === o || e.target.tagName === "BUTTON") o.remove(); };
+  document.body.appendChild(o);
+  const colors = ["#e24b4a", "#ef9f27", "#639922", "#378add", "#7f77dd", "#d4537e"];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement("div"); c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.6 + Math.random() * 1.4) + "s"; c.style.animationDelay = (Math.random() * .4) + "s";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3500);
+  }
+}
+
+function showSettings() {
+  const opts = Object.entries(CFG.themes).map(([k, t]) => `<option value="${k}" ${k === S.theme ? "selected" : ""}>${esc(t.name)}（${t.stages.map(s => s.emoji).join("")}）</option>`).join("");
+  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash=''">←</button><h1>設定</h1><span style="width:32px"></span></div>
+  <h2>キャラクター</h2><select id="theme">${opts}</select>
+  <h2>記録の引っ越し</h2>
+  <p class="note">記録はこのスマホの中だけに保存されています。機種変更の前に「書き出す」でコピーし、新しいスマホで「読み込む」に貼り付けてください。</p>
+  <textarea id="tx" placeholder="ここに書き出した記録を貼り付け"></textarea>
+  <div class="row"><button id="ex">書き出す（コピー）</button><button id="im">読み込む</button></div>
+  <p class="msg" id="smsg"></p>
+  <h2>このアプリについて</h2>
+  <p class="note">毎朝のAIニュースダイジェストを、ゲーム感覚で読むためのアプリです。1本読むと ${CFG.rules.xpPerRead}XP、用語クイズに正解すると +${CFG.rules.xpPerQuiz}XP、${CFG.rules.xpPerLevel}XP でレベルが上がります。</p>`;
+  $("#theme").onchange = e => { S.theme = e.target.value; save(); };
+  $("#ex").onclick = async () => {
+    const t = JSON.stringify(S); $("#tx").value = t;
+    try { await navigator.clipboard.writeText(t); $("#smsg").textContent = "コピーしました"; } catch (e) { $("#smsg").textContent = "上の欄の文字を全部コピーしてください"; }
+  };
+  $("#im").onclick = () => {
+    try {
+      const v = JSON.parse($("#tx").value);
+      if (!v || typeof v.reads !== "object") throw 0;
+      S = { reads: v.reads, theme: v.theme in CFG.themes ? v.theme : "plant" }; save();
+      $("#smsg").textContent = `読み込みました（${Object.keys(S.reads).length}本分）`;
+    } catch (e) { $("#smsg").innerHTML = `<span class="err">形式が違います。書き出した文字をそのまま貼り付けてください</span>`; }
+  };
+  $("#tx").oninput = () => $("#smsg").textContent = "";
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+init();
+</script>
+</body>
+</html>

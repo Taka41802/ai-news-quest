@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""ai-news-digest の Markdown を、アプリが読む JSON に変換する。
+
+使い方:
+    python3 scripts/build.py <ai-news-digest のフォルダ>
+
+出力:
+    data/index.json        日付の一覧（新しい順）と、クイズの選択肢に使う用語の一覧
+    data/days/<日付>.json  その日の記事と用語解説
+
+標準ライブラリだけで動く（クラウドエージェントでもそのまま実行できるようにするため）。
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DAYS = ROOT / "data" / "days"
+DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\.md$")
+TITLE_RE = re.compile(r"^##\s+\[(.+?)\]\((.+?)\)\s*$")
+FIELD_RE = re.compile(r"^-\s*(カテゴリ|要約|注目ポイント|出典)\s*[：:]\s*(.*)$")
+TERM_RE = re.compile(r"^-\s*\*\*(.+?)\*\*\s*[：:]\s*(.*)$")
+FIELD_KEYS = {"カテゴリ": "category", "要約": "summary", "注目ポイント": "point", "出典": "source"}
+
+
+def parse(text: str) -> dict:
+    lines = text.splitlines()
+    lead, articles, terms = [], [], []
+    section = "lead"
+    current = None
+    for line in lines:
+        s = line.strip()
+        if s.startswith("# "):
+            continue
+        if s.startswith("## "):
+            m = TITLE_RE.match(s)
+            if m:
+                current = {"title": m.group(1), "url": m.group(2), "category": "その他",
+                           "summary": "", "point": ""}
+                articles.append(current)
+                section = "article"
+            elif "用語解説" in s:
+                section = "terms"
+                current = None
+            else:
+                section = "other"
+                current = None
+            continue
+        if section == "lead" and s:
+            lead.append(s)
+        elif section == "article" and current is not None:
+            m = FIELD_RE.match(s)
+            if m:
+                current[FIELD_KEYS[m.group(1)]] = m.group(2).strip()
+        elif section == "terms":
+            m = TERM_RE.match(s)
+            if m:
+                terms.append({"term": m.group(1).replace("`", "").strip(), "desc": m.group(2).strip()})
+    for a in articles:
+        a.pop("source", None)
+        if "気づき" in a["category"]:
+            a["category"] = "他者の気づき"
+    return {"lead": " ".join(lead), "articles": articles, "terms": terms}
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit("使い方: python3 scripts/build.py <ai-news-digest のフォルダ>")
+    src = Path(sys.argv[1]).expanduser()
+    files = sorted(p for p in src.rglob("*.md") if DATE_RE.search(p.name))
+    if not files:
+        sys.exit(f"記事ファイルが見つかりません: {src}")
+
+    OUT_DAYS.mkdir(parents=True, exist_ok=True)
+    days, all_terms = [], {}
+    for p in files:
+        date = DATE_RE.search(p.name).group(1)
+        day = parse(p.read_text(encoding="utf-8"))
+        if not day["articles"]:
+            continue
+        day["date"] = date
+        for i, a in enumerate(day["articles"]):
+            a["id"] = f"{date}-{i}"
+        (OUT_DAYS / f"{date}.json").write_text(
+            json.dumps(day, ensure_ascii=False, indent=1), encoding="utf-8")
+        days.append({"date": date, "count": len(day["articles"]),
+                     "titles": [a["title"] for a in day["articles"]]})
+        for t in day["terms"]:
+            all_terms.setdefault(t["term"], True)
+
+    days.sort(key=lambda d: d["date"], reverse=True)
+    index = {"days": days, "terms": sorted(all_terms)}
+    (ROOT / "data" / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(days)}日分・{sum(d['count'] for d in days)}本を変換しました（最新: {days[0]['date']}）")
+
+
+if __name__ == "__main__":
+    main()

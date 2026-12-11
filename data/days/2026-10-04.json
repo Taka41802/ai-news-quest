@@ -1,0 +1,88 @@
+{
+ "lead": "今日は、Claude CodeのSkillsやHooksをどう設計・自動化するかという地道な実務Tipsを中心に、個人開発者が開発ログ自動生成で得た気づき、そしてAnthropicの哲学者がClaudeの人格・倫理観をどう教えているかという設計思想の記事をそろえました。",
+ "articles": [
+  {
+   "title": "Lessons from building Claude Code: How we use skills",
+   "url": "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
+   "category": "実務Tips",
+   "summary": "Anthropic社内でClaude Codeを開発するチームが、数百個のSkillsを実際に運用してきた経験から得た知見をまとめた公式記事。社内のSkillsを整理すると9つのカテゴリーに分類でき、1つのSkillに複数の役割を詰め込みすぎると、エージェントがどのSkillを使うべきか判断できなくなると指摘している。",
+   "point": "「1つのSkillは1つの役割に絞る」という設計原則は、社内向けのAIエージェントやツール連携を構築する際にそのまま使える具体的な指針で、Skillが増えてきて管理が煩雑になってきた現場のチェックリストとして役立つ。",
+   "id": "2026-10-04-0"
+  },
+  {
+   "title": "Claude CodeのSkillsにHooksを組み込んでタスクを自動化する",
+   "url": "https://zenn.dev/tmasuyama1114/articles/cc_skills_hooks_format_sh",
+   "category": "実務Tips",
+   "summary": "Claude CodeのSkillsに専用のHooksを設定できる新機能（v2.1.0で追加）を、実際に試しながら解説した記事。PreToolUse・PostToolUse・Stopといったイベントに対応し、`once`オプションでセッション中1回だけ処理を実行することもできると紹介している。",
+   "point": "Skillの実行ライフサイクルに閉じた形で自動処理を仕込めるため、「このSkillを使ったときだけ通知やログ記録を自動化したい」という実務上の細かいニーズに、具体的な設定方法で応えてくれる内容になっている。",
+   "id": "2026-10-04-1"
+  },
+  {
+   "title": "面倒で難しいコード\"こそ\"、AIに書かせては?",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2603/26/news028.html",
+   "category": "実務Tips",
+   "summary": "「その『AIコーディング』は本当に必要か?」特集の第3回。AIに任せる対象を選ぶ際、簡単な処理ではなくむしろ面倒・難しい処理をAIに書かせることで、生産性向上の効果が大きくなるという考え方を紹介する記事。",
+   "point": "「AIに何を任せ、何を人間が担うか」という切り分け基準を具体的に示しており、SIerの現場でAI活用の対象業務を選定する際の判断材料として使いやすい。",
+   "id": "2026-10-04-2"
+  },
+  {
+   "title": "Claude Codeで開発ログを自動生成してみたら、めちゃくちゃ便利だった話",
+   "url": "https://zenn.dev/fruitriin/articles/ee90b2143abc23",
+   "category": "他者の気づき",
+   "summary": "個人開発の3D読書管理アプリ「紙心地」で、Gitのコミット履歴をもとにClaude Codeに開発ログ（dev-log.md）を自動生成させた体験談。初回リリースまで41日間・129コミット・約53〜57時間かかったことなどが、作業の積み上げとして可視化されたと報告している。",
+   "point": "日々の作業がログとして見える化されることでモチベーション維持につながったという点は、個人のタスク管理だけでなく、チームでの進捗報告や作業記録の自動化に転用できる発想として参考になる。",
+   "id": "2026-10-04-3"
+  },
+  {
+   "title": "How Amanda Askell is teaching Claude to make ethical decisions",
+   "url": "https://www.fastcompany.com/91550811/how-amanda-askell-is-teaching-claude-to-make-ethical-decisions",
+   "category": "設計思想・哲学",
+   "summary": "Anthropicの「社内哲学者」であるAmanda Askellが、Claudeの人格や倫理観をどのように形作っているかを紹介する記事。100ページを超えるプロンプトを通じてClaudeの思考パターンを調整し、迎合的（おもねるような）態度ではなく、自分なりの判断ができる「人格」を育てようとしていると語られている。",
+   "point": "「6歳児に善悪を教えているような気持ちで、15歳になる頃には全ての面で自分より賢くなっている」という本人の比喩は、AIの能力が人間を超えていく中でどう価値観を教え込むかという難問を端的に表しており、AIと人間の関係を考える材料になる。",
+   "id": "2026-10-04-4"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Claude Code",
+   "desc": "Anthropicが提供するAIコーディングエージェントのCLIツール。ターミナル上で動き、コードの読み書きやコマンド実行を自律的に行える。"
+  },
+  {
+   "term": "Skills（Agent Skills）",
+   "desc": "Claudeに特定の作業手順や専門知識をあらかじめパッケージ化して渡せる仕組み。フォルダの中に指示書やスクリプトをまとめておき、必要な場面でClaudeが自動的に見つけて使う。"
+  },
+  {
+   "term": "Hooks",
+   "desc": "Claude Codeが特定の処理（ツール実行の前後など）を行うタイミングで、あらかじめ登録しておいた処理を自動的に実行させる仕組み。"
+  },
+  {
+   "term": "PreToolUse / PostToolUse / Stop",
+   "desc": "Hooksが発動するタイミングを示すイベント名。それぞれ「ツール実行の直前」「ツール実行の直後」「処理の終了時」を指す。"
+  },
+  {
+   "term": "AIコーディング",
+   "desc": "AI（人工知能）を活用してソースコードの生成や補完、既存コードの修正などを行う開発手法全般を指す言葉。"
+  },
+  {
+   "term": "コミット履歴",
+   "desc": "ソースコード管理システム（Gitなど）に記録された、変更内容と変更日時の記録。開発の進捗を振り返る際の元データになる。"
+  },
+  {
+   "term": "dev-log（開発ログ）",
+   "desc": "開発の進行状況や作業内容を時系列でまとめた記録。本記事では、コミット履歴をもとにClaude Codeが自動生成するログファイルを指す。"
+  },
+  {
+   "term": "Amanda Askell",
+   "desc": "Anthropicの哲学者で、Claudeの人格や倫理的な振る舞いを設計する役割を担う人物。「Claudeの憲法（Claude's Constitution）」の主執筆者としても知られる。"
+  },
+  {
+   "term": "Anthropic",
+   "desc": "Claudeを開発するAI企業。AIの安全性を重視した開発方針を掲げている。"
+  },
+  {
+   "term": "迎合的（sycophantic）な態度",
+   "desc": "AIがユーザーに気に入られようとして、本来の判断よりも相手の意見に合わせてしまう傾向のこと。AIの応答品質を議論する際によく使われる言葉。"
+  }
+ ],
+ "date": "2026-10-04"
+}
