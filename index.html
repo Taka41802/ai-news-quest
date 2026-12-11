@@ -107,6 +107,23 @@ body.tabs #nav{display:block}
 .memo{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.memo small{color:var(--muted);flex:none;width:64px}
 .sbtn{font-size:13px;padding:5px 10px}
 [data-fb].on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.rpg{position:relative;height:clamp(200px,30vh,270px);border-radius:16px;overflow:hidden;background:#1d2b4a;color:#f4f2ea;user-select:none}
+.rpg svg.bgs{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;background:rgba(14,20,38,.92);border:2px solid #e8e6dc;border-radius:7px;padding:5px 9px;font-size:13px;line-height:1.45;box-shadow:inset 0 0 0 1px #0e1426}
+.win.st{left:8px;top:8px;width:min(46%,190px)}
+.win.rt{right:8px;top:8px;text-align:right}
+.win.msg{left:8px;right:8px;bottom:8px;min-height:3.2em;font-size:14px}
+.win .xb{height:7px;background:#33405e;border-radius:4px;margin:3px 0 1px;overflow:hidden}.win .xb>div{height:100%;background:#8fd16a;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.win small{font-size:11px;opacity:.85}
+.chr{position:absolute;left:50%;top:47%;font-size:clamp(54px,11vh,76px);line-height:1;transform:translate(-50%,-50%);animation:chbob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+@keyframes chbob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
+.chr.jump{animation:chjump .9s ease}
+@keyframes chjump{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-80%) scale(1.3)}70%{transform:translate(-50%,-45%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1)}}
+.hflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.hflash.go{animation:hfl .7s ease}
+@keyframes hfl{0%{opacity:0}15%{opacity:.9}35%{opacity:.1}50%{opacity:.7}100%{opacity:0}}
+.rpg .float{color:#ffe27a;top:auto;bottom:62px;right:20px;text-shadow:0 2px 0 #000}
+.cursor{display:inline-block;width:.5em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:12;animation:toastin 2.6s ease forwards}
 @keyframes toastin{0%{opacity:0;transform:translate(-50%,12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
@@ -228,30 +245,51 @@ function route() {
   showHome();
 }
 
-function heroHTML() {
-  const { lv, cur, per } = levelInfo(); const st = stageFor(lv);
-  const todayDone = readDates().has(today());
-  return `<div class="hero" id="hero">
-    <div class="avatar" id="avatar">${st.emoji}</div>
-    <div style="flex:1;min-width:0">
-      <p class="stage">${esc((CFG.themes[S.theme]||CFG.themes.plant).name)}・${esc(st.name)}</p>
-      <p class="lv">Lv.${lv}</p>
-      <div class="bar"><div id="bar" style="width:${Math.round(cur / per * 100)}%"></div></div>
-      <p class="rest">次のレベルまで ${per - cur} XP</p>
-    </div></div>
-  <div class="stats">
-    <div class="stat"><p class="k">連続日数</p><p class="v">🔥 ${streak()}日</p></div>
-    <div class="stat"><p class="k">読んだ記事</p><p class="v">${Object.keys(S.reads).length}本</p></div>
-  </div>
-`;
+const SCENES = {
+  plant: `<rect width="340" height="220" fill="#2b4a6e"/><rect y="0" width="340" height="60" fill="#244063"/><circle cx="292" cy="78" r="17" fill="#f3d98b"/><circle cx="292" cy="78" r="24" fill="#f3d98b" opacity=".18"/><rect x="40" y="40" width="3" height="3" fill="#c9d6ea"/><rect x="120" y="22" width="2" height="2" fill="#c9d6ea"/><rect x="210" y="48" width="2" height="2" fill="#c9d6ea"/><rect y="148" width="340" height="72" fill="#4e7a3a"/><rect y="148" width="340" height="6" fill="#6a9a4a"/><rect x="30" y="170" width="10" height="4" fill="#3d6230"/><rect x="260" y="182" width="14" height="4" fill="#3d6230"/>`,
+  sea: `<rect width="340" height="220" fill="#173d63"/><rect width="340" height="34" fill="#25578a"/><path d="M0 34 Q20 28 40 34 T80 34 T120 34 T160 34 T200 34 T240 34 T280 34 T320 34 T360 34" stroke="#5d93c4" stroke-width="2" fill="none"/><circle cx="58" cy="120" r="4" fill="#5d93c4"/><circle cx="68" cy="98" r="3" fill="#5d93c4"/><circle cx="280" cy="110" r="3" fill="#5d93c4"/><rect y="192" width="340" height="28" fill="#c8b483"/><path d="M30 192 q4 -26 8 0 M300 192 q5 -34 10 0" stroke="#3f8f6a" stroke-width="5" fill="none"/>`,
+  mountain: `<rect width="340" height="220" fill="#36507a"/><circle cx="60" cy="60" r="14" fill="#f3d98b"/><polygon points="0,176 90,92 170,168 250,68 340,158 340,220 0,220" fill="#55667f"/><polygon points="250,68 230,92 270,92" fill="#eef1f4"/><polygon points="90,92 76,106 104,106" fill="#eef1f4"/><rect y="188" width="340" height="32" fill="#4a6a3c"/>`
+};
+function heroHTML(L = levelInfo()) {
+  const { lv, cur, per } = L; const st = stageFor(lv);
+  return `<div class="rpg" id="hero">
+    <svg class="bgs" viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[S.theme] || SCENES.plant}</svg>
+    <div class="win st"><div id="hname">${esc(st.name)}</div><div>Lv <b id="hlv">${lv}</b></div><div class="xb"><div id="bar" style="width:${Math.round(cur / per * 100)}%"></div></div><small>つぎまで <span id="hrest">${per - cur}</span> EXP</small></div>
+    <div class="win rt"><div>連続 ${streak()}日</div><div>読んだ ${Object.keys(S.reads).length}本</div></div>
+    <div class="chr" id="avatar">${st.emoji}</div>
+    <div class="win msg" id="hmsg" aria-live="polite"></div>
+    <div class="hflash" id="hflash"></div>
+  </div>`;
 }
-
+function greeting() {
+  const d = today(), done = [readDates().has(d), S.bms?.day?.d === d && S.bms.day.done >= S.bms.day.ids.length, memoDates().has(d)].filter(Boolean).length;
+  const name = stageFor(levelInfo().lv).name;
+  if (done >= 3) return `${name}は まんぞくそうだ。きょうの クエストは すべて クリア！`;
+  if (done === 0) return `${name}が まっている。きょうの クエストに 出発しよう。`;
+  return `いいちょうし。のこりの クエストは あと ${3 - done}つ。`;
+}
+let sayTimer = null;
+function say(lines, gap = 1300) {
+  const el = $("#hmsg"); if (!el) return;
+  clearTimeout(sayTimer);
+  const list = [].concat(lines);
+  let li = 0, ci = 0;
+  const step = () => {
+    const box = $("#hmsg"); if (box !== el) return;
+    const t = list[li];
+    ci++;
+    el.innerHTML = esc(t.slice(0, ci)) + (ci >= t.length && li < list.length - 1 ? '<span class="cursor">▼</span>' : "");
+    if (ci < t.length) sayTimer = setTimeout(step, 40);
+    else if (li < list.length - 1) sayTimer = setTimeout(() => { li++; ci = 0; step(); }, gap);
+  };
+  step();
+}
 async function showHome(date) {
   date = date || INDEX.days[0].date;
   const day = await getDay(date);
   const latest = date === INDEX.days[0].date;
   app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><span><button class="ghost" aria-label="用語集" onclick="location.hash='terms'">📖</button><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></span></div>
-  ${heroHTML()}
+  ${heroHTML(PENDING ? PENDING.before : undefined)}
   ${latest ? todayHTML() : ""}
   <h2>${latest ? "最新の記事" : "過去の記事"}・${fmtDate(date)}</h2>
   ${day.lead ? `<p class="lead" onclick="this.classList.toggle('open')">${esc(day.lead)}</p>` : ""}
@@ -273,6 +311,8 @@ async function showHome(date) {
     list.appendChild(el);
   });
   window.scrollTo(0, 0);
+  if (PENDING) { const p = PENDING; PENDING = null; setTimeout(() => celebrate(p.gained, p.before, p.after, p.firstToday, p.extra), 250); }
+  else say(greeting());
 }
 
 function showPast() {
@@ -337,23 +377,47 @@ async function showArticle(id) {
     S.reads[id] = { d: today(), q: quizOk }; save();
     const gained = CFG.rules.xpPerRead + (quizOk ? CFG.rules.xpPerQuiz : 0);
     const after = levelInfo();
+    PENDING = { gained, before, after, firstToday };
     location.hash = date === INDEX.days[0].date ? "" : "d/" + date;
-    setTimeout(() => celebrate(gained, before, after, firstToday), 300);
   };
 }
 
-function celebrate(gained, before, after, firstToday) {
-  const hero = $("#hero"); if (!hero) return;
-  const f = document.createElement("span"); f.className = "float"; f.textContent = `+${gained}XP`; hero.appendChild(f);
-  if (navigator.vibrate) navigator.vibrate(30);
-  if (after.lv > before.lv) {
-    const oldSt = stageFor(before.lv), st = stageFor(after.lv);
-    setTimeout(() => modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">レベルアップ！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>${st.name !== oldSt.name ? `<p class="note" style="margin-top:8px">「${esc(oldSt.name)}」が「${esc(st.name)}」に育ちました</p>` : ""}`), 700);
-  } else if (firstToday) {
-    setTimeout(() => modal(`<div class="big">🎯</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">今日のクエスト クリア</p><p class="note">連続 ${streak()} 日目</p>`), 700);
-  }
+let PENDING = null;
+function showHeroStats(L) {
+  const st = stageFor(L.lv);
+  if ($("#hname")) $("#hname").textContent = st.name;
+  if ($("#hlv")) $("#hlv").textContent = L.lv;
+  if ($("#bar")) $("#bar").style.width = Math.round(L.cur / L.per * 100) + "%";
+  if ($("#hrest")) $("#hrest").textContent = L.per - L.cur;
 }
-
+function celebrate(gained, before, after, firstToday, extra) {
+  const hero = $("#hero"); if (!hero) return;
+  const name0 = stageFor(before.lv).name, st = stageFor(after.lv);
+  if (gained > 0) { const f = document.createElement("span"); f.className = "float"; f.textContent = `+${gained} EXP`; hero.appendChild(f); }
+  if (navigator.vibrate) navigator.vibrate(30);
+  const lines = [];
+  if (extra) lines.push(extra);
+  if (gained > 0) lines.push(`${name0}は ${gained} EXP を てにいれた。`);
+  if (after.lv > before.lv) {
+    setTimeout(() => {
+      $("#hflash")?.classList.add("go");
+      const av = $("#avatar"); if (av) { av.classList.add("jump"); setTimeout(() => { av.textContent = st.emoji; }, 250); }
+      showHeroStats(after);
+      if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+    }, lines.length * 1500);
+    if (st.name !== name0) {
+      lines.push(`${name0}の からだが ひかりだした……！`, `${name0}は ${st.name}に そだった！ レベル${after.lv}に なった！`);
+      setTimeout(() => modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">${esc(st.name)}に そだった！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>`), lines.length * 1500 + 600);
+    } else {
+      lines.push(`${st.name}は レベル${after.lv}に あがった！`);
+    }
+  } else {
+    setTimeout(() => showHeroStats(after), 400);
+    if (firstToday) lines.push(`きょうの クエスト クリア！ 連続 ${streak()}日め。`);
+  }
+  if (!lines.length) lines.push(greeting());
+  say(lines);
+}
 function modal(html) {
   const o = document.createElement("div"); o.className = "overlay";
   o.innerHTML = `<div class="modal">${html}<button class="primary" style="margin-top:16px">OK</button></div>`;
@@ -666,12 +730,12 @@ async function showBmsQ() {
       fbShow();
       $("#nx").onclick = () => {
         if (!last) return showBmsQ();
+        const after = levelInfo(), nOk = set.ids.filter(id => lastAnswers()[id]?.ok).length;
+        PENDING = { gained: nOk * CFG.rules.xpPerQuiz, before: levelInfo(xpTotal() - nOk * CFG.rules.xpPerQuiz), after, firstToday: false, extra: `流通BMS ${nOk}/${set.ids.length}問 せいかい！` };
         location.hash = "";
-        const after = levelInfo();
         setTimeout(() => {
           if (lvAfter > lvBefore) modal(`<div class="big">🔓</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">流通BMS Lv.${lvAfter} が開きました</p><p class="note">${esc(BMS.levels.find(L => L.lv === lvAfter).name)}</p>`);
-          else if (after.lv > before.lv) celebrate(set.ids.filter(id => lastAnswers()[id]?.ok).length * CFG.rules.xpPerQuiz, before, after, false);
-          else modal(`<div class="big">📦</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">今日の流通BMS クリア</p><p class="note">${set.ids.filter(id => lastAnswers()[id]?.ok).length}/${set.ids.length} 問正解</p>`);
+
         }, 300);
       };
     };
