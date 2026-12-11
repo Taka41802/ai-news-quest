@@ -74,18 +74,32 @@ def parse(text: str) -> dict:
     return {"lead": " ".join(lead), "articles": articles, "terms": terms}
 
 
+def term_key(name: str) -> str:
+    """括弧の前の部分を、大文字・小文字をそろえて取り出す（表記違いをまとめるため）。"""
+    return re.split(r"[（(]", name)[0].strip().lower()
+
+
 def build_terms() -> int:
-    """data/days の全ファイルから用語集 data/terms.json を作る。"""
+    """data/days の全ファイルから用語集 data/terms.json を作る。
+
+    括弧の前が同じ用語（例: 「/clear」と「/clear（スラッシュコマンド）」）は1つにまとめる。
+    表示名は補足がいちばん長いもの、意味はいちばん新しい日のもの、回数は合計。
+    """
     terms = {}
     for p in sorted(OUT_DAYS.glob("*.json")):
         day = json.loads(p.read_text(encoding="utf-8"))
         for t in day.get("terms", []):
-            name = t["term"]
-            if name in terms:
-                terms[name]["n"] += 1
-                terms[name]["desc"] = t["desc"]  # 新しい日の説明を使う
+            name, key = t["term"], term_key(t["term"])
+            if not key:
+                continue
+            if key in terms:
+                x = terms[key]
+                x["n"] += 1
+                x["desc"] = t["desc"]  # 日付順に読むので、最後に入るのがいちばん新しい日
+                if len(name) > len(x["term"]):
+                    x["term"] = name
             else:
-                terms[name] = {"term": name, "desc": t["desc"], "first": day["date"], "n": 1}
+                terms[key] = {"term": name, "desc": t["desc"], "first": day["date"], "n": 1}
     out = sorted(terms.values(), key=lambda x: x["term"].lower())
     (ROOT / "data" / "terms.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
