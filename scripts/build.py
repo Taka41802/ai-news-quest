@@ -75,21 +75,39 @@ def parse(text: str) -> dict:
 
 
 def term_key(name: str) -> str:
-    """括弧の前の部分を、大文字・小文字をそろえて取り出す（表記違いをまとめるため）。"""
-    return re.split(r"[（(]", name)[0].strip().lower()
+    """括弧の前の部分を取り出し、大文字・小文字、空白・中黒・ハイフンの違いをそろえる（表記違いをまとめるため）。"""
+    base = re.split(r"[（(]", name)[0].strip().lower()
+    return re.sub(r"[\s・\-_'’]", "", base)
+
+
+def load_aliases() -> tuple[dict, dict]:
+    """scripts/term-aliases.json から「用語の key → まとめ先」と「まとめ先 → 表示名」を作る。"""
+    path = ROOT / "scripts" / "term-aliases.json"
+    if not path.exists():
+        return {}, {}
+    to_group, names = {}, {}
+    for g in json.loads(path.read_text(encoding="utf-8"))["groups"]:
+        head = term_key(g["keys"][0])
+        names[head] = g["name"]
+        for k in g["keys"]:
+            to_group[term_key(k)] = head
+    return to_group, names
 
 
 def build_terms() -> int:
     """data/days の全ファイルから用語集 data/terms.json を作る。
 
     括弧の前が同じ用語（例: 「/clear」と「/clear（スラッシュコマンド）」）は1つにまとめる。
-    表示名は補足がいちばん長いもの、意味はいちばん新しい日のもの、回数は合計。
+    英語と日本語など書き方が違うものは、scripts/term-aliases.json の対応表でまとめる。
+    表示名は対応表の name か、補足がいちばん長いもの。意味はいちばん新しい日のもの、回数は合計。
     """
+    to_group, names = load_aliases()
     terms = {}
     for p in sorted(OUT_DAYS.glob("*.json")):
         day = json.loads(p.read_text(encoding="utf-8"))
         for t in day.get("terms", []):
             name, key = t["term"], term_key(t["term"])
+            key = to_group.get(key, key)
             if not key:
                 continue
             if key in terms:
@@ -100,6 +118,9 @@ def build_terms() -> int:
                     x["term"] = name
             else:
                 terms[key] = {"term": name, "desc": t["desc"], "first": day["date"], "n": 1}
+    for key, name in names.items():
+        if key in terms:
+            terms[key]["term"] = name
     out = sorted(terms.values(), key=lambda x: x["term"].lower())
     (ROOT / "data" / "terms.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
