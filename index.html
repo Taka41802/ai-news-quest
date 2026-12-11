@@ -90,12 +90,35 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);
 .lvdot{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
 .exp{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
 .exp a{color:inherit}
+body.tabs main{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
+#nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+body.tabs #nav{display:block}
+#nav div{max-width:520px;margin:0 auto;display:flex}
+#nav button{flex:1;border:none;border-radius:0;background:none;padding:8px 0 10px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+#nav button span{font-size:21px;line-height:1.2;filter:grayscale(1);opacity:.7}
+#nav button.on{color:var(--accent);font-weight:600}#nav button.on span{filter:none;opacity:1}
+.today{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px}
+.todo{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent}
+.ck.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.todo .t{flex:1;margin:0;font-size:15px}.todo small{color:var(--muted);font-size:12px}
+.wd{display:flex;gap:6px;flex-wrap:wrap}.wd div{width:44px;text-align:center;border-radius:8px;padding:4px 0;font-size:12px;background:var(--track);color:var(--muted)}
+.wd div.on{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.memo{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.memo small{color:var(--muted);flex:none;width:64px}
+.sbtn{font-size:13px;padding:5px 10px}
+[data-fb].on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:12;animation:toastin 2.6s ease forwards}
 @keyframes toastin{0%{opacity:0;transform:translate(-50%,12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
 </head>
 <body>
 <main id="app"><p class="note">読み込み中…</p></main>
+<nav id="nav" aria-label="メニュー"><div>
+<button data-tab=""><span>🏠</span>ホーム</button>
+<button data-tab="bms"><span>📦</span>流通BMS</button>
+<button data-tab="words"><span>📒</span>単語帳</button>
+<button data-tab="log"><span>📅</span>記録</button>
+</div></nav>
 <script>
 "use strict";
 const KEY = "anq.v1";
@@ -114,12 +137,27 @@ function load() {
   return { reads: {}, theme: "plant" };
 }
 function bmsState() { return S.bms ||= { log: [], day: null }; }
+const words = () => S.words ||= [];
+const memos = () => S.memos ||= [];
+const wq = () => S.wq ||= [];
+function memoDates() { return new Set(memos().map(m => m.d)); }
+function activeDates() {
+  const ds = readDates();
+  for (const x of S.bms?.log || []) ds.add(x.d);
+  for (const d of memoDates()) ds.add(d);
+  for (const x of S.wq || []) ds.add(x.d);
+  return ds;
+}
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 
 function xpTotal() {
   const r = CFG.rules; let xp = 0;
   for (const v of Object.values(S.reads)) xp += r.xpPerRead + (v.q ? r.xpPerQuiz : 0);
   xp += (S.bms?.log || []).filter(x => x.ok).length * r.xpPerQuiz;
+  xp += memoDates().size * (r.xpPerMemo || 5);
+  const perDay = {};
+  for (const x of S.wq || []) if (x.ok) perDay[x.d] = Math.min(3, (perDay[x.d] || 0) + 1);
+  xp += Object.values(perDay).reduce((a, b) => a + b, 0) * r.xpPerQuiz;
   return xp;
 }
 function levelInfo(xp = xpTotal()) {
@@ -159,7 +197,7 @@ async function refresh() {
   try { next = await getJSON("data/index.json"); } catch (e) { return; }
   const changed = next.days[0]?.date !== INDEX.days[0]?.date || next.days.length !== INDEX.days.length;
   INDEX = next;
-  const busy = location.hash.startsWith("#a/") || location.hash.startsWith("#bmsq") || location.hash.startsWith("#terms");
+  const busy = ["#a/", "#bmsq", "#terms", "#log", "#wq"].some(h => location.hash.startsWith(h));
   if (!changed) { if (!busy) route(); return; }
   dayCache = {}; TERMS = null;
   if (!busy) { location.hash = ""; route(); toast("新しい記事が届きました"); }
@@ -173,6 +211,13 @@ function toast(text) {
 function route() {
   const h = location.hash.slice(1);
   const [kind, arg] = h.split("/");
+  const tab = ["", "bms", "words", "log"].includes(h) ? h : null;
+  document.body.classList.toggle("tabs", tab !== null);
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  closeSheet();
+  if (kind === "words") return showWords();
+  if (kind === "wq") return showWordQuiz();
+  if (kind === "log") return showLog();
   if (kind === "a") return showArticle(arg);
   if (kind === "d") return showHome(arg);
   if (kind === "past") return showPast();
@@ -198,7 +243,7 @@ function heroHTML() {
     <div class="stat"><p class="k">連続日数</p><p class="v">🔥 ${streak()}日</p></div>
     <div class="stat"><p class="k">読んだ記事</p><p class="v">${Object.keys(S.reads).length}本</p></div>
   </div>
-  <div class="quest ${todayDone ? "clear" : ""}">${todayDone ? "✅ 今日のクエスト クリア！ 余裕があればもう1本どうぞ" : "🎯 今日のクエスト：1本読めばクリア"}</div>`;
+`;
 }
 
 async function showHome(date) {
@@ -207,12 +252,16 @@ async function showHome(date) {
   const latest = date === INDEX.days[0].date;
   app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><span><button class="ghost" aria-label="用語集" onclick="location.hash='terms'">📖</button><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></span></div>
   ${heroHTML()}
-  ${latest ? `<div class="card bms" id="bmscard" style="margin-top:10px"><div class="meta"><span class="chip">業務クエスト</span><span id="bmsn"></span></div><p class="ctitle">流通BMS 今日の3問</p><p class="note" style="margin:2px 0 0" id="bmsnote">読み込み中…</p></div>` : ""}
+  ${latest ? todayHTML() : ""}
   <h2>${latest ? "最新の記事" : "過去の記事"}・${fmtDate(date)}</h2>
   ${day.lead ? `<p class="lead" onclick="this.classList.toggle('open')">${esc(day.lead)}</p>` : ""}
   <div id="list"></div>
   <div class="row"><button onclick="location.hash='past'">📚 ほかの日の記事</button><button onclick="location.hash='terms'">📖 用語集</button></div>`;
   if (latest) bmsCard();
+  app.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
+    if (el.dataset.go === "read") { const t = $("#list .card:not(.done)") || $("#list .card"); t?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else location.hash = el.dataset.go;
+  });
   const list = $("#list");
   day.articles.forEach((a, i) => {
     const done = !!S.reads[a.id];
@@ -329,7 +378,7 @@ function showSettings() {
   <div class="row"><button id="ex">書き出す（コピー）</button><button id="im">読み込む</button></div>
   <p class="msg" id="smsg"></p>
   <h2>このアプリについて</h2>
-  <p class="note">毎朝のAIニュースダイジェストを、ゲーム感覚で読むためのアプリです。1本読むと ${CFG.rules.xpPerRead}XP、用語クイズと流通BMSクエストは1問正解で +${CFG.rules.xpPerQuiz}XP、${CFG.rules.xpPerLevel}XP でレベルが上がります。</p>`;
+  <p class="note">毎朝のAIニュースダイジェストを、ゲーム感覚で読むためのアプリです。1本読むと ${CFG.rules.xpPerRead}XP、用語クイズ・流通BMS・単語帳クイズは1問正解で +${CFG.rules.xpPerQuiz}XP（単語帳クイズは1日3問まで）、1行メモは1日1回 +${CFG.rules.xpPerMemo || 5}XP、${CFG.rules.xpPerLevel}XP でレベルが上がります。</p>`;
   $("#theme").onchange = e => { S.theme = e.target.value; save(); };
   $("#ex").onclick = async () => {
     const t = JSON.stringify(S); $("#tx").value = t;
@@ -339,7 +388,8 @@ function showSettings() {
     try {
       const v = JSON.parse($("#tx").value);
       if (!v || typeof v.reads !== "object") throw 0;
-      S = { reads: v.reads, theme: v.theme in CFG.themes ? v.theme : "plant", bms: v.bms && Array.isArray(v.bms.log) ? v.bms : { log: [], day: null } }; save();
+      S = { reads: v.reads, theme: v.theme in CFG.themes ? v.theme : "plant", bms: v.bms && Array.isArray(v.bms.log) ? v.bms : { log: [], day: null },
+            words: Array.isArray(v.words) ? v.words : [], memos: Array.isArray(v.memos) ? v.memos : [], wq: Array.isArray(v.wq) ? v.wq : [], fb: v.fb && typeof v.fb === "object" ? v.fb : {} }; save();
       $("#smsg").textContent = `読み込みました（${Object.keys(S.reads).length}本分）`;
     } catch (e) { $("#smsg").innerHTML = `<span class="err">形式が違います。書き出した文字をそのまま貼り付けてください</span>`; }
   };
@@ -367,7 +417,7 @@ function markTerms(text, terms) {
     return `<span class="tm" data-t="${esc(x.t)}">${esc(seg)}</span>`;
   }).join("");
 }
-function termSheet(t, extra = "") {
+function termSheet(t, extra = wordBtnBlock(t)) {
   closeSheet();
   const bg = document.createElement("div"); bg.className = "sheet-bg"; bg.onclick = closeSheet;
   const sh = document.createElement("div"); sh.className = "sheet";
@@ -375,7 +425,9 @@ function termSheet(t, extra = "") {
   <p style="margin:8px 0 0">${esc(t.desc)}</p>${extra}`;
   document.body.append(bg, sh);
   $("#shx").onclick = closeSheet;
+  bindWordBtns(sh, x => x === t.term ? t : null);
 }
+function wordBtnBlock(t) { return `<div style="margin-top:12px">${wordBtn(t.term)}</div>`; }
 function closeSheet() { document.querySelectorAll(".sheet,.sheet-bg").forEach(e => e.remove()); }
 window.addEventListener("hashchange", closeSheet);
 
@@ -391,10 +443,134 @@ async function showTerms() {
                 : [...TERMS].sort((a, b) => b.first.localeCompare(a.first));
     if (v) hit.sort((a, b) => (b.term.toLowerCase().includes(v)) - (a.term.toLowerCase().includes(v)));
     $("#tn").textContent = v ? (hit.length ? `${hit.length}語見つかりました` : "見つかりません。記事の「元の記事を開く」から確認してください") : "新しく出てきた順に表示しています";
-    $("#tl").innerHTML = hit.slice(0, 60).map(t => `<div class="tcard"><p class="tn">${esc(t.term)}</p><p class="td">${esc(t.desc)}</p><p class="note" style="font-size:12px;margin-top:4px">初めて出た日：${fmtDate(t.first)}${t.n > 1 ? `・${t.n}回登場` : ""}</p></div>`).join("")
+    $("#tl").innerHTML = hit.slice(0, 60).map(t => `<div class="tcard"><p class="tn">${esc(t.term)}</p><p class="td">${esc(t.desc)}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><p class="note" style="font-size:12px;margin:0">初めて出た日：${fmtDate(t.first)}${t.n > 1 ? `・${t.n}回登場` : ""}</p>${wordBtn(t.term).replace("✓ 単語帳に入っています（外す）", "✓ 単語帳").replace("＋ 単語帳に入れる", "＋ 単語帳")}</div></div>`).join("")
       + (hit.length > 60 ? `<p class="note" style="text-align:center">ほか ${hit.length - 60}語。言葉を入れて絞り込んでください</p>` : "");
   };
-  $("#q").oninput = draw; draw();
+  const draw2 = () => { draw(); bindWordBtns($("#tl"), x => TERMS.find(t => t.term === x)); };
+  $("#q").oninput = draw2; draw2();
+}
+
+/* ---------- ホームの「今日やること」 ---------- */
+function todayHTML() {
+  const d = today(), read = readDates().has(d), memo = memoDates().has(d);
+  const ck = on => `<div class="ck ${on ? "on" : ""}">✓</div>`;
+  return `<div class="today"><p style="margin:0 0 2px;font-weight:600;font-size:15px">今日やること <span id="todayn">${[read, memo].filter(Boolean).length}</span>/3</p>
+  <div class="todo" data-go="read">${ck(read)}<p class="t">記事を1本読む</p><small>+${CFG.rules.xpPerRead}XP</small></div>
+  <div class="todo" data-go="bms"><div class="ck" id="bmsck">✓</div><p class="t">流通BMS 3問<br><small id="bmsnote">読み込み中…</small></p><small>+${CFG.rules.xpPerQuiz}XP/問</small></div>
+  <div class="todo" data-go="log">${ck(memo)}<p class="t">気になった1行をメモ</p><small>+${CFG.rules.xpPerMemo || 5}XP</small></div></div>`;
+}
+
+/* ---------- 単語帳 ---------- */
+function inWords(t) { return words().some(w => w.t === t); }
+function toggleWord(t, desc) {
+  if (inWords(t)) S.words = words().filter(w => w.t !== t);
+  else words().unshift({ t, desc, at: today() });
+  save();
+}
+function wordBtn(t) { return `<button class="sbtn" data-w="${esc(t)}">${inWords(t) ? "✓ 単語帳に入っています（外す）" : "＋ 単語帳に入れる"}</button>`; }
+function bindWordBtns(root, lookup) {
+  root.querySelectorAll("[data-w]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const t = b.dataset.w, x = lookup(t); if (!x) return;
+    toggleWord(t, x.desc);
+    b.outerHTML = wordBtn(t);
+    bindWordBtns(root, lookup);
+    toast(inWords(t) ? "単語帳に入れました" : "単語帳から外しました");
+  });
+}
+function showWords() {
+  const ws = words();
+  app.innerHTML = `<div class="top"><h1>単語帳（${ws.length}語）</h1><button class="ghost" aria-label="用語集" onclick="location.hash='terms'">📖</button></div>
+  <p class="note" style="margin-top:0">記事や用語集で「＋ 単語帳に入れる」を押した言葉が入ります。覚えたら外してください。</p>
+  ${ws.length ? `<button class="primary" onclick="location.hash='wq'">単語帳から3問クイズ</button>` : ""}
+  <div id="wl" style="margin-top:12px">${ws.length ? ws.map(w => `<div class="tcard"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><p class="tn">${esc(w.t)}</p><button class="sbtn" data-rm="${esc(w.t)}">覚えた</button></div><p class="td">${esc(w.desc)}</p></div>`).join("")
+    : `<div class="tcard"><p class="td">まだ空です。記事の中の下線の言葉を押して「＋ 単語帳に入れる」を押すと、ここにたまります。</p></div>`}</div>
+  <button style="width:100%;margin-top:6px" onclick="location.hash='terms'">📖 用語集から探す</button>`;
+  app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { toggleWord(b.dataset.rm); toast("単語帳から外しました"); showWords(); });
+  window.scrollTo(0, 0);
+}
+let WQ = null;
+async function showWordQuiz() {
+  const ws = words();
+  if (!ws.length) { location.hash = "words"; return; }
+  try { TERMS ||= await getJSON("data/terms.json"); } catch (e) { TERMS = []; }
+  if (!WQ || WQ.i >= WQ.qs.length) {
+    const pick = [...ws].sort(() => Math.random() - .5).slice(0, 3);
+    WQ = { i: 0, ok: 0, qs: pick };
+  }
+  const w = WQ.qs[WQ.i];
+  const pool = [...new Set([...TERMS.map(t => t.term), ...ws.map(x => x.t)])].filter(t => t !== w.t);
+  const opts = [w.t, ...pool.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
+  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash='words'">←</button><h1>単語帳クイズ ${WQ.i + 1}/${WQ.qs.length}</h1><span style="width:32px"></span></div>
+  <p class="note" style="margin:8px 0 2px">この説明に当てはまる言葉は？</p><p style="font-size:16px;margin:0 0 6px">${esc(w.desc)}</p><div id="opts"></div><div id="ex"></div>`;
+  let answered = false;
+  opts.forEach(o => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = o;
+    b.onclick = () => {
+      if (answered) return; answered = true;
+      const ok = o === w.t; b.classList.add(ok ? "ok" : "ng");
+      if (!ok) [...$("#opts").children].find(x => x.textContent === w.t)?.classList.add("ok");
+      const todayOk = wq().filter(x => x.d === today() && x.ok).length;
+      wq().push({ t: w.t, ok, d: today() }); if (S.wq.length > 2000) S.wq = S.wq.slice(-2000); save();
+      WQ.i++; if (ok) WQ.ok++;
+      const last = WQ.i >= WQ.qs.length;
+      $("#ex").innerHTML = `<p class="msg">${ok ? `<span style="color:var(--ok)">正解！${todayOk < 3 ? ` +${CFG.rules.xpPerQuiz}XP` : "（XPは1日3問まで）"}</span>` : `<span style="color:var(--ng)">おしい。正解は「${esc(w.t)}」</span>`}</p>
+      <button class="primary" id="nx" style="margin-top:12px">${last ? `おわり（${WQ.ok}/${WQ.qs.length} 問正解）` : "次の問題"}</button>`;
+      $("#nx").onclick = () => { if (last) { WQ = null; location.hash = "words"; } else showWordQuiz(); };
+    };
+    $("#opts").appendChild(b);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 記録（通勤の1行メモ・平日の記録） ---------- */
+function weekdaysBack(n) {
+  const out = []; let d = today();
+  while (out.length < n) { const wd = new Date(d + "T00:00:00").getDay(); if (wd !== 0 && wd !== 6) out.unshift(d); d = shiftDay(d, -1); }
+  return out;
+}
+function mondayOf(d) { const wd = new Date(d + "T00:00:00").getDay(); return shiftDay(d, -((wd + 6) % 7)); }
+function showLog() {
+  const act = activeDates(), days = weekdaysBack(10), cnt = days.filter(d => act.has(d)).length;
+  const ms = [...memos()].reverse();
+  app.innerHTML = `<div class="top"><h1>記録</h1><span style="width:32px"></span></div>
+  <h2 style="margin-top:4px">平日の記録（直近10日）</h2>
+  <div class="wd">${days.map(d => { const x = new Date(d + "T00:00:00"); return `<div class="${act.has(d) ? "on" : ""}">${x.getMonth() + 1}/${x.getDate()}<br>${"日月火水木金土"[x.getDay()]}</div>`; }).join("")}</div>
+  <p class="note" style="margin:6px 0 0">${cnt}/10 日。記事・流通BMS・メモのどれかをやった平日に色が付きます（土日は数えません）。${cnt >= 8 ? "目標の8回に届いています" : `目標の8回まで あと${8 - cnt}回`}</p>
+  <h2>気になった1行</h2>
+  <input class="search" id="mi" maxlength="200" placeholder="例：受領は小売が確定した数" autocomplete="off">
+  <p class="err" id="me" style="margin:4px 0 0;min-height:0"></p>
+  <button class="primary" id="ms" style="margin-top:8px">残す${memoDates().has(today()) ? "" : `（+${CFG.rules.xpPerMemo || 5}XP）`}</button>
+  <p class="note" style="margin-top:6px">メモはこのスマホの中だけに保存されます。現場の名前（会社・システム）は書かないでください。</p>
+  <button style="width:100%" id="mc">今週分をコピー（週末の振り返り用）</button>
+  <div style="margin-top:10px">${ms.length ? ms.slice(0, 50).map((m, i) => `<div class="memo"><small>${fmtDate(m.d).replace(/（.）/, "")}</small><span style="flex:1">${esc(m.t)}</span><button class="ghost" style="font-size:14px;padding:0 4px" aria-label="消す" data-del="${ms.length - 1 - i}">✕</button></div>`).join("") : `<p class="note">まだメモはありません。</p>`}</div>`;
+  $("#mi").oninput = () => $("#me").textContent = "";
+  $("#ms").onclick = () => {
+    const v = $("#mi").value.trim();
+    if (!v) { $("#me").textContent = "1行入れてください"; return; }
+    const first = !memoDates().has(today()), before = levelInfo();
+    memos().push({ d: today(), t: v }); save();
+    toast(first ? `残しました +${CFG.rules.xpPerMemo || 5}XP` : "残しました");
+    const after = levelInfo();
+    showLog();
+    if (after.lv > before.lv) levelUpModal(before, after);
+  };
+  $("#mc").onclick = async () => {
+    const mon = mondayOf(today());
+    const lines = memos().filter(m => m.d >= mon).map(m => `- ${fmtDate(m.d)} ${m.t}`);
+    const text = lines.length ? `今週の気になった1行（${lines.length}件・平日${weekdaysBack(5).filter(d => d >= mon && act.has(d)).length}日）\n` + lines.join("\n") : "";
+    if (!text) { toast("今週のメモはまだありません"); return; }
+    try { await navigator.clipboard.writeText(text); toast("コピーしました"); } catch (e) { $("#mi").value = text; toast("上の欄からコピーしてください"); }
+  };
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    if (!confirm("このメモを消しますか？")) return;
+    memos().splice(Number(b.dataset.del), 1); save(); showLog();
+  });
+  window.scrollTo(0, 0);
+}
+function levelUpModal(before, after) {
+  const oldSt = stageFor(before.lv), st = stageFor(after.lv);
+  modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">レベルアップ！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>${st.name !== oldSt.name ? `<p class="note" style="margin-top:8px">「${esc(oldSt.name)}」が「${esc(st.name)}」に育ちました</p>` : ""}`);
 }
 
 /* ---------- 流通BMSクエスト ---------- */
@@ -432,11 +608,11 @@ function todaysSet() {
 }
 async function bmsCard() {
   try { await loadBms(); } catch (e) { const el = $("#bmsnote"); if (el) el.textContent = "読み込めませんでした"; return; }
-  const set = todaysSet(), el = $("#bmscard"); if (!el) return;
-  $("#bmsn").textContent = `${set.done}/${set.ids.length} 問`;
-  $("#bmsnote").textContent = set.done >= set.ids.length ? "今日はクリア。間違えた問題は、明日以降にもう一度出ます" : `Lv.${unlockedLevel()}・1問正解で +${CFG.rules.xpPerQuiz}XP`;
-  if (set.done >= set.ids.length) el.classList.add("done");
-  el.onclick = () => location.hash = "bms";
+  const set = todaysSet(); if (!$("#bmsnote")) return;
+  const done = set.done >= set.ids.length;
+  $("#bmsnote").textContent = done ? "クリア" : `${set.done}/${set.ids.length} 問・Lv.${unlockedLevel()}`;
+  $("#bmsck").classList.toggle("on", done);
+  const n = $("#todayn"); if (n) n.textContent = [readDates().has(today()), done, memoDates().has(today())].filter(Boolean).length;
 }
 async function showBms() {
   try { await loadBms(); } catch (e) { return showHome(); }
@@ -483,7 +659,11 @@ async function showBmsQ() {
       set.done++; save();
       const last = set.done >= set.ids.length, lvAfter = unlockedLevel();
       $("#ex").innerHTML = `<div class="exp"><p style="margin:0;font-weight:600">${ok ? `正解！ +${CFG.rules.xpPerQuiz}XP` : `おしい。正解は「${esc(q.o[q.a])}」`}</p><p style="margin:4px 0 0">${esc(q.e)}</p>${src ? `<p style="margin:6px 0 0;font-size:12px">出典：<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a></p>` : ""}</div>
+      <div class="tcard" style="margin-top:10px"><p style="margin:0;font-size:14px;font-weight:600">この問題、業務で役に立ちそう？</p><div class="row"><button data-fb="up">👍 役に立つ</button><button data-fb="down">🤔 ずれてる</button></div><p class="note" id="fbm" style="margin:4px 0 0;font-size:12px">押した結果は、問題を直すときの材料にします（設定の「書き出す」に入ります）</p></div>
       <button class="primary" id="nx" style="margin-top:12px">${last ? "おわり" : "次の問題"}</button>`;
+      const fbShow = () => app.querySelectorAll("[data-fb]").forEach(x => x.classList.toggle("on", (S.fb || {})[q.id] === x.dataset.fb));
+      app.querySelectorAll("[data-fb]").forEach(x => x.onclick = () => { (S.fb ||= {})[q.id] = x.dataset.fb; save(); fbShow(); $("#fbm").textContent = "ありがとう。記録しました"; });
+      fbShow();
       $("#nx").onclick = () => {
         if (!last) return showBmsQ();
         location.hash = "";
@@ -500,6 +680,7 @@ async function showBmsQ() {
   window.scrollTo(0, 0);
 }
 
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => { if (location.hash.slice(1) === b.dataset.tab) window.scrollTo({ top: 0, behavior: "smooth" }); else location.hash = b.dataset.tab; });
 if ("serviceWorker" in navigator) {
   // 新しい版の部品が入ったら、1回だけ読み込み直して新しい画面にする
   const hadController = !!navigator.serviceWorker.controller;
