@@ -205,7 +205,7 @@ async function showHome(date) {
   date = date || INDEX.days[0].date;
   const day = await getDay(date);
   const latest = date === INDEX.days[0].date;
-  app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></div>
+  app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><span><button class="ghost" aria-label="用語集" onclick="location.hash='terms'">📖</button><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></span></div>
   ${heroHTML()}
   ${latest ? `<div class="card bms" id="bmscard" style="margin-top:10px"><div class="meta"><span class="chip">業務クエスト</span><span id="bmsn"></span></div><p class="ctitle">流通BMS 今日の3問</p><p class="note" style="margin:2px 0 0" id="bmsnote">読み込み中…</p></div>` : ""}
   <h2>${latest ? "最新の記事" : "過去の記事"}・${fmtDate(date)}</h2>
@@ -500,7 +500,15 @@ async function showBmsQ() {
   window.scrollTo(0, 0);
 }
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator) {
+  // 新しい版の部品が入ったら、1回だけ読み込み直して新しい画面にする
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js");
+}
 init();
 </script>
 </body>
