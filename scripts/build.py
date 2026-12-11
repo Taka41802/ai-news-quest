@@ -7,6 +7,10 @@
 出力:
     data/index.json        日付の一覧（新しい順）と、クイズの選択肢に使う用語の一覧
     data/days/<日付>.json  その日の記事と用語解説
+    data/terms.json        用語集（全日分の用語と意味。初めて出た日と出た回数つき）
+
+用語集だけ作り直すとき（data/days から作る）:
+    python3 scripts/build.py --terms
 
 標準ライブラリだけで動く（クラウドエージェントでもそのまま実行できるようにするため）。
 """
@@ -70,7 +74,28 @@ def parse(text: str) -> dict:
     return {"lead": " ".join(lead), "articles": articles, "terms": terms}
 
 
+def build_terms() -> int:
+    """data/days の全ファイルから用語集 data/terms.json を作る。"""
+    terms = {}
+    for p in sorted(OUT_DAYS.glob("*.json")):
+        day = json.loads(p.read_text(encoding="utf-8"))
+        for t in day.get("terms", []):
+            name = t["term"]
+            if name in terms:
+                terms[name]["n"] += 1
+                terms[name]["desc"] = t["desc"]  # 新しい日の説明を使う
+            else:
+                terms[name] = {"term": name, "desc": t["desc"], "first": day["date"], "n": 1}
+    out = sorted(terms.values(), key=lambda x: x["term"].lower())
+    (ROOT / "data" / "terms.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    return len(out)
+
+
 def main() -> None:
+    if sys.argv[1:] == ["--terms"]:
+        print(f"用語集を作りました（{build_terms()}語）")
+        return
     if len(sys.argv) != 2:
         sys.exit("使い方: python3 scripts/build.py <ai-news-digest のフォルダ>")
     src = Path(sys.argv[1]).expanduser()
@@ -99,6 +124,8 @@ def main() -> None:
     index = {"days": days, "terms": sorted(all_terms)}
     (ROOT / "data" / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    n_terms = build_terms()
+    print(f"用語集: {n_terms}語")
     print(f"{len(days)}日分・{sum(d['count'] for d in days)}本を変換しました（最新: {days[0]['date']}）")
 
 
