@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-12",
+   "count": 6,
+   "titles": [
+    "Claude Code 私のTips",
+    "失敗記録を中心に据えたエージェントメモリ設計",
+    "Agent.mdの書き方：「してほしいこと」より「判断基準」を書く",
+    "新人開発者がAI使うと生産性が落ちた——ファインディが自社実験で発見した「不都合な真実」",
+    "AIに肯定されて安心していないか～エンジニアのパターンを映す鏡としてのAI～",
+    "Scoop: AI leaders clash over surrendering human free will"
+   ]
+  },
+  {
    "date": "2026-12-11",
    "count": 6,
    "titles": [
@@ -1553,6 +1565,7 @@
   "AI主導（AI-led）",
   "AI憲法（Constitutional AI）",
   "AI親友論",
+  "AI駆動開発",
   "API",
   "API Error（500エラー）",
   "APIError（サブクラス／親クラス）",
@@ -1562,6 +1575,7 @@
   "Agent Skills / SKILL.md",
   "Agent Teams",
   "Agent Teams（エージェントチーム）",
+  "Agent.md",
   "Agentic Workflow",
   "Agentic Workflow（エージェンティック・ワークフロー）",
   "Agents（エージェント）",
@@ -1578,6 +1592,7 @@
   "Ars Technica",
   "Auto Compact",
   "Auto Memory（オートメモリー）",
+  "Axios",
   "Bearerトークン",
   "Biome",
   "Black Hat USA",
@@ -1725,6 +1740,7 @@
   "Obsidian",
   "OpenAI Agents SDK",
   "OpenAPI/Swagger",
+  "Opus / Sonnet",
   "Opus 4.8",
   "Opus 4.8 / Sonnet 4.6",
   "Opusモデル",
@@ -1834,8 +1850,10 @@
   "auto mode",
   "auto-compact（オートコンパクト）",
   "branch protection / auto-merge",
+  "ccusage",
   "claude -p",
   "cmux",
+  "context7",
   "core.autocrlf",
   "cron",
   "crontab",
