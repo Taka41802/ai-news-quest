@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-14",
+   "count": 6,
+   "titles": [
+    "Claude Code のサブエージェント構成は、業務形態で大きく変わる — 1人多案件横断者の設計例",
+    "Claude CodeでMCPを快適に使う設定術 --mcp-config",
+    "AIエージェントを“使い倒す”ためのContext Engineering実践術",
+    "一括リファクタリングで大破損！AIに失敗と教訓を覚えさせたら、バイブコーディングが進化した話",
+    "AI-assisted engineers are burning out, is this fine?",
+    "Structured Critique Generation Mitigates Toxification"
+   ]
+  },
+  {
    "date": "2026-12-13",
    "count": 6,
    "titles": [
@@ -1654,6 +1666,7 @@
   "Constitutional AI（AIの憲法）",
   "Constitutional AI（CAI）",
   "Constitutional AI（憲法AI）",
+  "Constitutional AI（憲法に基づくAI）",
   "Constitutional AI（憲法的AI）",
   "Constitution（Claudeの憲法的指針文書）",
   "Constitution（Claudeの憲法的文書）",
@@ -1807,6 +1820,7 @@
   "SSOT（Single Source of Truth／単一の信頼できる情報源）",
   "Scheduler（スケジューラ）",
   "Self-as-We（われわれとしての自己）",
+  "Serena",
   "Shadow AI（野良AI）",
   "Shift+Tab",
   "Single Source of Truth（SSOT）",
@@ -2057,6 +2071,7 @@
   "トレース",
   "トークン",
   "トークンリフレッシュ",
+  "ドキュメント駆動開発",
   "ドメイン知識",
   "ニューラルネットワークの重み",
   "ニーチェ",
@@ -2218,6 +2233,7 @@
   "情シス",
   "意図負債（Intent Debt）",
   "憲法（Constitution）",
+  "批評（critique）ステップ",
   "承認ゲート",
   "承認フロー",
   "承認疲れ",
@@ -2232,6 +2248,7 @@
   "文脈（コンテキスト）",
   "早期リターン",
   "暴走（AIエージェントの）",
+  "有害化（toxification）",
   "枯れた技術の水平思考",
   "根本原因（Root Cause）",
   "検証コマンド",
