@@ -118,6 +118,7 @@ body.tabs #nav{display:block}
 .win.msg{left:8px;right:8px;bottom:8px;min-height:3.2em;font-size:14px}
 .win .xb{height:7px;background:#33405e;border-radius:4px;margin:3px 0 1px;overflow:hidden}.win .xb>div{height:100%;background:#8fd16a;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .win small{font-size:11px;opacity:.85}
+.scap{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);margin:5px 4px 0}.scap span{color:var(--muted);flex:none}
 .chr{position:absolute;left:50%;top:47%;font-size:clamp(54px,11vh,76px);line-height:1;transform:translate(-50%,-50%);animation:chbob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 @keyframes chbob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
 .chr.jump{animation:chjump .9s ease}
@@ -248,21 +249,65 @@ function route() {
   showHome();
 }
 
-const SCENES = {
-  plant: `<rect width="340" height="220" fill="#2b4a6e"/><rect y="0" width="340" height="60" fill="#244063"/><circle cx="292" cy="78" r="17" fill="#f3d98b"/><circle cx="292" cy="78" r="24" fill="#f3d98b" opacity=".18"/><rect x="40" y="40" width="3" height="3" fill="#c9d6ea"/><rect x="120" y="22" width="2" height="2" fill="#c9d6ea"/><rect x="210" y="48" width="2" height="2" fill="#c9d6ea"/><rect y="148" width="340" height="72" fill="#4e7a3a"/><rect y="148" width="340" height="6" fill="#6a9a4a"/><rect x="30" y="170" width="10" height="4" fill="#3d6230"/><rect x="260" y="182" width="14" height="4" fill="#3d6230"/>`,
-  sea: `<rect width="340" height="220" fill="#173d63"/><rect width="340" height="34" fill="#25578a"/><path d="M0 34 Q20 28 40 34 T80 34 T120 34 T160 34 T200 34 T240 34 T280 34 T320 34 T360 34" stroke="#5d93c4" stroke-width="2" fill="none"/><circle cx="58" cy="120" r="4" fill="#5d93c4"/><circle cx="68" cy="98" r="3" fill="#5d93c4"/><circle cx="280" cy="110" r="3" fill="#5d93c4"/><rect y="192" width="340" height="28" fill="#c8b483"/><path d="M30 192 q4 -26 8 0 M300 192 q5 -34 10 0" stroke="#3f8f6a" stroke-width="5" fill="none"/>`,
-  mountain: `<rect width="340" height="220" fill="#36507a"/><circle cx="60" cy="60" r="14" fill="#f3d98b"/><polygon points="0,176 90,92 170,168 250,68 340,158 340,220 0,220" fill="#55667f"/><polygon points="250,68 230,92 270,92" fill="#eef1f4"/><polygon points="90,92 76,106 104,106" fill="#eef1f4"/><rect y="188" width="340" height="32" fill="#4a6a3c"/>`
-};
+// 毎日変わる景色：時間帯 × 天気 × 場所 の組み合わせ（6×5×5＝150通り）。日付から決まるので、同じ日はどの端末でも同じ景色
+const SC_TIME = [
+  { n: "夜明け", sky: "#4a4f86", hz: "#d98a7a", sun: 150, sc: "#f2b766", star: .4 },
+  { n: "朝", sky: "#7fb0dc", hz: "#f3d3a0", sun: 112, sc: "#f6cf6a", star: 0 },
+  { n: "昼", sky: "#8fc6ef", hz: "#bfe3f7", sun: 84, sc: "#f8d84a", star: 0 },
+  { n: "夕焼け", sky: "#c76b4e", hz: "#f2b766", sun: 138, sc: "#f08a3a", star: 0 },
+  { n: "夜", sky: "#1f3457", hz: "#2b4a6e", sun: 0, star: 1 },
+  { n: "オーロラの夜", sky: "#13243f", hz: "#1f3457", sun: 0, star: 1, aur: 1 }
+];
+const SC_WX = ["晴れ", "くもり", "雨", "雪", "流れ星"];
+const SC_PLACE = [
+  { n: "草原", d: () => `<rect y="166" width="340" height="104" fill="#5f9a44"/><rect y="166" width="340" height="6" fill="#7dbb5a"/><rect x="30" y="190" width="10" height="4" fill="#4b7f34"/><rect x="270" y="200" width="14" height="4" fill="#4b7f34"/>` },
+  { n: "海辺", d: () => `<rect y="146" width="340" height="32" fill="#2f6a9a"/><path d="M0 152 q17 -5 34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0" stroke="#8fc0e6" stroke-width="1.5" fill="none"/><rect y="178" width="340" height="92" fill="#d9c48f"/>` },
+  { n: "山のふもと", d: () => `<polygon points="0,170 80,98 150,164 230,82 340,154 340,270 0,270" fill="#5d6e88"/><polygon points="230,82 214,100 246,100" fill="#eef1f4"/><polygon points="80,98 68,110 92,110" fill="#eef1f4"/><rect y="172" width="340" height="108" fill="#4a6a3c"/>` },
+  { n: "湖", d: () => `<rect y="162" width="340" height="108" fill="#5f9a44"/><ellipse cx="230" cy="190" rx="90" ry="15" fill="#4f8fc4"/><ellipse cx="230" cy="186" rx="60" ry="4" fill="#8fc0e6" opacity=".5"/>` },
+  { n: "田んぼ道", d: () => `<rect y="164" width="340" height="106" fill="#8aa84a"/><polygon points="146,270 198,270 176,164 166,164" fill="#c9b07a"/><rect x="20" y="184" width="110" height="2" fill="#6f8a38"/><rect x="210" y="196" width="110" height="2" fill="#6f8a38"/>` }
+];
+function sceneOf(date) {
+  let x = Number(date.replace(/-/g, "")) * 7919 % 2147483647;
+  const r = () => (x = x * 16807 % 2147483647) / 2147483647; r();
+  const ti = Math.floor(r() * SC_TIME.length), wi = Math.floor(r() * SC_WX.length), pi = Math.floor(r() * SC_PLACE.length);
+  const t = SC_TIME[ti], w = SC_WX[wi], pl = SC_PLACE[pi], night = t.star > .5, clear = w === "晴れ" || w === "流れ星";
+  const sky = clear || w === "雪" ? t.sky : night ? "#2a3448" : "#8c97a6";
+  let h = `<rect width="340" height="270" fill="${sky}"/><rect y="112" width="340" height="56" fill="${t.hz}" opacity="${clear ? .55 : .25}"/>`;
+  h += `<g transform="translate(0,46)">`;
+  if (t.aur) h += `<path d="M0 74 Q80 30 170 64 T340 42" stroke="#5dcaa5" stroke-width="16" fill="none" opacity=".5"/><path d="M0 96 Q90 58 190 86 T340 64" stroke="#7f77dd" stroke-width="9" fill="none" opacity=".45"/>`;
+  if (t.star && w !== "雨" && w !== "くもり") for (const [sx, sy] of [[30, 30], [84, 18], [150, 40], [214, 22], [290, 48], [116, 66], [252, 86], [320, 20]]) h += `<rect x="${sx}" y="${sy}" width="2" height="2" fill="#dfe7f5" opacity="${t.star}"/>`;
+  if (!clear && w !== "雪") for (const [cx, cy] of [[46, 42], [170, 30], [282, 58]]) h += `<ellipse cx="${cx}" cy="${cy}" rx="38" ry="13" fill="${night ? "#3c475c" : "#c4cbd4"}"/>`;
+  if (w === "流れ星") h += `<line x1="236" y1="20" x2="178" y2="54" stroke="#fff" stroke-width="2"/><circle cx="236" cy="20" r="2.5" fill="#fff"/>`;
+  h += `</g>`;
+  if (t.sun && clear) h += `<circle cx="54" cy="${t.sun}" r="24" fill="${t.sc}" opacity=".18"/><circle cx="54" cy="${t.sun}" r="17" fill="${t.sc}"/>`;
+  if (!t.sun && w !== "雨" && w !== "くもり") h += `<circle cx="292" cy="100" r="13" fill="#f3e3a8"/><circle cx="292" cy="100" r="20" fill="#f3e3a8" opacity=".15"/>`;
+  h += pl.d();
+  if (w === "雪") h += `<rect y="${pl.n === "海辺" ? 178 : 164}" width="340" height="7" fill="#f2f4f7"/>`;
+  if (w === "雨") for (let i = 0; i < 30; i++) { const rx = i * 37 % 340, ry = 46 + i * 53 % 190; h += `<line x1="${rx}" y1="${ry}" x2="${rx - 3}" y2="${ry + 9}" stroke="#bcd3ea" stroke-width="1" opacity=".8"/>`; }
+  if (w === "雪") for (let i = 0; i < 34; i++) h += `<circle cx="${i * 41 % 340}" cy="${46 + i * 29 % 200}" r="1.8" fill="#fff"/>`;
+  return { svg: h, name: `${pl.n}の${t.n}・${w}`, key: `${ti}-${wi}-${pi}` };
+}
+const SCENE_TOTAL = SC_TIME.length * SC_WX.length * SC_PLACE.length;
+// その日の景色を「見た景色」に記録して返す
+function todayScene() {
+  const d = today(), sc = sceneOf(d), seen = S.seen ||= {};
+  sc.first = !(sc.key in seen);
+  if (sc.first) { seen[sc.key] = d; save(); }
+  sc.count = Object.keys(seen).length;
+  return sc;
+}
+const chrHTML = st => `<span style="font-size:${st.scale || 1}em">${st.emoji}</span>`;
 function heroHTML(L = levelInfo()) {
-  const { lv, cur, per } = L; const st = stageFor(lv);
+  const { lv, cur, per } = L; const st = stageFor(lv), sc = todayScene();
   return `<div class="rpg" id="hero">
-    <svg class="bgs" viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[S.theme] || SCENES.plant}</svg>
+    <svg class="bgs" viewBox="0 46 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>
     <div class="win st"><div id="hname">${esc(st.name)}</div><div>Lv <b id="hlv">${lv}</b></div><div class="xb"><div id="bar" style="width:${Math.round(cur / per * 100)}%"></div></div><small>つぎまで <span id="hrest">${per - cur}</span> EXP</small></div>
     <div class="win rt"><div>連続 ${streak()}日</div><div>読んだ ${Object.keys(S.reads).length}本</div></div>
-    <div class="chr" id="avatar">${st.emoji}</div>
+    <div class="chr" id="avatar">${chrHTML(st)}</div>
     <div class="win msg" id="hmsg" aria-live="polite"></div>
     <div class="hflash" id="hflash"></div>
-  </div>`;
+  </div>
+  <p class="scap">きょうの景色：${esc(sc.name)}${sc.first ? "（はじめて！）" : ""}<span>見た景色 ${sc.count} / ${SCENE_TOTAL}</span></p>`;
 }
 function greeting() {
   const d = today(), done = [readDates().has(d), S.bms?.day?.d === d && S.bms.day.done >= S.bms.day.ids.length, memoDates().has(d)].filter(Boolean).length;
@@ -404,7 +449,7 @@ function celebrate(gained, before, after, firstToday, extra) {
   if (after.lv > before.lv) {
     setTimeout(() => {
       $("#hflash")?.classList.add("go");
-      const av = $("#avatar"); if (av) { av.classList.add("jump"); setTimeout(() => { av.textContent = st.emoji; }, 250); }
+      const av = $("#avatar"); if (av) { av.classList.add("jump"); setTimeout(() => { av.innerHTML = chrHTML(st); }, 250); }
       showHeroStats(after);
       if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
     }, lines.length * 1500);
@@ -436,7 +481,7 @@ function modal(html) {
 }
 
 function showSettings() {
-  const opts = Object.entries(CFG.themes).map(([k, t]) => `<option value="${k}" ${k === S.theme ? "selected" : ""}>${esc(t.name)}（${t.stages.map(s => s.emoji).join("")}）</option>`).join("");
+  const opts = Object.entries(CFG.themes).map(([k, t]) => `<option value="${k}" ${k === S.theme ? "selected" : ""}>${esc(t.name)}（${[...new Set(t.stages.map(s => s.emoji))].join("")}）</option>`).join("");
   app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash=''">←</button><h1>設定</h1><span style="width:32px"></span></div>
   <h2>キャラクター</h2><select id="theme">${opts}</select>
   <h2>記録の引っ越し</h2>
@@ -456,7 +501,7 @@ function showSettings() {
       const v = JSON.parse($("#tx").value);
       if (!v || typeof v.reads !== "object") throw 0;
       S = { reads: v.reads, theme: v.theme in CFG.themes ? v.theme : "plant", bms: v.bms && Array.isArray(v.bms.log) ? v.bms : { log: [], day: null },
-            words: Array.isArray(v.words) ? v.words : [], memos: Array.isArray(v.memos) ? v.memos : [], wq: Array.isArray(v.wq) ? v.wq : [], fb: v.fb && typeof v.fb === "object" ? v.fb : {} }; save();
+            words: Array.isArray(v.words) ? v.words : [], memos: Array.isArray(v.memos) ? v.memos : [], wq: Array.isArray(v.wq) ? v.wq : [], fb: v.fb && typeof v.fb === "object" ? v.fb : {}, seen: v.seen && typeof v.seen === "object" ? v.seen : {} }; save();
       $("#smsg").textContent = `読み込みました（${Object.keys(S.reads).length}本分）`;
     } catch (e) { $("#smsg").innerHTML = `<span class="err">形式が違います。書き出した文字をそのまま貼り付けてください</span>`; }
   };
