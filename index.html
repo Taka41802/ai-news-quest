@@ -112,21 +112,22 @@ body.tabs #nav{display:block}
 [data-fb].on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
 .rpg{position:relative;height:clamp(200px,30vh,270px);border-radius:16px;overflow:hidden;background:#1d2b4a;color:#f4f2ea;user-select:none}
 .rpg svg.bgs{position:absolute;inset:0;width:100%;height:100%}
-.win{position:absolute;background:rgba(14,20,38,.92);border:2px solid #e8e6dc;border-radius:7px;padding:5px 9px;font-size:13px;line-height:1.45;box-shadow:inset 0 0 0 1px #0e1426}
+.win{position:absolute;z-index:2;background:rgba(14,20,38,.92);border:2px solid #e8e6dc;border-radius:7px;padding:5px 9px;font-size:13px;line-height:1.45;box-shadow:inset 0 0 0 1px #0e1426}
 .win.st{left:8px;top:8px;width:min(46%,190px)}
 .win.rt{right:8px;top:8px;text-align:right}
 .win.msg{left:8px;right:8px;bottom:8px;min-height:3.2em;font-size:14px}
 .win .xb{height:7px;background:#33405e;border-radius:4px;margin:3px 0 1px;overflow:hidden}.win .xb>div{height:100%;background:#8fd16a;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .win small{font-size:11px;opacity:.85}
 .scap{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);margin:5px 4px 0}.scap span{color:var(--muted);flex:none}
-.chr{position:absolute;left:50%;top:47%;font-size:clamp(54px,11vh,76px);line-height:1;transform:translate(-50%,-50%);animation:chbob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
-@keyframes chbob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
+.chr{position:absolute;left:50%;bottom:36%;z-index:1;font-size:clamp(54px,11vh,76px);line-height:.9;transform:translateX(-50%);transform-origin:50% 100%;animation:chbob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.chr>span{display:block;transition:font-size .6s cubic-bezier(.2,.8,.2,1)}.chr svg{display:block}
+@keyframes chbob{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-4px)}}
 .chr.jump{animation:chjump .9s ease}
-@keyframes chjump{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-80%) scale(1.3)}70%{transform:translate(-50%,-45%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1)}}
-.hflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+@keyframes chjump{0%{transform:translateX(-50%) scale(1)}35%{transform:translate(-50%,-18px) scale(1.15)}70%{transform:translateX(-50%) scale(.96)}100%{transform:translateX(-50%) scale(1)}}
+.hflash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
 .hflash.go{animation:hfl .7s ease}
 @keyframes hfl{0%{opacity:0}15%{opacity:.9}35%{opacity:.1}50%{opacity:.7}100%{opacity:0}}
-.rpg .float{color:#ffe27a;top:auto;bottom:62px;right:20px;text-shadow:0 2px 0 #000}
+.rpg .float{z-index:3;color:#ffe27a;top:auto;bottom:62px;right:20px;text-shadow:0 2px 0 #000}
 .cursor{display:inline-block;width:.5em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:12;animation:toastin 2.6s ease forwards}
 @keyframes toastin{0%{opacity:0;transform:translate(-50%,12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
@@ -296,7 +297,7 @@ function todayScene() {
   sc.count = Object.keys(seen).length;
   return sc;
 }
-const chrHTML = st => `<span style="font-size:${st.scale || 1}em">${st.emoji}</span>`;
+const chrHTML = st => `<span style="font-size:${st.scale || 1}em">${st.svg || st.emoji}</span>`;
 function heroHTML(L = levelInfo()) {
   const { lv, cur, per } = L; const st = stageFor(lv), sc = todayScene();
   return `<div class="rpg" id="hero">
@@ -455,7 +456,7 @@ function celebrate(gained, before, after, firstToday, extra) {
     }, lines.length * 1500);
     if (st.name !== name0) {
       lines.push(`${name0}の からだが ひかりだした……！`, `${name0}は ${st.name}に そだった！ レベル${after.lv}に なった！`);
-      setTimeout(() => modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">${esc(st.name)}に そだった！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>`), lines.length * 1500 + 600);
+      setTimeout(() => modal(`<div class="big">${st.svg || st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">${esc(st.name)}に そだった！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>`), lines.length * 1500 + 600);
     } else {
       lines.push(`${st.name}は レベル${after.lv}に あがった！`);
     }
@@ -682,7 +683,7 @@ function showLog() {
 }
 function levelUpModal(before, after) {
   const oldSt = stageFor(before.lv), st = stageFor(after.lv);
-  modal(`<div class="big">${st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">レベルアップ！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>${st.name !== oldSt.name ? `<p class="note" style="margin-top:8px">「${esc(oldSt.name)}」が「${esc(st.name)}」に育ちました</p>` : ""}`);
+  modal(`<div class="big">${st.svg || st.emoji}</div><p style="font-size:22px;font-weight:700;margin:8px 0 0">レベルアップ！</p><p style="margin:0">Lv.${before.lv} → Lv.${after.lv}</p>${st.name !== oldSt.name ? `<p class="note" style="margin-top:8px">「${esc(oldSt.name)}」が「${esc(st.name)}」に育ちました</p>` : ""}`);
 }
 
 /* ---------- 流通BMSクエスト ---------- */

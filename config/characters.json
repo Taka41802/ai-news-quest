@@ -1,62 +1,63 @@
 {
- "_説明": "キャラクターのテーマ。stages の level は、その段階になるレベル。絵文字・名前・レベルを書き換えれば見た目が変わる。scale は絵文字の大きさ（1 が標準。同じ絵文字で大きく育つ様子を出す）",
+ "_説明": "キャラクターのテーマ。stages の level は、その段階になるレベル。scale は大きさ（1 が標準。最後は約3倍で画面いっぱい）。svg があれば絵文字の代わりにその絵を出す（設定画面の一覧には emoji が出る）",
  "themes": {
   "plant": {
    "name": "植物",
    "stages": [
     {
      "level": 1,
-     "emoji": "🌰",
+     "emoji": "🌱",
      "name": "たね",
-     "scale": 0.7
+     "scale": 0.55,
+     "svg": "<svg width=\"1.3em\" height=\".7em\" viewBox=\"0 0 52 28\" aria-hidden=\"true\"><ellipse cx=\"26\" cy=\"22\" rx=\"25\" ry=\"8\" fill=\"#6b4a2e\"/><ellipse cx=\"26\" cy=\"19\" rx=\"20\" ry=\"7\" fill=\"#8a6240\"/><ellipse cx=\"27\" cy=\"15\" rx=\"5\" ry=\"3.4\" fill=\"#d8b77a\" transform=\"rotate(-18 27 15)\"/><ellipse cx=\"25.5\" cy=\"14\" rx=\"1.6\" ry=\"1\" fill=\"#f1dcae\" transform=\"rotate(-18 25.5 14)\"/><circle cx=\"14\" cy=\"19\" r=\"1.2\" fill=\"#5a3d24\"/><circle cx=\"38\" cy=\"21\" r=\"1.4\" fill=\"#5a3d24\"/></svg>"
     },
     {
      "level": 2,
      "emoji": "🌱",
      "name": "芽",
-     "scale": 0.75
+     "scale": 0.6
     },
     {
      "level": 3,
      "emoji": "🌿",
      "name": "若葉",
-     "scale": 0.85
+     "scale": 0.8
     },
     {
      "level": 5,
      "emoji": "🪴",
      "name": "苗木",
-     "scale": 0.9
+     "scale": 1
     },
     {
      "level": 7,
      "emoji": "🌲",
      "name": "細い木",
-     "scale": 0.8
+     "scale": 1.3
     },
     {
      "level": 10,
      "emoji": "🌳",
      "name": "若木",
-     "scale": 0.85
+     "scale": 1.6
     },
     {
      "level": 13,
      "emoji": "🌳",
      "name": "太い木",
-     "scale": 1.05
+     "scale": 2
     },
     {
      "level": 16,
      "emoji": "🌳",
      "name": "巨木",
-     "scale": 1.3
+     "scale": 2.5
     },
     {
      "level": 20,
      "emoji": "🌸",
      "name": "満開",
-     "scale": 1.2
+     "scale": 2.9
     }
    ]
   },
@@ -67,7 +68,7 @@
      "level": 1,
      "emoji": "🥚",
      "name": "卵",
-     "scale": 0.7
+     "scale": 0.55
     },
     {
      "level": 2,
@@ -79,42 +80,43 @@
      "level": 3,
      "emoji": "🐟",
      "name": "小魚",
-     "scale": 0.85
+     "scale": 0.8
     },
     {
      "level": 5,
      "emoji": "🐠",
      "name": "熱帯魚",
-     "scale": 0.95
+     "scale": 1
     },
     {
      "level": 7,
      "emoji": "🐡",
-     "name": "ハリセンボン"
+     "name": "ハリセンボン",
+     "scale": 1.3
     },
     {
      "level": 10,
      "emoji": "🐢",
      "name": "ウミガメ",
-     "scale": 1.05
+     "scale": 1.6
     },
     {
      "level": 13,
      "emoji": "🐬",
      "name": "イルカ",
-     "scale": 1.15
+     "scale": 2
     },
     {
      "level": 16,
      "emoji": "🐳",
      "name": "クジラ",
-     "scale": 1.2
+     "scale": 2.5
     },
     {
      "level": 20,
      "emoji": "🐋",
      "name": "大クジラ",
-     "scale": 1.35
+     "scale": 2.9
     }
    ]
   },
@@ -125,53 +127,55 @@
      "level": 1,
      "emoji": "🗺️",
      "name": "計画中",
-     "scale": 0.85
+     "scale": 0.55
     },
     {
      "level": 2,
      "emoji": "🎒",
      "name": "準備",
-     "scale": 0.9
+     "scale": 0.6
     },
     {
      "level": 3,
      "emoji": "🥾",
      "name": "登山口",
-     "scale": 0.9
+     "scale": 0.8
     },
     {
      "level": 5,
      "emoji": "🌲",
-     "name": "樹林帯"
+     "name": "樹林帯",
+     "scale": 1
     },
     {
      "level": 7,
      "emoji": "🪨",
-     "name": "岩場"
+     "name": "岩場",
+     "scale": 1.3
     },
     {
      "level": 10,
      "emoji": "⛺",
      "name": "テント場",
-     "scale": 1.05
+     "scale": 1.6
     },
     {
      "level": 13,
      "emoji": "⛰️",
      "name": "稜線",
-     "scale": 1.15
+     "scale": 2
     },
     {
      "level": 16,
      "emoji": "🏔️",
      "name": "山頂",
-     "scale": 1.25
+     "scale": 2.5
     },
     {
      "level": 20,
      "emoji": "🌄",
      "name": "ご来光",
-     "scale": 1.3
+     "scale": 2.9
     }
    ]
   }
