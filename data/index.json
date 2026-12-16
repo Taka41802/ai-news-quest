@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-17",
+   "count": 6,
+   "titles": [
+    "AIに「ちゃんとやらせる」ためのプロンプト技法 — エージェント定義から抽出した実践パターン",
+    "Agent.mdを効果的に書くために意識していること",
+    "サブエージェントを増やしすぎていたら、Claude公式が挙げる失敗パターンに当てはまっていた話",
+    "サブエージェント運用がうまくいったのは「賢い指示」より「失敗のカタログ化」だった話",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "Claude's Constitution"
+   ]
+  },
+  {
    "date": "2026-12-16",
    "count": 6,
    "titles": [
@@ -1624,6 +1636,7 @@
   "Agent Teams",
   "Agent Teams（エージェントチーム）",
   "Agent.md",
+  "Agent.md／CLAUDE.md",
   "Agentic Workflow",
   "Agentic Workflow（エージェンティック・ワークフロー）",
   "Agents（エージェント）",
@@ -1679,6 +1692,7 @@
   "Claude Skills / サブエージェント",
   "Claude's Constitution",
   "Claude's Constitution（Claudeの憲法）",
+  "Claude's Constitution（Claude憲章）",
   "Claude's Constitution（クロードの憲法）",
   "Claude.ai",
   "Claudeの憲法(Constitution)",
@@ -2110,6 +2124,7 @@
   "ハルシネーション",
   "ハルシネーション（Hallucination）",
   "ハンドオフ（Handoffs）",
+  "ハンドオフ（引き継ぎ）",
   "ハードコンストレイント",
   "ハーネス",
   "ハーネスエンジニアリング",
@@ -2176,6 +2191,7 @@
   "リトライ",
   "リベシティ（libecity）",
   "リポジトリ",
+  "リンター（Linter）",
   "リードエージェント／サブエージェント",
   "リーマン予想",
   "ルーブリック",
@@ -2240,6 +2256,7 @@
   "品質劣化（スキルの劣化）",
   "回帰（リグレッション）",
   "型定義",
+  "型定義／型安全",
   "型検証（Zod/Pydantic）",
   "壁打ち",
   "多層防御（Defense in Depth）",
@@ -2281,6 +2298,7 @@
   "擬人化",
   "文脈（コンテキスト）",
   "早期リターン",
+  "早期リターン（Early return）",
   "暴走（AIエージェントの）",
   "月額課金（サブスクリプション）サービス",
   "有害化（toxification）",
