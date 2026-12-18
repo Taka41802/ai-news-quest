@@ -1,6 +1,17 @@
 {
  "days": [
   {
+   "date": "2026-12-19",
+   "count": 5,
+   "titles": [
+    "Docker Sandboxes：Claude Code やその他のコーディングエージェントを監視なしでも安全に実行",
+    "社内で「え、そんなことできるの？」と話題になった Claude Code Custom slash commands の実践活用",
+    "Claude Codeを10倍賢くする無料ツール「Serena」の威力とトークン効率化術",
+    "Claude Code と挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "Teaching Claude why, not just what"
+   ]
+  },
+  {
    "date": "2026-12-18",
    "count": 6,
    "titles": [
@@ -1735,10 +1746,12 @@
   "David Chalmers",
   "Decision Log（決定記録）",
   "Decision Queue（デシジョン・キュー）",
+  "Dependabot",
   "DevContainer",
   "Devin",
   "Devin / GitHub Copilot Agent",
   "Docker / コンテナ",
+  "Docker Sandboxes",
   "Dynamic Workflows",
   "E2Eテスト",
   "E2Eテスト（End-to-Endテスト）",
@@ -1785,6 +1798,7 @@
   "KVキャッシュ",
   "LLM as a Judge",
   "LLM（大規模言語モデル）",
+  "LSP（Language Server Protocol）",
   "LSP（Language Server Protocol）連携",
   "Lambda Web Adapter（LWA）",
   "LangGraph",
@@ -1974,6 +1988,7 @@
   "malformed（ツールコールの不整合）",
   "managed settings（管理設定）",
   "max_turns（エージェントループの上限）",
+  "microVM",
   "model welfare（モデルの福祉）",
   "model welfare（モデルウェルフェア）",
   "moral patient（道徳的地位）",
@@ -2074,6 +2089,7 @@
   "コンテキスト汚染",
   "コンテキスト管理",
   "コンテキスト設計（前提設計）",
+  "コンテキスト（AIにおける）",
   "コンテキスト（AIエージェントにおける）",
   "コンテキスト（コンテキストウィンドウ）",
   "コンテキスト（文脈）",
@@ -2135,6 +2151,7 @@
   "ニューラルネットワークの重み",
   "ニーチェ",
   "ネスト（入れ子構造）",
+  "ハイパーバイザー",
   "ハイブリッド検索 / リランク / MMR",
   "ハルシネーション",
   "ハルシネーション（Hallucination）",
@@ -2334,6 +2351,7 @@
   "権限設計",
   "段階的開示（Progressive Disclosure）",
   "汎化",
+  "汎化（はんか）",
   "法的な行為主体",
   "浦島太郎現象",
   "消費期限設計",
