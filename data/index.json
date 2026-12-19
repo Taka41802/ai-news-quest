@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-20",
+   "count": 6,
+   "titles": [
+    "Claude Code のセッションを長くしすぎないために入れた工夫3つ",
+    "ClaudeのMaxプランによって変わった個人開発のスタイル",
+    "コンテキストエンジニアリングとサブエージェントによる計画立案",
+    "【実体験】Claude Codeで開発効率75%UP！3ヶ月使った衝撃の結果と失敗談",
+    "Claude Codeを実務で3ヶ月使って痛感した5つの教訓",
+    "Pretraining data can play a large role in misalignment"
+   ]
+  },
+  {
    "date": "2026-12-19",
    "count": 5,
    "titles": [
@@ -1707,6 +1719,7 @@
   "Claude Code / Codex",
   "Claude Code Action",
   "Claude Code Actions",
+  "Claude Code Maxプラン",
   "Claude Mods",
   "Claude Mythos",
   "Claude Opus 3",
@@ -1971,6 +1984,7 @@
   "grep",
   "grill-me / TDD（テスト駆動開発）",
   "hooks（フック）",
+  "hook（フック）",
   "human-in-the-loop（人間の承認）",
   "husky / lint-staged",
   "hydration mismatch",
@@ -2175,6 +2189,7 @@
   "パーミッション（権限）",
   "ビルドエラー",
   "ファンアウト→リデュース→シンセサイズ",
+  "フィルタリング（データの）",
   "フィードバックループ",
   "フォールバックチェーン",
   "フック（Hooks）",
@@ -2197,6 +2212,7 @@
   "ペルソナ",
   "ペルソナ選択モデル（persona selection model）",
   "ペルソナ（persona）",
+  "ポストトレーニング",
   "ポストトレーニング（ファインチューニング）",
   "ポパー（カール・ポパー）",
   "マッキンゼー／ガートナー",
@@ -2205,6 +2221,7 @@
   "マルチエージェント／AIチーム",
   "マージ地獄",
   "マージ（マージ地獄）",
+  "ミスアラインメント（misalignment）",
   "メタワーク",
   "メモリファイル",
   "モデルの重み(weights)",
@@ -2247,6 +2264,7 @@
   "事前学習(プレトレーニング)",
   "事前学習・事後学習",
   "事前学習・事後学習（pre-training / post-training）",
+  "事前学習（プリトレーニング）",
   "事前学習／事後学習",
   "事業仮説",
   "京都哲学研究所",
