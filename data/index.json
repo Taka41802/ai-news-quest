@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-23",
+   "count": 6,
+   "titles": [
+    "AIへの「お願い」から「委譲」へ",
+    "Claude Codeと挑んだサーバーリプレイス――AIエージェント開発の失敗と成功",
+    "AIエージェントとの開発プロジェクト振り返り会――57,574行の過剰実装から学んだこと",
+    "Claude Codeを使った開発ワークフローの試行錯誤：個人的な体験談",
+    "Using Claude Code to post-mortem its own mistakes",
+    "Claude's Constitution"
+   ]
+  },
+  {
    "date": "2026-12-22",
    "count": 5,
    "titles": [
@@ -1678,6 +1690,7 @@
   "AIエージェント",
   "AIクレジット",
   "AIコピペ問題",
+  "AIコラボレーター",
   "AIコーディング",
   "AI主導（AI-led）",
   "AI憲法（Constitutional AI）",
@@ -1828,6 +1841,7 @@
   "Humanist Superintelligence",
   "IDE（統合開発環境）",
   "Issue / Sub-issue",
+  "JSONL",
   "JSONスキーマ",
   "Jira",
   "Junie",
@@ -1851,6 +1865,7 @@
   "MCP（Model Context Protocol）",
   "MRR（Mean Reciprocal Rank）",
   "MVPパターン（Passive View）",
+  "MVP（Minimum Viable Product）",
   "Markdown",
   "Mediator（メディエーターパターン）／ステートマシン",
   "Memory（メモリー）",
@@ -1979,6 +1994,7 @@
   "YAML",
   "YAMLフロントマター",
   "Zenn",
+  "Zenn / dev.to",
   "Zero-Shot",
   "Zodスキーマ",
   "auto mode",
@@ -2198,6 +2214,7 @@
   "ハルシネーション（Hallucination）",
   "ハンドオフ（Handoffs）",
   "ハンドオフ（引き継ぎ）",
+  "ハードな制約",
   "ハードコンストレイント",
   "ハーネス",
   "ハーネスエンジニアリング",
