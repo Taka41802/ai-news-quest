@@ -1,6 +1,17 @@
 {
  "days": [
   {
+   "date": "2026-12-24",
+   "count": 5,
+   "titles": [
+    "Claude Code効率化のコツ!役立つ実践Tips集🔧",
+    "Claude Code 実践検証 Day 18｜Subagentsオーケストレーション検証―公式より簡単、エラーも分離される",
+    "「君のCLAUDE.mdはもう盛り過ぎ」 Claude 5世代で\"通用しなくなった\"コンテキストの6つの常識",
+    "1週間、人力コーディング禁止→結果は\"成果半減\" それでも「やってよかった」とCTOが言い切るワケ",
+    "Updating Claude's Constitution"
+   ]
+  },
+  {
    "date": "2026-12-23",
    "count": 6,
    "titles": [
@@ -1686,6 +1697,7 @@
   "AI Engineering Summit Tokyo",
   "AI Slop",
   "AI Welfare（AIの幸福・福祉）",
+  "AI collaborator",
   "AI-DLC（AI駆動の開発ライフサイクル）",
   "AIエージェント",
   "AIクレジット",
@@ -1964,6 +1976,7 @@
   "TTL（有効期限）",
   "TUI（テキストユーザーインターフェース）",
   "Tasksプラグイン",
+  "Terraform",
   "Terraform／dbt",
   "Thin Orchestratorパターン",
   "Thinking（内部の思考過程）",
@@ -2172,6 +2185,7 @@
   "ジッター（Jitter）",
   "スキ",
   "スキル（Claude Codeのskills）",
+  "スキル（Claude Codeの機能）",
   "スキル（Skills）",
   "スキーマ検証",
   "スキーマ設計",
@@ -2225,6 +2239,7 @@
   "バイブコーディング（vibe coding）",
   "バックアップ構成",
   "バリデーション",
+  "パイプライン（直列実行）",
   "パーソナリティ・アラインメント",
   "パーソナリティ・アラインメントチーム",
   "パーソナリティ・アラインメント・チーム",
