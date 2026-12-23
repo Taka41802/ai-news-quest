@@ -192,7 +192,7 @@ function stageFor(lv) {
 }
 function readDates() { return new Set(Object.values(S.reads).map(v => v.d)); }
 function streak() {
-  const ds = readDates(); let d = today(); if (!ds.has(d)) d = shiftDay(d, -1);
+  const ds = activeDates(); let d = today(); if (!ds.has(d)) d = shiftDay(d, -1);
   let n = 0; while (ds.has(d)) { n++; d = shiftDay(d, -1); } return n;
 }
 
@@ -303,7 +303,7 @@ function heroHTML(L = levelInfo()) {
   return `<div class="rpg" id="hero">
     <svg class="bgs" viewBox="0 46 340 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>
     <div class="win st"><div id="hname">${esc(st.name)}</div><div>Lv <b id="hlv">${lv}</b></div><div class="xb"><div id="bar" style="width:${Math.round(cur / per * 100)}%"></div></div><small>つぎまで <span id="hrest">${per - cur}</span> EXP</small></div>
-    <div class="win rt"><div>連続 ${streak()}日</div><div>読んだ ${Object.keys(S.reads).length}本</div></div>
+    <div class="win rt"><div>連続 ${streak()}日</div><div>BMS正解 ${(S.bms?.log || []).filter(x => x.ok).length}問</div></div>
     <div class="chr" id="avatar">${chrHTML(st)}</div>
     <div class="win msg" id="hmsg" aria-live="polite"></div>
     <div class="hflash" id="hflash"></div>
@@ -311,11 +311,9 @@ function heroHTML(L = levelInfo()) {
   <p class="scap">きょうの景色：${esc(sc.name)}${sc.first ? "（はじめて！）" : ""}<span>見た景色 ${sc.count} / ${SCENE_TOTAL}</span></p>`;
 }
 function greeting() {
-  const d = today(), done = [readDates().has(d), S.bms?.day?.d === d && S.bms.day.done >= S.bms.day.ids.length, memoDates().has(d)].filter(Boolean).length;
-  const name = stageFor(levelInfo().lv).name;
-  if (done >= 3) return `${name}は まんぞくそうだ。きょうの クエストは すべて クリア！`;
-  if (done === 0) return `${name}が まっている。きょうの クエストに 出発しよう。`;
-  return `いいちょうし。のこりの クエストは あと ${3 - done}つ。`;
+  const n = todayBmsCount(), name = stageFor(levelInfo().lv).name;
+  if (n === 0) return `${name}が まっている。きょうの 1問に 出発しよう。`;
+  return `${name}は まんぞくそうだ。きょうは ${n}問 といた！`;
 }
 let sayTimer = null;
 function say(lines, gap = 1300) {
@@ -340,7 +338,7 @@ async function showHome(date) {
   app.innerHTML = `<div class="top"><h1>AIニュースクエスト</h1><span><button class="ghost" aria-label="用語集" onclick="location.hash='terms'">📖</button><button class="ghost" aria-label="設定" onclick="location.hash='settings'">⚙️</button></span></div>
   ${heroHTML(PENDING ? PENDING.before : undefined)}
   ${latest ? todayHTML() : ""}
-  <h2>${latest ? "最新の記事" : "過去の記事"}・${fmtDate(date)}</h2>
+  <h2>${latest ? "AIの記事（読みたいときに）" : "過去の記事"}・${fmtDate(date)}</h2>
   ${day.lead ? `<p class="lead" onclick="this.classList.toggle('open')">${esc(day.lead)}</p>` : ""}
   <div id="list"></div>
   <div class="row"><button onclick="location.hash='past'">📚 ほかの日の記事</button><button onclick="location.hash='terms'">📖 用語集</button></div>`;
@@ -563,14 +561,13 @@ async function showTerms() {
   $("#q").oninput = draw2; draw2();
 }
 
-/* ---------- ホームの「今日やること」 ---------- */
+/* ---------- ホームの「今日の1問」 ---------- */
+function todayBmsCount() { const d = today(); return (S.bms?.log || []).filter(x => x.d === d).length; }
 function todayHTML() {
-  const d = today(), read = readDates().has(d), memo = memoDates().has(d);
-  const ck = on => `<div class="ck ${on ? "on" : ""}">✓</div>`;
-  return `<div class="today"><p style="margin:0 0 2px;font-weight:600;font-size:15px">今日やること <span id="todayn">${[read, memo].filter(Boolean).length}</span>/3</p>
-  <div class="todo" data-go="read">${ck(read)}<p class="t">記事を1本読む</p><small>+${CFG.rules.xpPerRead}XP</small></div>
-  <div class="todo" data-go="bms"><div class="ck" id="bmsck">✓</div><p class="t">流通BMS 3問<br><small id="bmsnote">読み込み中…</small></p><small>+${CFG.rules.xpPerQuiz}XP/問</small></div>
-  <div class="todo" data-go="log">${ck(memo)}<p class="t">気になった1行をメモ</p><small>+${CFG.rules.xpPerMemo || 5}XP</small></div></div>`;
+  const n = todayBmsCount();
+  return `<div class="today bms" data-go="bmsq" style="cursor:pointer"><p style="margin:0;font-weight:600;font-size:16px">${n ? "✓ " : ""}今日の流通BMS 1問 <small id="bmslv" style="color:var(--muted);font-weight:400"></small></p>
+  <p class="note" style="margin:2px 0 8px">${n ? `今日 ${n}問 といた。これでクリア。続けるならもう1問` : "1問とけば今日はクリア"}</p>
+  <button class="primary" style="margin:0">${n ? "もう1問とく" : "1問とく"}</button></div>`;
 }
 
 /* ---------- 単語帳 ---------- */
@@ -689,76 +686,76 @@ function levelUpModal(before, after) {
 /* ---------- 流通BMSクエスト ---------- */
 async function loadBms() { return BMS ||= await getJSON("quests/bms.json"); }
 function lastAnswers() { const m = {}; for (const x of bmsState().log) m[x.id] = x; return m; }
-function levelStats(lv) {
-  const ids = new Set(BMS.questions.filter(q => q.lv === lv).map(q => q.id));
-  const recent = bmsState().log.filter(x => ids.has(x.id)).slice(-BMS.rules.window);
-  const ok = recent.filter(x => x.ok).length;
-  return { n: recent.length, ok, rate: recent.length ? ok / recent.length : 0 };
+// レベルごとの「一度でも正解した問題の数」。全部正解したら次のレベルをすすめる
+function levelProgress(lv) {
+  const last = lastAnswers(), qs = BMS.questions.filter(q => q.lv === lv);
+  return { total: qs.length, ok: qs.filter(q => last[q.id]?.ok).length };
 }
-function unlockedLevel() {
+// 以前の「直近20問で8割」の進み具合（選んだレベルがまだないときの初期値にだけ使う）
+function oldUnlockedLevel() {
   let lv = 1;
   for (const L of BMS.levels) {
     if (L.lv <= lv) continue;
     if (!L.ready) break;
-    const st = levelStats(lv);
-    if (st.n >= BMS.rules.window && st.rate >= BMS.rules.pass) lv = L.lv; else break;
+    const ids = new Set(BMS.questions.filter(q => q.lv === lv).map(q => q.id));
+    const recent = bmsState().log.filter(x => ids.has(x.id)).slice(-20);
+    if (recent.length >= 20 && recent.filter(x => x.ok).length >= 16) lv = L.lv; else break;
   }
   return lv;
 }
-function todaysSet() {
-  const st = bmsState(), d = today();
-  if (st.day && st.day.d === d) return st.day;
-  const lv = unlockedLevel(), last = lastAnswers(), n = BMS.rules.perDay;
-  const open = BMS.questions.filter(q => q.lv <= lv);
+function selLevel() {
+  const st = bmsState();
+  if (!BMS.levels.some(L => L.lv === st.lv && L.ready)) { st.lv = oldUnlockedLevel(); save(); }
+  return st.lv;
+}
+// 選んだレベルから次の1問：前に間違えた問題 → まだ解いていない問題 → 正解した問題（古い順）
+function nextQuestion(lv, skipId) {
+  const last = lastAnswers(), d = today();
   const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-  const wrong = shuffle(open.filter(q => last[q.id] && !last[q.id].ok && last[q.id].d < d));
-  const fresh = shuffle(open.filter(q => !last[q.id])).sort((a, b) => b.lv - a.lv);
-  const old = open.filter(q => last[q.id] && last[q.id].ok).sort((a, b) => last[a.id].d.localeCompare(last[b.id].d));
-  const ids = [];
-  for (const q of [...wrong.slice(0, 1), ...fresh, ...wrong.slice(1), ...old]) { if (ids.length >= n) break; if (!ids.includes(q.id)) ids.push(q.id); }
-  st.day = { d, ids, done: 0 }; save();
-  return st.day;
+  const qs = BMS.questions.filter(q => q.lv === lv && q.id !== skipId);
+  const wrong = shuffle(qs.filter(q => last[q.id] && !last[q.id].ok && last[q.id].d < d));
+  const fresh = shuffle(qs.filter(q => !last[q.id]));
+  const old = qs.filter(q => last[q.id] && last[q.id].ok).sort((a, b) => last[a.id].d.localeCompare(last[b.id].d));
+  const wrongToday = shuffle(qs.filter(q => last[q.id] && !last[q.id].ok && last[q.id].d >= d));
+  return [...wrong, ...fresh, ...old, ...wrongToday][0] || BMS.questions.find(q => q.lv === lv);
 }
 async function bmsCard() {
-  try { await loadBms(); } catch (e) { const el = $("#bmsnote"); if (el) el.textContent = "読み込めませんでした"; return; }
-  const set = todaysSet(); if (!$("#bmsnote")) return;
-  const done = set.done >= set.ids.length;
-  $("#bmsnote").textContent = done ? "クリア" : `${set.done}/${set.ids.length} 問・Lv.${unlockedLevel()}`;
-  $("#bmsck").classList.toggle("on", done);
-  const n = $("#todayn"); if (n) n.textContent = [readDates().has(today()), done, memoDates().has(today())].filter(Boolean).length;
+  try { await loadBms(); } catch (e) { return; }
+  const el = $("#bmslv"); if (!el) return;
+  const lv = selLevel(), L = BMS.levels.find(x => x.lv === lv), p = levelProgress(lv);
+  el.textContent = `Lv.${lv} ${L.name}・${p.ok}/${p.total}問 正解ずみ`;
 }
 async function showBms() {
   try { await loadBms(); } catch (e) { return showHome(); }
-  const set = todaysSet(), lv = unlockedLevel(), st = levelStats(lv);
-  const next = BMS.levels.find(L => L.lv === lv + 1);
-  const need = Math.max(0, Math.ceil(BMS.rules.window * BMS.rules.pass) - st.ok);
+  const lv = selLevel();
   const rows = BMS.levels.map(L => {
-    const on = L.lv <= lv;
-    return `<div class="lvrow"><div class="lvdot" style="background:${on ? "var(--ok-bg)" : "var(--track)"};color:${on ? "var(--ok)" : "var(--muted)"}">${on ? L.lv : "🔒"}</div><div><p style="margin:0;font-weight:600;font-size:15px">Lv.${L.lv} ${esc(L.name)}${L.ready ? "" : "（準備中）"}</p><p class="note" style="margin:0">${esc(L.desc)}</p></div></div>`;
+    const p = levelProgress(L.lv), on = L.lv === lv, done = p.total && p.ok >= p.total;
+    return `<div class="lvrow" data-lv="${L.ready ? L.lv : ""}" style="cursor:${L.ready ? "pointer" : "default"};border-radius:12px;padding:8px;${on ? "background:var(--accent-bg);" : ""}"><div class="lvdot" style="background:${done ? "var(--ok-bg)" : on ? "var(--accent)" : "var(--track)"};color:${done ? "var(--ok)" : on ? "#fff" : "var(--muted)"}">${L.ready ? (done ? "✓" : L.lv) : "🔒"}</div><div style="flex:1"><p style="margin:0;font-weight:600;font-size:15px">Lv.${L.lv} ${esc(L.name)}${L.ready ? "" : "（準備中）"}${on ? "　← いまここ" : ""}</p><p class="note" style="margin:0">${esc(L.desc)}</p>${L.ready ? `<p class="note" style="margin:2px 0 0">正解ずみ ${p.ok}/${p.total}問</p>` : ""}</div></div>`;
   }).join("");
-  const remain = set.ids.length - set.done;
   app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash=''">←</button><h1>流通BMS クエスト</h1><span style="width:32px"></span></div>
-  <button class="primary" id="go">${remain > 0 ? `今日の問題をとく（残り ${remain}問）` : "今日はクリア済み。もう3問とく"}</button>
-  <h2>Lv.${lv} の正解率（直近${BMS.rules.window}問）</h2>
-  <div class="bar"><div style="width:${Math.round(st.rate * 100)}%"></div></div>
-  <p class="note" style="margin:4px 0 0">${st.ok}/${st.n} 問正解（${Math.round(st.rate * 100)}%）。${next ? (next.ready ? `${BMS.rules.window}問といて、8割（${Math.ceil(BMS.rules.window * BMS.rules.pass)}問）正解で Lv.${next.lv} が開きます${st.n >= BMS.rules.window ? `（あと${need}問）` : ""}` : `Lv.${next.lv} は準備中です`) : "最後のレベルです"}</p>
-  <h2>レベル</h2>${rows}
+  <button class="primary" id="go">Lv.${lv} を1問とく</button>
+  <p class="note" style="margin:4px 0 0">今日 ${todayBmsCount()}問 といた。1問で今日はクリア</p>
+  <h2>レベルをえらぶ</h2>
+  <p class="note" style="margin:0 0 6px">タップでいつでも変えられます。簡単すぎたら、上のレベルへどうぞ</p>${rows}
   <p class="note" style="margin-top:14px">問題は流通BMSの公開資料をもとに作っています。各問題の解説に出典を載せています。</p>`;
-  $("#go").onclick = () => {
-    if (remain <= 0) { const s2 = bmsState(); s2.day = null; save(); todaysSet(); }
-    location.hash = "bmsq";
-  };
+  app.querySelectorAll("[data-lv]").forEach(el => el.onclick = () => {
+    const v = Number(el.dataset.lv); if (!v) return;
+    bmsState().lv = v; bmsState().cur = null; save(); showBms();
+  });
+  $("#go").onclick = () => { location.hash = "bmsq"; };
 }
+let BMS_RUN = null; // 今回続けて解いた数（「おわり」で経験値のお祝いを出す）
 async function showBmsQ() {
   try { await loadBms(); } catch (e) { return showHome(); }
-  const set = todaysSet();
-  if (set.done >= set.ids.length) { location.hash = "bms"; return; }
-  const q = BMS.questions.find(x => x.id === set.ids[set.done]);
-  if (!q) { set.done++; save(); return showBmsQ(); }
+  const st = bmsState(), lv = selLevel();
+  if (!BMS_RUN) BMS_RUN = { n: 0, ok: 0, xp0: xpTotal() };
+  let q = BMS.questions.find(x => x.id === st.cur && x.lv === lv);
+  if (!q) { q = nextQuestion(lv, st.prev); st.cur = q.id; save(); }
   const order = q.o.map((_, i) => i).sort(() => Math.random() - .5);
   const src = BMS.sources[q.src];
-  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash='bms'">←</button><h1>流通BMS ${set.done + 1}/${set.ids.length}・Lv.${q.lv}</h1><span style="width:32px"></span></div>
-  <p style="font-size:17px;font-weight:600;margin:12px 0 6px">${esc(q.q)}</p><div id="opts"></div><div id="ex"></div>`;
+  app.innerHTML = `<div class="top"><button class="ghost" aria-label="戻る" onclick="location.hash='bms'">←</button><h1>流通BMS・Lv.${q.lv}</h1><span style="width:32px"></span></div>
+  <p class="note" style="margin:4px 0 0">今日 ${todayBmsCount() + 1}問め</p>
+  <p style="font-size:17px;font-weight:600;margin:8px 0 6px">${esc(q.q)}</p><div id="opts"></div><div id="ex"></div>`;
   let answered = false;
   order.forEach(i => {
     const b = document.createElement("button"); b.className = "opt"; b.textContent = q.o[i];
@@ -767,25 +764,26 @@ async function showBmsQ() {
       const ok = i === q.a;
       b.classList.add(ok ? "ok" : "ng");
       if (!ok) [...$("#opts").children][order.indexOf(q.a)].classList.add("ok");
-      const before = levelInfo(), lvBefore = unlockedLevel();
-      const st = bmsState(); st.log.push({ id: q.id, ok, d: today() }); if (st.log.length > 2000) st.log = st.log.slice(-2000);
-      set.done++; save();
-      const last = set.done >= set.ids.length, lvAfter = unlockedLevel();
+      const before = levelProgress(lv);
+      st.log.push({ id: q.id, ok, d: today() }); if (st.log.length > 2000) st.log = st.log.slice(-2000);
+      st.prev = q.id; st.cur = null; save();
+      BMS_RUN.n++; if (ok) BMS_RUN.ok++;
+      const p = levelProgress(lv), next = BMS.levels.find(L => L.lv === lv + 1 && L.ready);
+      const allDone = p.total && p.ok >= p.total && before.ok < before.total;
       $("#ex").innerHTML = `<div class="exp"><p style="margin:0;font-weight:600">${ok ? `正解！ +${CFG.rules.xpPerQuiz}XP` : `おしい。正解は「${esc(q.o[q.a])}」`}</p><p style="margin:4px 0 0">${esc(q.e)}</p>${src ? `<p style="margin:6px 0 0;font-size:12px">出典：<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a></p>` : ""}</div>
+      ${allDone ? `<div class="tcard" style="margin-top:10px"><p style="margin:0;font-weight:600">🎉 Lv.${lv} の問題を全部正解しました</p>${next ? `<button class="primary" id="lvup" style="margin-top:8px">Lv.${next.lv}「${esc(next.name)}」に進む</button>` : `<p class="note" style="margin:4px 0 0">いまある最後のレベルです</p>`}</div>` : ""}
       <div class="tcard" style="margin-top:10px"><p style="margin:0;font-size:14px;font-weight:600">この問題、業務で役に立ちそう？</p><div class="row"><button data-fb="up">👍 役に立つ</button><button data-fb="down">🤔 ずれてる</button></div><p class="note" id="fbm" style="margin:4px 0 0;font-size:12px">押した結果は、問題を直すときの材料にします（設定の「書き出す」に入ります）</p></div>
-      <button class="primary" id="nx" style="margin-top:12px">${last ? "おわり" : "次の問題"}</button>`;
+      <div class="row" style="margin-top:12px"><button class="primary" id="nx" style="margin:0">もう1問</button><button id="end">おわり</button></div>`;
       const fbShow = () => app.querySelectorAll("[data-fb]").forEach(x => x.classList.toggle("on", (S.fb || {})[q.id] === x.dataset.fb));
       app.querySelectorAll("[data-fb]").forEach(x => x.onclick = () => { (S.fb ||= {})[q.id] = x.dataset.fb; save(); fbShow(); $("#fbm").textContent = "ありがとう。記録しました"; });
       fbShow();
-      $("#nx").onclick = () => {
-        if (!last) return showBmsQ();
-        const after = levelInfo(), nOk = set.ids.filter(id => lastAnswers()[id]?.ok).length;
-        PENDING = { gained: nOk * CFG.rules.xpPerQuiz, before: levelInfo(xpTotal() - nOk * CFG.rules.xpPerQuiz), after, firstToday: false, extra: `流通BMS ${nOk}/${set.ids.length}問 せいかい！` };
+      if ($("#lvup")) $("#lvup").onclick = () => { st.lv = next.lv; save(); showBmsQ(); };
+      $("#nx").onclick = () => showBmsQ();
+      $("#end").onclick = () => {
+        const r = BMS_RUN; BMS_RUN = null;
+        const after = levelInfo(), gained = xpTotal() - r.xp0;
+        PENDING = { gained, before: levelInfo(r.xp0), after, firstToday: false, extra: `流通BMS ${r.ok}/${r.n}問 せいかい！` };
         location.hash = "";
-        setTimeout(() => {
-          if (lvAfter > lvBefore) modal(`<div class="big">🔓</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">流通BMS Lv.${lvAfter} が開きました</p><p class="note">${esc(BMS.levels.find(L => L.lv === lvAfter).name)}</p>`);
-
-        }, 300);
       };
     };
     $("#opts").appendChild(b);
