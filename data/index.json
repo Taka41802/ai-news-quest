@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-26",
+   "count": 6,
+   "titles": [
+    "記事+コメントを1回で取得するMCPサーバーの設計と実装 - mcp-server-qiita-researcherの裏側",
+    "AIエージェントをどうやって何をやらせて試行錯誤してるか——こき使い方の実記録",
+    "Anthropicが示すClaude Codeの新しい運用プレイブック（InfoQ報道）",
+    "個人開発を通して実感！AIコーディングエージェントを使い続けるデメリット",
+    "ClineとVS Codeによる自律的なAIエージェントを活用した開発の結果",
+    "Claudeの「魂」はどう作られたか──Constitutional AIとEA（効果的利他主義）"
+   ]
+  },
+  {
    "date": "2026-12-25",
    "count": 5,
    "titles": [
@@ -2022,6 +2034,7 @@
   "Zenn",
   "Zenn / dev.to",
   "Zero-Shot",
+  "Zod",
   "Zodスキーマ",
   "auto mode",
   "auto-compact（オートコンパクト）",
@@ -2103,6 +2116,7 @@
   "useEffect",
   "uv / uvx",
   "uv／uvx",
+  "vibe coding",
   "workflow_run",
   "workflow型AIエージェント",
   "worktree",
@@ -2144,11 +2158,13 @@
   "エージェント的ミスアライメント（agentic misalignment）",
   "エージェント的不整合(agentic misalignment)",
   "オフショア開発",
+  "オペレーター化",
   "オントロジー",
   "オーケストレーション",
   "オーケストレーター",
   "オートコンパクト",
   "オートノミー（自律性）",
+  "オートモード（Auto mode）",
   "オープンウェイトモデル",
   "カスタムインストラクション",
   "カスタムコマンド（スラッシュコマンド）",
@@ -2207,6 +2223,7 @@
   "スコープ",
   "スコープ（ユーザースコープ／プロジェクトスコープ）",
   "スタックトレース",
+  "ステアリング／オーケストレーション",
   "ステージング環境",
   "ステータスページ",
   "スラッシュコマンド",
@@ -2371,6 +2388,7 @@
   "分析哲学（Analytic Philosophy）",
   "利用規約（Usage Policy）",
   "副作用（のあるAPI）",
+  "効果的利他主義（EA：Effective Altruism）",
   "動的ロード",
   "動的ワークフロー（Dynamic Workflow）",
   "単独行為不可能性",
