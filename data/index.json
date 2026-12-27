@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2026-12-28",
+   "count": 6,
+   "titles": [
+    "Claude Code効率化のコツ!役立つ実践Tips集🔧",
+    "テクサポにAIエージェントを導入して分かった、AI施策を始める前に考えておきたいこと",
+    "テクニカルサポートにおける AI 活用",
+    "Claude Codeで新規事業を伸ばせるか?Zennの試行錯誤の記録",
+    "AIコーディングで現場が疲弊するのはツールのせいではない KDDIアジャイル開発センターに聞く、AIコーディングの誤解と「本当の生産性」",
+    "Does Anthropic's Constitution Really Capture Virtue Ethics?"
+   ]
+  },
+  {
    "date": "2026-12-27",
    "count": 6,
    "titles": [
@@ -1739,6 +1751,7 @@
   "AIコピペ問題",
   "AIコラボレーター",
   "AIコーディング",
+  "AIパラドックス",
   "AI主導（AI-led）",
   "AI憲法（Constitutional AI）",
   "AI親友論",
@@ -1748,6 +1761,7 @@
   "APIError（サブクラス／親クラス）",
   "API課金の上限設定",
   "AWS Lambda",
+  "Advent Calendar（アドベントカレンダー）",
   "Agent Registry",
   "Agent Skills",
   "Agent Skills / SKILL.md",
@@ -1846,6 +1860,7 @@
   "Decision Queue（デシジョン・キュー）",
   "Dependabot",
   "DevContainer",
+  "DevelopersIO",
   "Devin",
   "Devin / GitHub Copilot Agent",
   "Docker / コンテナ",
@@ -2046,6 +2061,7 @@
   "YAMLフロントマター",
   "Zenn",
   "Zenn / dev.to",
+  "Zenn／Qiita",
   "Zero-Shot",
   "Zod",
   "Zodスキーマ",
@@ -2438,6 +2454,7 @@
   "徳倫理",
   "徳倫理学",
   "徳倫理学（virtue ethics）",
+  "徳倫理（virtue ethics）",
   "徳倫理（とくりんり）",
   "徳倫理（アリストテレス）",
   "思考の解像度",
