@@ -1,6 +1,19 @@
 {
  "days": [
   {
+   "date": "2026-12-31",
+   "count": 7,
+   "titles": [
+    "Claude CodeとCodexの半自動開発で踏んだ6つのワナ",
+    "「実装できました」が、ブラウザで開くと動いていない ── AIエージェントのE2E QAを「実装者と評価者の分離」で自律ループ化した話",
+    "Claude Codeにエラーを「直して」と言う前に：原因を当てさせる渡し方",
+    "Claude Codeプロンプト設計の実践テンプレート集（3層構造）",
+    "生成AIの使いどころと使い方を分けて考える",
+    "会社の標準エディタがCursorになった話",
+    "A Q&A with Amanda Askell, the lead author of Anthropic's new 'constitution' for AIs"
+   ]
+  },
+  {
    "date": "2026-12-30",
    "count": 6,
    "titles": [
@@ -1894,6 +1907,7 @@
   "Dynamic Workflows",
   "E2Eテスト",
   "E2Eテスト（End-to-Endテスト）",
+  "E2E（エンドツーエンド）QA",
   "EBIT",
   "ENOENT",
   "Excessive Agency（過剰権限）",
@@ -1921,6 +1935,7 @@
   "GitHub Copilot / Gemini CLI",
   "GitHub Copilot Agent",
   "GitHub Copilot エージェント定義",
+  "GitHub Freeプラン",
   "GitHub Issues",
   "Haiku／Sonnet／Opus",
   "Harness（ハーネス）/ Harness Engineering",
@@ -2019,6 +2034,7 @@
   "ReDoS（正規表現サービス拒否）",
   "Role + Boundary（役割＋境界）",
   "Routing（ルーティング）",
+  "Rules / Skills / Hooks",
   "Rulesync",
   "Rules（Claude Codeのルール機能）",
   "Rules（Cursorのルール）",
@@ -2094,6 +2110,8 @@
   "Zodスキーマ",
   "auto mode",
   "auto-compact（オートコンパクト）",
+  "auto-merge",
+  "branch protection",
   "branch protection / auto-merge",
   "ccusage",
   "claude -p",
@@ -2540,6 +2558,7 @@
   "監視コスト",
   "目標のドリフト（Goal Drift）",
   "確信度（confidence level）",
+  "確率モデル",
   "確証バイアス",
   "索引ファイル（インデックスファイル）",
   "終了コード（exit code）",
