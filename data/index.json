@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2027-01-01",
+   "count": 6,
+   "titles": [
+    "Claude Code実践Tips集: 初級・中級・上級編",
+    "Claude Codeと挑んだサーバーリプレイス──AIエージェント開発の失敗と成功",
+    "AIエージェントを業務システムに入れる前の完全チェックリスト2026",
+    "（mediba Tech Blog）AIエージェント本格導入から2ヶ月の振り返り",
+    "Claude Code探訪：OpusとSonnetを使い比べて気がついたこととその違い",
+    "Updating Claude's constitution"
+   ]
+  },
+  {
    "date": "2026-12-31",
    "count": 7,
    "titles": [
@@ -1777,6 +1789,7 @@
   "ADR（Architecture Decision Record）",
   "AGENTS.md",
   "AGENTS.md / CLAUDE.md",
+  "AGENTS.md / SKILL.md",
   "AI Credits（AIC）",
   "AI Engineering Summit Tokyo",
   "AI Slop",
@@ -1890,6 +1903,7 @@
   "Context ETL",
   "Context Rot（コンテキストロット）",
   "Context7",
+  "Control Plane",
   "Cursor",
   "Custom Instructions（ChatGPTのカスタム指示）",
   "DAG（有向非巡回グラフ）",
@@ -2118,6 +2132,7 @@
   "cmux",
   "context7",
   "core.autocrlf",
+  "corrigibility",
   "cron",
   "crontab",
   "decisions.md",
@@ -2149,6 +2164,7 @@
   "instructions（インストラクション）",
   "is_error / subtype",
   "issueテンプレート",
+  "lint",
   "linter（リンター）",
   "lint（リント）",
   "llms.txt",
@@ -2158,6 +2174,7 @@
   "malformed（ツールコールの不整合）",
   "managed settings（管理設定）",
   "max_turns（エージェントループの上限）",
+  "megathink",
   "microVM",
   "model welfare（モデルの福祉）",
   "model welfare（モデルウェルフェア）",
