@@ -1,6 +1,18 @@
 {
  "days": [
   {
+   "date": "2027-01-02",
+   "count": 6,
+   "titles": [
+    "「AIのコード書き換えを逐一見てられない」 CLAUDE.mdとルールでClaude Codeに任せ切る計画駆動開発",
+    "AIを開発ワークフローに組み込む設計パターン — awesome-copilotエージェント定義から学ぶ分離・構造化・品質ゲート",
+    "AIエージェントの本番導入：読み取り専用から「行動するエージェント」へ",
+    "ワークフローかAIエージェントか、使い分けの判断基準",
+    "AIと夢中で作った1年。数えてみたら「速くなった」と「得をした」は別ものだった",
+    "エッセイ #28「「他者」としてのAIやロボット－テクノロジーとの“共棲”は私たちに何をもたらしうるか？」"
+   ]
+  },
+  {
    "date": "2027-01-01",
    "count": 6,
    "titles": [
@@ -1951,6 +1963,7 @@
   "GitHub Copilot エージェント定義",
   "GitHub Freeプラン",
   "GitHub Issues",
+  "HITL（Human-in-the-Loop）",
   "Haiku／Sonnet／Opus",
   "Harness（ハーネス）/ Harness Engineering",
   "Hooks",
@@ -2039,6 +2052,7 @@
   "Quality Gate（品質ゲート）",
   "RAG（Retrieval-Augmented Generation）",
   "RAG（検索拡張生成）",
+  "RBAC（Role-Based Access Control）",
   "ROI（Return on Investment）",
   "RPA（Robotic Process Automation）エージェント",
   "RPIフロー（Research-Plan-Implement）",
@@ -2125,6 +2139,7 @@
   "auto mode",
   "auto-compact（オートコンパクト）",
   "auto-merge",
+  "awesome-copilot",
   "branch protection",
   "branch protection / auto-merge",
   "ccusage",
@@ -2336,6 +2351,7 @@
   "デザインシステム",
   "デジタルな魂（Soul Document）",
   "デバッグ",
+  "デュアルトークン方式",
   "データベースマイグレーション",
   "トラジェクトリ",
   "トランケーション（truncation）",
@@ -2572,6 +2588,7 @@
   "状態空間",
   "独立評価者（Independent Evaluator）",
   "的中率",
+  "監査ログ",
   "監視コスト",
   "目標のドリフト（Goal Drift）",
   "確信度（confidence level）",
